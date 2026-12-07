@@ -106,6 +106,21 @@ td:first-child{font-weight:600;white-space:nowrap}
 .note{font-size:14px;color:var(--mute)}
 .btn{all:unset;cursor:pointer;font:600 15px "Source Sans 3";padding:10px 14px;min-height:24px;border:1px solid var(--line);border-radius:4px;display:inline-block}
 .btn:hover{border-color:var(--cu)}
+.shotwrap{margin-top:20px}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.shots:focus-visible{outline:3px solid var(--cu);outline-offset:3px}
+.shot{flex:0 0 100%;min-width:0;scroll-snap-align:start;margin:0;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.shot a{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:16px;color:var(--mute)}
+.shot figcaption b{display:block;font-family:Archivo,system-ui,sans-serif;font-size:20px;color:var(--ink);margin-bottom:6px}
+.shot figcaption small{display:block;margin-top:10px;font-size:14px}
+.shotnav{display:flex;align-items:center;gap:12px;margin-top:12px}
+.shotnav .btn{min-width:44px;text-align:center;font-size:20px;padding:6px 12px}
+.shotnav[hidden]{display:none}
+.shot.tall{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.shot.tall a{max-width:520px}
+@media(max-width:900px){.shot,.shot.tall{grid-template-columns:minmax(0,1fr)}}
 .grp{font-size:18px;margin:26px 0 12px}
 .grp:first-child{margin-top:0}
 @media(min-width:1100px){.appgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
@@ -120,7 +135,12 @@ td:first-child{font-weight:600;white-space:nowrap}
 .tl time{font-family:Archivo,system-ui,sans-serif;font-weight:700;color:var(--cu2);white-space:nowrap}
 footer{background:var(--mask);color:var(--silk)}
 footer h2{color:var(--silk);margin-bottom:16px}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:12px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:600px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ci.cv{grid-column:span 2}}
+@media(min-width:960px){.cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ci.cv{background:var(--cu);border-color:var(--cu);color:#1a0f04}
+.ci.cv small{color:#3b2408}
+.ci.cv:hover{background:#e09a4c}
 .ci{display:block;padding:14px 16px;border:1px solid #ffffff33;border-radius:6px;text-decoration:none;color:var(--silk);min-height:44px}
 .ci:hover{border-color:var(--cu);background:#ffffff0d}
 .ci small{display:block;font-size:13px;color:#c4d4ca}
@@ -405,7 +425,8 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 <section class="band" id="software"><div class="wrap">
 <h2><span class="pt">Software de engenharia que desenvolvi</span><span class="en">Engineering software I developed</span></h2>
 <p class="lead"><span class="pt">Ferramentas em Python, Electron e C++ que automatizam cálculo, simulação e relatórios, algumas desenvolvidas em coautoria. Projetos pessoais publicados no <a href="https://github.com/EdScience-dev">GitHub</a>.</span><span class="en">Python, Electron and C++ tools that automate calculation, simulation and reporting, some of them co-authored. Personal projects are on <a href="https://github.com/EdScience-dev">GitHub</a>.</span></p>
-<div class="apps" id="apps" style="margin-top:18px"></div>
+<div class="shotwrap"><div class="shots" id="shots" tabindex="0" aria-label="Telas dos aplicativos"></div><div class="shotnav" id="shotnav"><button class="btn" type="button" id="shPrev" aria-label="Anterior">‹</button><span id="shCount"></span><button class="btn" type="button" id="shNext" aria-label="Próximo">›</button></div></div>
+<div class="apps" id="apps" style="margin-top:26px"></div>
 </div></section>
 
 <section class="band alt" id="formacao"><div class="wrap grid2 edu" style="gap:40px">
@@ -426,8 +447,8 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 <a class="ci" href="https://wa.me/5551981396542" target="_blank" rel="noopener"><small>WhatsApp</small><b>+55 51 98139-6542</b></a>
 <a class="ci" href="https://www.linkedin.com/in/edelvan-chagas/" target="_blank" rel="noopener"><small>LinkedIn</small><b>linkedin.com/in/edelvan-chagas</b></a>
 <a class="ci" href="https://github.com/EdScience-dev" target="_blank" rel="noopener"><small>GitHub</small><b>github.com/EdScience-dev</b></a>
-<a class="ci pt" href="cv/Edelvan-Chagas-CV-PT.pdf" target="_blank" rel="noopener"><small>Currículo</small><b>Edelvan-Chagas-CV-PT.pdf</b></a>
-<a class="ci en" href="cv/Edelvan-Chagas-CV-EN.pdf" target="_blank" rel="noopener"><small>Résumé</small><b>Edelvan-Chagas-CV-EN.pdf</b></a>
+<a class="ci cv pt" href="cv/Edelvan-Chagas-CV-PT.pdf" target="_blank" rel="noopener"><small>Currículo · PDF, 2 páginas</small><b>Baixar o currículo em português</b></a>
+<a class="ci cv en" href="cv/Edelvan-Chagas-CV-EN.pdf" target="_blank" rel="noopener"><small>Résumé · PDF, 2 pages</small><b>Download the résumé in English</b></a>
 </div>
 <div class="fbot"><span>Edelvan Chagas · <span class="pt">Rio Grande do Sul, Brasil · Engenharia eletrônica e CAE</span><span class="en">Rio Grande do Sul, Brazil · Electronics engineering and CAE</span></span><span class="pt">Atualizado em dezembro de 2026</span><span class="en">Updated December 2026</span></div>
 </div></footer>
@@ -516,7 +537,7 @@ const apps=[
 [T('Central de Planilhas','Spreadsheet hub'),'Electron · exceljs · HyperFormula',T('Gestão de arquivos .xlsx com histórico de versões, em uso diário pela engenharia.','.xlsx management with version history, in daily use by engineering.'),1],
 [T('Tradutor local de documentos','Local document translator'),T('IA offline','Offline AI'),T('Traduz normas e relatórios técnicos preservando layout e tabelas.','Translates standards and technical reports while keeping layout and tables.'),1],
 [T('Gestão de projetos','Project management'),'Electron',T('Controle de estágios e versões (Stage-Gate, modelo V, ECR/ECO). Em desenvolvimento.','Stage and version control (Stage-Gate, V-model, ECR/ECO). In development.')],
-[T('Bancada de Estudos','Study Bench'),'HTML · JS',T('Site de referência em matemática, física e engenharia eletrônica.','Reference site for mathematics, physics and electronics engineering.')]
+[T('Bancada de Estudos','Study Bench'),'HTML · JS',T('Site de referência com 142 tópicos de matemática, física e engenharia eletrônica, com teoria, fórmulas e exemplos resolvidos.','Reference site with 142 topics in mathematics, physics and electronics engineering, with theory, formulas and worked examples.')]
 ];
 
 const edu=[
@@ -901,7 +922,33 @@ const roTB=new ResizeObserver(drawTB);roTB.observe($('tbSvg'));
 function buildCIR(){$('cirPre').textContent=CIR;$('cirLines').textContent=String(CIR.split('\n').length-1)}
 $('cirCp').addEventListener('click',async()=>{const b=$('cirCp'),h=b.innerHTML;let ok=false;try{await navigator.clipboard.writeText(CIR);ok=true}catch(e){}b.textContent=L(ok?T('Copiado','Copied'):T('Selecione e copie','Select and copy'));setTimeout(()=>{b.innerHTML=h},1600)});
 
-function drawLab(){drawEMI();buildTHD();drawTHD();buildModels();MODELS.forEach(drawModel);drawTrafo();buildSMG();drawCaseEMI();buildTB();buildCIR()}
+/* ---------- app screenshots ---------- */
+const SHOTS=[{img:'img/spicemodelgenerator.webp',w:1600,h:828,t:'SpiceModelGenerator',
+ c:T('Aba Gerar componente: cada parâmetro extraído do datasheet indica a página de origem, os valores que o fabricante não publica aparecem marcados como ESTIMADO, e o botão gera o .sub e o .asy para o LTspice.','Generate component tab: every parameter extracted from the datasheet shows its source page, values the manufacturer does not publish are flagged as ESTIMATED, and the button writes the .sub and .asy for LTspice.'),
+ m:T('Outras abas: validação, dimensionamento, EMC conduzida, wattímetro (FP/THD), magnéticos, biblioteca, glossário, bases de equações e de arquiteturas e comparativo de CIs.','Other tabs: validation, sizing, conducted EMC, power meter (PF/THD), magnetics, library, glossary, equation and architecture bases and IC comparison.')},
+ {img:'img/pi-filter-calculator.webp',w:1070,h:1550,tall:1,t:'pi_filter_calculator',
+ c:T('Aba Análise de ensaio EMC: a partir dos pontos medidos em um ensaio de emissão conduzida, a ferramenta calcula a atenuação necessária com margem de 6 dB, recomenda a frequência de corte do filtro π (C-L-C) e os componentes, e confere a perda de inserção em cada ponto contra os limites da CISPR 15. No exemplo: f<sub>c</sub> 56,8 kHz, L 280 µH, C1 = C2 = 56 nF.','EMC test analysis tab: from the points measured in a conducted-emission test, the tool computes the required attenuation with a 6 dB margin, recommends the π (C-L-C) filter cutoff and components, and checks the insertion loss at each point against the CISPR 15 limits. In the example: f<sub>c</sub> 56.8 kHz, L 280 µH, C1 = C2 = 56 nF.'),
+ m:T('Outras abas: filtros diferenciais (π, T, π duplo, L), π balanceado (modo diferencial e comum), THD e harmônicas (IEC 61000-3-2), valley-fill, normas para iluminação e base de equações. Exporta gráfico PNG, CSV e relatório PDF.','Other tabs: differential filters (π, T, double π, L), balanced π (differential and common mode), THD and harmonics (IEC 61000-3-2), valley-fill, lighting standards and equation base. Exports PNG charts, CSV and PDF reports.')},
+ {img:'img/gerador-relatorio.webp',w:1037,h:1685,tall:1,t:'Gerador de relatório de projeto',
+ c:T('Une os PDFs e prints do projeto (esquema elétrico, cálculo do filtro π, modelo SPICE e simulações no LTspice) em um único relatório com capa, sumário, tabela de parâmetros elétricos e histórico de revisões. Cada seção aceita anexar, colar ou arrastar arquivos e pode ser reordenada.','Merges the project PDFs and screenshots (schematic, π filter sizing, SPICE model and LTspice simulations) into a single report with cover, contents, electrical parameter table and revision history. Each section accepts attached, pasted or dragged files and can be reordered.'),
+ m:T('Roda inteiro no navegador, com rascunhos e templates salvos, importação e exportação do projeto em JSON e estimativa do número de páginas do relatório final.','Runs entirely in the browser, with saved drafts and templates, project import and export as JSON and an estimate of the final report page count.')},
+ {img:'img/bancada-de-estudos.webp',w:1440,h:900,t:'Bancada de Estudos',
+ c:T('Site de referência com 142 tópicos de matemática, física, engenharia eletrônica e fundamentos complementares. Cada tópico traz teoria, diagrama, fórmulas-chave renderizadas e exemplo resolvido. Na tela: séries e transformada de Fourier, a origem do espectro de harmônicas da EMI conduzida.','Reference site with 142 topics in mathematics, physics, electronics engineering and complementary fundamentals. Each topic has theory, a diagram, rendered key formulas and a worked example. On screen: Fourier series and transform, the origin of the conducted-EMI harmonic spectrum.'),
+ m:T('Navegação por área, disciplina e tópico, com busca, e versão estática sem JavaScript para leitura em qualquer celular.','Navigation by area, subject and topic, with search, and a static no-JavaScript version for reading on any phone.')},
+ {img:'img/calculadora-eficiencia.webp',w:1600,h:1090,t:'Calculadora de eficiência energética',
+ c:T('Classificação de produtos LED para o Brasil (Portaria INMETRO 231/2026) e a Europa (Ecodesign UE 2019/2020 e etiquetagem UE 2019/2015). Calcula a eficácia η = Φ/P e a eficácia mínima exigida a partir de P<sub>máx</sub> = C·(L + Φ/(F·η<sub>ref</sub>))·R, com os fatores de tipo de fonte e antiofuscamento (C), conectividade (L), distribuição do fluxo (F) e IRC (R), e indica a classe de A a G. Na tela: três versões de um produto comparadas lado a lado.','Classification of LED products for Brazil (INMETRO Ordinance 231/2026) and Europe (EU Ecodesign 2019/2020 and EU energy labelling 2019/2015). Computes the efficacy η = Φ/P and the minimum required efficacy from P<sub>max</sub> = C·(L + Φ/(F·η<sub>ref</sub>))·R, with the light-source type and anti-glare (C), connectivity (L), flux distribution (F) and CRI (R) factors, and gives the A to G class. On screen: three versions of a product compared side by side.'),
+ m:T('Em coautoria com Ezequias da Cunha. Comparação de até quatro resultados, relatório em PDF em português ou inglês e tema claro e escuro.','Co-authored with Ezequias da Cunha. Comparison of up to four results, PDF report in Portuguese or English and light and dark themes.')}];
+let shIdx=0;
+function buildShots(){
+  $('shots').innerHTML=SHOTS.map((s,i)=>'<figure class="shot'+(s.tall?' tall':'')+'" data-i="'+i+'"><a href="'+s.img+'" target="_blank" rel="noopener" aria-label="'+esc(s.t)+'"><img src="'+s.img+'" width="'+s.w+'" height="'+s.h+'" alt="'+esc(s.t+' — '+L(s.c).replace(/<\/?sub>/g,''))+'" loading="lazy"></a><figcaption><b>'+esc(s.t)+'</b>'+esc(L(s.c)).replace(/&lt;(\/?)sub&gt;/g,'<$1sub>')+'<small>'+esc(L(s.m))+'</small></figcaption></figure>').join('');
+  $('shotnav').hidden=SHOTS.length<2;$('shCount').textContent=(shIdx+1)+' / '+SHOTS.length;
+}
+const goShot=i=>{shIdx=(i+SHOTS.length)%SHOTS.length;const f=$('shots').children[shIdx];if(f)$('shots').scrollTo({left:f.offsetLeft-$('shots').offsetLeft,behavior:'smooth'});$('shCount').textContent=(shIdx+1)+' / '+SHOTS.length};
+$('shPrev').addEventListener('click',()=>goShot(shIdx-1));$('shNext').addEventListener('click',()=>goShot(shIdx+1));
+$('shots').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goShot(shIdx+1)}if(e.key==='ArrowLeft'){e.preventDefault();goShot(shIdx-1)}});
+$('shots').addEventListener('scroll',()=>{const w=$('shots').clientWidth;if(w){const i=Math.round($('shots').scrollLeft/(w+16));if(i!==shIdx){shIdx=i;$('shCount').textContent=(i+1)+' / '+SHOTS.length}}},{passive:true});
+
+function drawLab(){drawEMI();buildTHD();drawTHD();buildModels();MODELS.forEach(drawModel);drawTrafo();buildSMG();drawCaseEMI();buildTB();buildCIR();buildShots()}
 
 const root=document.documentElement;
 const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';

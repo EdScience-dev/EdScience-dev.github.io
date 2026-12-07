@@ -11,6 +11,7 @@ Publicado com GitHub Pages em **https://edscience-dev.github.io**
 | `index.html` | Página única do portfólio (HTML/CSS, autocontido) |
 | `cv/Edelvan-Chagas-CV-PT.pdf` | Currículo em português |
 | `cv/Edelvan-Chagas-CV-EN.pdf` | Currículo em inglês |
+| `img/` | Capturas de tela dos aplicativos exibidas no carrossel da seção Software (WebP) |
 | `.nojekyll` | Diz ao GitHub Pages para servir os arquivos como estão |
 
 ## Como publicar
