@@ -77,14 +77,28 @@ table.mini td:first-child{white-space:nowrap}
 .card dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;font-size:16px}
 .card dt{font-weight:600;color:var(--mute)}
 .card dd{margin:0}
-.steps{display:flex;flex-wrap:wrap;gap:0;margin:18px 0 26px;counter-reset:s}
-.steps div{flex:1 1 140px;border-top:4px solid var(--cu);padding:10px 14px 0 0;position:relative}
-.steps div::before{content:"";position:absolute;top:-9px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:4px solid var(--cu)}
+.steps{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:26px 12px;margin:18px 0 30px}
+.steps[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.steps[data-n="1"]{grid-template-columns:minmax(0,1fr);gap:18px}
+.steps>div{position:relative;padding-top:40px}
+.steps[data-n="1"]>div{padding:0 0 0 44px}
+.steps .sinew{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .steps b{display:block;font-family:Archivo,system-ui,sans-serif;font-size:16px}
 .steps span{font-size:15px;color:var(--mute)}
 .crit{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none;font-size:15px}
-.crit li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--panel);white-space:nowrap}
+.crit li{position:relative}
+.crit .cb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:baseline;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--panel);color:var(--ink);white-space:nowrap;transition:border-color .15s,background-color .15s}
+.crit .cb:hover{border-color:var(--cu)}
+.crit .cb[aria-expanded=true]{border-color:var(--cu);background:color-mix(in srgb,var(--cu) 16%,var(--panel))}
+.crit .cb:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
 .crit li b{color:var(--cu2);font-weight:700;margin-right:6px}
+.crit-hint{margin:0 0 12px;font-size:15px;color:var(--mute)}
+.cpop{position:absolute;z-index:4;top:calc(100% + 11px);left:0;width:min(340px,calc(100vw - 32px));box-sizing:border-box;background:var(--bg);color:var(--ink);border:1px solid var(--cu);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.45;white-space:normal;box-shadow:0 12px 30px #00000038;transform:translateX(var(--dx,0px));animation:popin .16s ease-out}
+.cpop::before{content:"";position:absolute;top:-7px;left:var(--ax,22px);width:12px;height:12px;background:inherit;border-left:1px solid var(--cu);border-top:1px solid var(--cu);transform:rotate(45deg)}
+.cpop strong{display:block;font-family:Archivo,system-ui,sans-serif;font-size:15px;margin-bottom:4px;color:var(--cu2)}
+.cpop[hidden]{display:none}
+@keyframes popin{from{opacity:0;transform:translate(var(--dx,0px),-4px)}}
+@media(prefers-reduced-motion:reduce){.cpop{animation:none}}
 .crit em{font-style:normal;color:var(--cu2);font-weight:600;white-space:nowrap}
 .alt{background:var(--panel);border-block:1px solid var(--line)}
 table{border-collapse:collapse;width:100%;font-size:16px}
@@ -155,7 +169,7 @@ footer h2{color:var(--silk);margin-bottom:16px}
 @media(max-width:900px){.hero .top,.calc{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:960px){html{scroll-padding-top:112px}nav .links{display:flex;order:3;flex-basis:100%;gap:18px;overflow-x:auto;padding-bottom:2px}}
 @media(max-width:900px){.edu{grid-template-columns:minmax(0,1fr)!important}}
-@media(max-width:600px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0;white-space:normal}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute);font-weight:600}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}.stack td:first-child{font-size:17px;font-weight:700}.stack td:first-child::before{display:none}.facts{gap:8px}.facts strong{font-size:24px}.facts span{font-size:13px;line-height:1.35;display:block}.facts div{padding-left:8px}.card{padding:16px}.card dl{grid-template-columns:minmax(0,1fr);gap:0}.card dt{font-size:13px;margin-top:10px}.card dt:first-child{margin-top:4px}.steps{flex-direction:column;border-left:4px solid var(--cu);margin:18px 0 26px 7px}.steps div{flex:none;border-top:0;padding:0 0 12px 18px}.steps div::before{top:3px;left:-13px}#f{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}#f .btn{grid-column:1/-1;margin-bottom:16px}.calc .u{width:auto}.res{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.res strong{font-size:20px}.res span{font-size:13px;line-height:1.3;display:block}.res div{padding-left:8px}#bode{min-height:280px}.crit li{font-size:14px;padding:5px 12px}.appgrid{gap:10px}h2{font-size:28px}.lead{font-size:16px}}
+@media(max-width:600px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0;white-space:normal}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute);font-weight:600}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}.stack td:first-child{font-size:17px;font-weight:700}.stack td:first-child::before{display:none}.facts{gap:8px}.facts strong{font-size:24px}.facts span{font-size:13px;line-height:1.35;display:block}.facts div{padding-left:8px}.card{padding:16px}.card dl{grid-template-columns:minmax(0,1fr);gap:0}.card dt{font-size:13px;margin-top:10px}.card dt:first-child{margin-top:4px}#f{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}#f .btn{grid-column:1/-1;margin-bottom:16px}.calc .u{width:auto}.res{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.res strong{font-size:20px}.res span{font-size:13px;line-height:1.3;display:block}.res div{padding-left:8px}#bode{min-height:280px}.crit .cb{font-size:14px;padding:5px 12px}.appgrid{gap:10px}h2{font-size:28px}.lead{font-size:16px}}
 .frm{display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;grid-column:1/-1}
 .presets .btn{padding:8px 12px;font-size:14px}
@@ -294,6 +308,7 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 <p class="lead"><span class="pt">Cadeia de projeto em estágios (Stage-Gate com modelo V e controle de mudanças ECR/ECO), automatizada em Python onde possível, com o objetivo de aprovar a certificação na primeira rodada.</span><span class="en">A staged design chain (Stage-Gate with V-model and ECR/ECO change control), automated in Python where possible, aiming for first-pass certification.</span></p>
 <div class="steps" id="steps"></div>
 <h3 style="margin-bottom:10px"><span class="pt">Design Review: 14 critérios, nota de 0 a 10, meta acima de 9</span><span class="en">Design review: 14 criteria, scored 0 to 10, target above 9</span></h3>
+<p class="crit-hint"><span class="pt">Clique em um critério para ver o que é avaliado.</span><span class="en">Click a criterion to see what is assessed.</span></p>
 <ul class="crit" id="crit"></ul>
 </div></section>
 
@@ -525,6 +540,21 @@ r:T('Apresentação técnica e relatórios formais entregues à engenharia.','Te
 const steps=[[T('Dimensionamento','Sizing'),T('Equações e planilhas','Equations and sheets')],[T('Modelo SPICE','SPICE model'),T('Componentes e CIs','Parts and ICs')],[T('Simulação','Simulation'),'LTspice'],[T('Filtro EMI','EMI filter'),T('Filtro π','π filter')],[T('Layout','Layout'),T('PDF para o layout','PDF to layout')],[T('Protótipo','Prototype'),T('Medição em bancada','Bench measurement')],['Design Review',T('14 critérios','14 criteria')]];
 
 const crit=[T('Funcionalidade','Functionality'),T('Estabilidade da malha','Loop stability'),T('Eficiência e perdas','Efficiency and losses'),T('Dimensionamento térmico','Thermal sizing'),T('Seleção de componentes','Component selection'),T('Tolerâncias','Tolerances'),T('Envelhecimento','Ageing'),'Derating',T('EMI conduzida','Conducted EMI'),T('EMI radiada','Radiated EMI'),T('Imunidade','Immunity'),T('Segurança elétrica','Electrical safety'),'DFM',T('Custo','Cost')];
+const critD=[
+T('O circuito cumpre a especificação em toda a faixa de entrada, carga e temperatura: corrente e tensão de saída, partida, dimerização e proteções (curto, circuito aberto, sobretensão).','The circuit meets the specification across the full input, load and temperature range: output current and voltage, start-up, dimming and protections (short circuit, open circuit, overvoltage).'),
+T('Margens de fase e de ganho da malha de controle (alvo típico: MF ≥ 45° e MG ≥ 10 dB) e resposta a degraus de carga e de linha, sem oscilação em nenhum ponto de operação.','Phase and gain margins of the control loop (typical target: PM ≥ 45° and GM ≥ 10 dB) and response to load and line steps, with no oscillation at any operating point.'),
+T('Balanço de perdas por componente (condução, comutação, núcleo, snubber, retificação) e eficiência em carga nominal e parcial, atacando primeiro as maiores parcelas.','Loss budget per component (conduction, switching, core, snubber, rectification) and efficiency at full and partial load, tackling the largest shares first.'),
+T('Temperatura de junção e dos componentes críticos (MOSFET, diodos, eletrolíticos, magnéticos) na pior condição de ambiente e de invólucro, com margem até os limites.','Junction and critical-part temperatures (MOSFET, diodes, electrolytics, magnetics) under the worst ambient and enclosure condition, with margin to the limits.'),
+T('Escolha justificada de CIs, semicondutores, capacitores e magnéticos por desempenho, disponibilidade, segunda fonte e ciclo de vida.','Justified choice of ICs, semiconductors, capacitors and magnetics by performance, availability, second source and life cycle.'),
+T('Análise de pior caso e Monte Carlo com a tolerância de cada componente e a dispersão dos parâmetros dos CIs, para manter toda a produção dentro da especificação.','Worst-case and Monte Carlo analysis with each part tolerance and the spread of IC parameters, to keep the whole production within specification.'),
+T('Deriva dos parâmetros ao longo da vida útil: vida do eletrolítico em função da temperatura, depreciação do fluxo do LED (LM-80 e TM-21) e deriva de resistores e capacitores.','Parameter drift over the service life: electrolytic life as a function of temperature, LED lumen depreciation (LM-80 and TM-21) and resistor and capacitor drift.'),
+T('Cada componente trabalha abaixo dos seus valores nominais de tensão, corrente, potência e temperatura, com a margem definida no projeto (por exemplo, até 80 % da tensão nominal).','Every part runs below its voltage, current, power and temperature ratings by the margin set in the design (for example, up to 80 % of rated voltage).'),
+T('Emissão na rede de 9 kHz a 30 MHz frente aos limites da CISPR 15 / EN 55015, estimada por simulação e conferida em pré-ensaio com margem de segurança.','Mains emission from 9 kHz to 30 MHz against the CISPR 15 / EN 55015 limits, estimated by simulation and checked in pre-compliance testing with a safety margin.'),
+T('Emissão radiada acima de 30 MHz (CISPR 15): área dos laços de corrente, dv/dt e di/dt de comutação, roteamento e blindagem no layout.','Radiated emission above 30 MHz (CISPR 15): current-loop area, switching dv/dt and di/dt, routing and shielding in the layout.'),
+T('Robustez a surto, ESD, transientes rápidos (EFT), quedas de tensão e campos de RF, conforme a IEC 61547 para equipamentos de iluminação.','Robustness to surge, ESD, fast transients (EFT), voltage dips and RF fields, per IEC 61547 for lighting equipment.'),
+T('Isolação, distâncias de escoamento e de isolação, rigidez dielétrica, corrente de fuga e proteção contra choque, conforme a IEC 61347 e a IEC 60598.','Insulation, creepage and clearance distances, dielectric strength, leakage current and shock protection, per IEC 61347 and IEC 60598.'),
+T('Projeto para manufatura: footprints padronizados, componentes de montagem automática, pontos de teste, painelização e regras do fabricante da placa.','Design for manufacturing: standard footprints, pick-and-place parts, test points, panelization and the board maker rules.'),
+T('Custo da lista de materiais e da montagem frente ao alvo do produto, avaliando alternativas mais baratas sem perder nota nos outros critérios.','Bill-of-materials and assembly cost against the product target, evaluating cheaper alternatives without losing score on the other criteria.')];
 
 const coau=T('Em coautoria com Ezequias da Cunha','Co-authored with Ezequias da Cunha');
 const apps=[
@@ -566,14 +596,47 @@ function render(){
   $('skills').innerHTML=skills.map(r=>'<tr>'+r.map((c,i)=>'<td data-l="'+esc(L(sh[i]))+'">'+esc(L(c))+'</td>').join('')+'</tr>').join('');
   const h=[T('Problema','Problem'),T('Método','Method'),T('Resultado','Result')];
   $('cases').innerHTML=cases.map(c=>'<article class="card'+(c.wide?' wide':'')+'"><span class="tag">'+esc(L(c.tag))+'</span><h3>'+esc(L(c.t)).replace(/-(?=\d)/g,'\u2011')+'</h3><dl><dt>'+esc(L(h[0]))+'</dt><dd>'+esc(L(c.p))+'</dd><dt>'+esc(L(h[1]))+'</dt><dd>'+esc(L(c.m))+'</dd><dt>'+esc(L(h[2]))+'</dt><dd>'+esc(L(c.r))+'</dd></dl>'+(c.tbl?tb(c.tbl,'mini'):'')+(c.kpi?'<div class="res kpi">'+c.kpi.map(k=>'<div><strong>'+esc(lang==='pt'?k[0]:k[1])+'</strong><span>'+esc(L(k[2]))+'</span></div>').join('')+'</div>':'')+(c.emi?'<p class="cehd">'+esc(L(T('Picos de emissão conduzida simulados (linha L): quase-pico ● e média ○, contra a EN 55015 / CISPR 15','Simulated conducted-emission peaks (line L): quasi-peak ● and average ○, against EN 55015 / CISPR 15')))+'</p><div class="fig chart ce"><svg id="ceSvg"></svg></div>':'')+(c.note?'<p class="note" style="margin:8px 0 0">'+esc(L(c.note))+'</p>':'')+'</article>').join('');
-  $('steps').innerHTML=steps.map(s=>'<div><b>'+esc(L(s[0]))+'</b><span>'+esc(L(s[1]))+'</span></div>').join('');
-  $('crit').innerHTML=crit.map((c,i)=>'<li><b>'+(i+1)+'</b>'+esc(L(c))+'</li>').join('');
+  $('steps').innerHTML='<svg class="sinew" aria-hidden="true"></svg>'+steps.map(s=>'<div><b>'+esc(L(s[0]))+'</b><span>'+esc(L(s[1]))+'</span></div>').join('');drawSteps();
+  $('crit').innerHTML=crit.map((c,i)=>'<li><button type="button" class="cb" aria-expanded="false" aria-controls="cp'+i+'"><b>'+(i+1)+'</b>'+esc(L(c))+'</button><div class="cpop" id="cp'+i+'" hidden><strong>'+(i+1)+'. '+esc(L(c))+'</strong>'+esc(L(critD[i]))+'</div></li>').join('');
   const card=a=>'<div><small>'+esc(L(a[1]))+'</small><b>'+esc(L(a[0]))+'</b><p>'+esc(L(a[2]))+'</p></div>';
   $('apps').innerHTML='<h3 class="grp">'+esc(L(T('Autoria própria','Sole author')))+'</h3><div class="appgrid">'+apps.filter(a=>!a[3]).map(card).join('')+'</div><h3 class="grp">'+esc(L(coau))+'</h3><div class="appgrid">'+apps.filter(a=>a[3]).map(card).join('')+'</div>';
   const tl=a=>a.map(e=>'<li><time>'+esc(L(e[0]))+'</time><span>'+esc(L(e[1]))+'</span></li>').join('');
   $('edu').innerHTML=tl(edu);$('exp').innerHTML=tl(exp);
   drawLoop();calc();drawLab();
 }
+
+function drawSteps(){
+  const el=$('steps'),sv=el&&el.querySelector('.sinew');if(!sv)return;
+  const W=el.clientWidth;if(!W)return;
+  const n=W>=940?7:W>=520?4:1;if(el.dataset.n!=String(n))el.dataset.n=n;
+  const its=[...el.children].filter(c=>c.tagName==='DIV'),f=v=>v.toFixed(1),pts=[];let d='';
+  if(n===1){
+    const A=9,x0=16,ys=its.map(it=>it.offsetTop+13);
+    d='M'+x0+','+f(ys[0]);
+    for(let i=0;i<ys.length-1;i++){const y1=ys[i],y2=ys[i+1],sg=i%2?-1:1;for(let k=1;k<=28;k++){const t=k/28;d+=' L'+f(x0+sg*A*Math.sin(Math.PI*t))+','+f(y1+(y2-y1)*t)}}
+    ys.forEach(y=>pts.push([x0,y]));
+  }else{
+    const A=11,p=its[1].offsetLeft-its[0].offsetLeft,rows=new Map();
+    its.forEach(it=>{const t=it.offsetTop;if(!rows.has(t))rows.set(t,[]);rows.get(t).push(it)});
+    rows.forEach((r,top)=>{const yc=top+16,x0=r[0].offsetLeft+7,y=x=>f(yc-A*Math.sin(Math.PI*(x-x0)/p));
+      d+='M'+x0+','+y(x0);for(let x=x0+2;x<W;x+=2)d+=' L'+x+','+y(x);d+=' L'+W+','+y(W);
+      r.forEach(it=>pts.push([it.offsetLeft+7,yc]))});
+  }
+  sv.innerHTML='<path d="'+d+'" fill="none" stroke="var(--cu)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(q=>'<circle cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="5" fill="var(--bg)" stroke="var(--cu)" stroke-width="4"/>').join('');
+}
+new ResizeObserver(drawSteps).observe($('steps'));
+
+function closeCrit(){let was=null;document.querySelectorAll('#crit .cb[aria-expanded=true]').forEach(b=>{b.setAttribute('aria-expanded','false');$(b.getAttribute('aria-controls')).hidden=true;was=b});return was}
+function openCrit(b){
+  const pop=$(b.getAttribute('aria-controls'));b.setAttribute('aria-expanded','true');pop.hidden=false;
+  pop.style.setProperty('--dx','0px');const r=pop.getBoundingClientRect(),vw=document.documentElement.clientWidth;let dx=0;
+  if(r.right>vw-12)dx=vw-12-r.right;if(r.left+dx<12)dx=12-r.left;pop.style.setProperty('--dx',dx+'px');
+  const bb=b.getBoundingClientRect();pop.style.setProperty('--ax',Math.max(14,Math.min(r.width-26,bb.left+bb.width/2-(r.left+dx)-6))+'px');
+}
+$('crit').addEventListener('click',e=>{const b=e.target.closest('.cb');if(!b)return;const was=b.getAttribute('aria-expanded')==='true';closeCrit();if(!was)openCrit(b)});
+document.addEventListener('click',e=>{if(!e.target.closest('#crit'))closeCrit()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=closeCrit();if(b)b.focus()}});
+window.addEventListener('resize',()=>closeCrit());
 
 const loopSvg=$('loopSvg');
 const nodes=[[T('Circuito','Circuit'),'LTspice · SPICE',T('perdas P_d, V_f(T_j)','losses P_d, V_f(T_j)')],[T('Térmico','Thermal'),'Ansys','T_j = T_s + R_th·P'],[T('Fotométrico','Photometric'),'SPEOS',T('fluxo Φ(T_j), lm/W','flux Φ(T_j), lm/W')],[T('Bancada','Bench'),T('medição','measurement'),T('correlação','correlation')]];
@@ -935,6 +998,9 @@ const SHOTS=[{img:'img/spicemodelgenerator.webp',w:1600,h:828,t:'SpiceModelGener
  {img:'img/bancada-de-estudos.webp',w:1440,h:900,t:'Bancada de Estudos',
  c:T('Site de referência com 142 tópicos de matemática, física, engenharia eletrônica e fundamentos complementares. Cada tópico traz teoria, diagrama, fórmulas-chave renderizadas e exemplo resolvido. Na tela: séries e transformada de Fourier, a origem do espectro de harmônicas da EMI conduzida.','Reference site with 142 topics in mathematics, physics, electronics engineering and complementary fundamentals. Each topic has theory, a diagram, rendered key formulas and a worked example. On screen: Fourier series and transform, the origin of the conducted-EMI harmonic spectrum.'),
  m:T('Navegação por área, disciplina e tópico, com busca, e versão estática sem JavaScript para leitura em qualquer celular.','Navigation by area, subject and topic, with search, and a static no-JavaScript version for reading on any phone.')},
+ {img:'img/sdcm-driver-led.webp',w:1063,h:1736,tall:1,t:'SDCM no dimensionamento do driver de LED',
+ c:T('Calcula quanta tolerância de corrente de saída do driver cabe no orçamento de cor (SDCM) do produto. Combina a sensibilidade do LED à temperatura, o bin de cromaticidade, a térmica do conjunto e a tolerância, a deriva térmica e a deriva na vida do driver, e compara o total estatístico com o alvo menos a banda de guarda de medição. No exemplo: tolerância admissível de ±16,08 %, 2,93 SDCM estimado para um alvo de 3,0 e T<sub>j</sub> de 64,4 °C.','Computes how much driver output-current tolerance fits in the product colour budget (SDCM). It combines the LED temperature sensitivity, the chromaticity bin, the assembly thermals and the driver tolerance, thermal drift and lifetime drift, and compares the statistical total with the target minus the measurement guard band. In the example: ±16.08 % allowable tolerance, 2.93 SDCM estimated for a 3.0 target and T<sub>j</sub> of 64.4 °C.'),
+ m:T('Elipse de cromaticidade em torno do centro nominal, tabela do orçamento por parcela (Δx, Δy), desbalanço entre strings em paralelo, abas de base de equações e glossário e relatório para impressão.','Chromaticity ellipse around the nominal centre, budget table per contribution (Δx, Δy), imbalance between parallel strings, equation-base and glossary tabs and a printable report.')},
  {img:'img/calculadora-eficiencia.webp',w:1600,h:1090,t:'Calculadora de eficiência energética',
  c:T('Classificação de produtos LED para o Brasil (Portaria INMETRO 231/2026) e a Europa (Ecodesign UE 2019/2020 e etiquetagem UE 2019/2015). Calcula a eficácia η = Φ/P e a eficácia mínima exigida a partir de P<sub>máx</sub> = C·(L + Φ/(F·η<sub>ref</sub>))·R, com os fatores de tipo de fonte e antiofuscamento (C), conectividade (L), distribuição do fluxo (F) e IRC (R), e indica a classe de A a G. Na tela: três versões de um produto comparadas lado a lado.','Classification of LED products for Brazil (INMETRO Ordinance 231/2026) and Europe (EU Ecodesign 2019/2020 and EU energy labelling 2019/2015). Computes the efficacy η = Φ/P and the minimum required efficacy from P<sub>max</sub> = C·(L + Φ/(F·η<sub>ref</sub>))·R, with the light-source type and anti-glare (C), connectivity (L), flux distribution (F) and CRI (R) factors, and gives the A to G class. On screen: three versions of a product compared side by side.'),
  m:T('Em coautoria com Ezequias da Cunha. Comparação de até quatro resultados, relatório em PDF em português ou inglês e tema claro e escuro.','Co-authored with Ezequias da Cunha. Comparison of up to four results, PDF report in Portuguese or English and light and dark themes.')}];
