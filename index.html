@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio Edelvan Chagas</title>
+<meta name="claude:search" content="Bilingual (Portuguese/English) engineering portfolio for an electronics project engineer in circuit simulation (CAE), LED drivers and conducted EMI. Shows a co-simulation loop, anonymised case studies, in-house software, and interactive tools: LC filter Bode plot, EMI harmonic spectrum against CISPR 15, THD and power factor builder, SPICE models of real components and a flyback transformer winding view. PCB-styled, light and dark themes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work portfolio for engineers, recruiters and academics: precise, dense, calm
+   IDEA a printed circuit board: soldermask fields, copper traces, silkscreen labels
+   PICTURE the CAE co-simulation loop drawn as copper traces linking four footprints, a signal travelling the loop
+   COLOUR soldermask green ground in bands, copper accent, silkscreen white; white/near-black body
+   TYPE Archivo 800 display + Source Sans 3 text
+   LAYOUT title across the top of the green band, loop full width beneath; phone stacks the loop vertically */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1310);--ink:light-dark(#101915,#e6eee9);--mute:light-dark(#4a5a52,#9db0a6);--line:light-dark(#d7e0db,#22352c);--panel:light-dark(#f2f6f3,#111d18);--mask:light-dark(#0f3b2c,#0a2a1f);--mask2:light-dark(#14503c,#0f3a2b);--cu:#d38a3d;--cu2:light-dark(#9c5d1c,#e7a35c);--silk:#f3f0e6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-lang=en] .pt{display:none}
+:root:not([data-lang=en]) .en{display:none}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.58 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;margin-bottom:10px}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 12px}
+a{color:var(--cu2)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:68ch}
+nav{position:sticky;top:0;z-index:5;background:var(--mask);color:var(--silk);border-bottom:1px solid #ffffff1f;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px 0}
+nav b{font-family:Archivo,system-ui,sans-serif;font-weight:800;margin-right:auto}
+nav a{color:var(--silk);text-decoration:none;opacity:.85;font-size:15px;white-space:nowrap}
+nav a:hover{opacity:1;text-decoration:underline}
+.links{display:contents}
+.links a{flex:none}
+.thm{all:unset;box-sizing:border-box;cursor:pointer;width:36px;height:36px;border:1px solid #ffffff55;border-radius:50%;display:grid;place-items:center;color:var(--silk);flex:none}
+.thm:hover{border-color:var(--cu)}
+.thm:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.thm svg{width:18px;height:18px}
+.lang{display:flex;border:1px solid #ffffff55;border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 12px;min-height:32px;display:flex;align-items:center;font:600 14px "Source Sans 3";color:var(--silk)}
+.lang button[aria-pressed=true]{background:var(--cu);color:#1a0f04}
+.lang button:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.nickname-badge{display:flex;align-items:center;gap:8px;background:#1A1F26;border:1px solid #2B323D;border-radius:999px;padding:6px 14px 6px 10px;font-family:'IBM Plex Mono','JetBrains Mono',ui-monospace,Menlo,monospace;font-size:12.5px;letter-spacing:.04em;color:#E7E9EC;box-shadow:0 2px 10px rgba(0,0,0,.25);white-space:nowrap}
+.nickname-badge:hover{border-color:#5FC9C0}
+.nickname-badge .atom-icon{width:18px;height:18px;flex:none}
+.nickname-badge .atom-icon circle.nucleus{fill:#E8A33D}
+.nickname-badge .atom-icon ellipse{fill:none;stroke:#5FC9C0;stroke-width:1.4}
+@media(max-width:600px){nav .wrap{column-gap:10px}nav b{font-size:15px}.lang button{padding:6px 9px}}
+@media(max-width:400px){nav .wrap{column-gap:8px}nav b{font-size:14px}.lang button{padding:5px 7px;font-size:13px}.thm{width:32px;height:32px}.nickname-badge{padding:4px 8px 4px 6px!important;font-size:10.5px!important;gap:5px!important;letter-spacing:.02em}}
+@media(max-width:860px){.nickname-badge{padding:5px 10px 5px 8px;font-size:11px}.nickname-badge .atom-icon{width:15px;height:15px}}
+.hero{background:var(--mask);color:var(--silk);background-image:radial-gradient(#ffffff10 1px,transparent 1px);background-size:18px 18px}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:22px}
+.hero p{color:#d9e5dd;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.facts div{border-left:2px solid var(--cu);padding-left:10px}
+.facts strong{display:block;font:800 clamp(24px,3vw,32px)/1.1 Archivo,system-ui,sans-serif;color:var(--silk)}
+.facts span{font-size:14px;color:#c4d4ca}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#loop{min-height:330px}
+.cap{font-size:14px;color:#c4d4ca;margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px}
+.card h3{margin-bottom:8px}
+.card.wide{grid-column:1/-1}
+.card .scroll{margin-top:14px}
+table.mini{font-size:15px}
+table.mini td:first-child{white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--cu2);margin-bottom:6px}
+.card dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;font-size:16px}
+.card dt{font-weight:600;color:var(--mute)}
+.card dd{margin:0}
+.steps{display:flex;flex-wrap:wrap;gap:0;margin:18px 0 26px;counter-reset:s}
+.steps div{flex:1 1 140px;border-top:4px solid var(--cu);padding:10px 14px 0 0;position:relative}
+.steps div::before{content:"";position:absolute;top:-9px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:4px solid var(--cu)}
+.steps b{display:block;font-family:Archivo,system-ui,sans-serif;font-size:16px}
+.steps span{font-size:15px;color:var(--mute)}
+.crit{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none;font-size:15px}
+.crit li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--panel);white-space:nowrap}
+.crit li b{color:var(--cu2);font-weight:700;margin-right:6px}
+.crit em{font-style:normal;color:var(--cu2);font-weight:600;white-space:nowrap}
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Archivo,system-ui,sans-serif;font-size:15px;color:var(--mute);font-weight:700}
+td:first-child{font-weight:600;white-space:nowrap}
+.calc{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+.calc label{display:block;font-weight:600;font-size:15px;margin:0 0 4px}
+.calc .in{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+#f{display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+#f .btn{justify-self:start}
+.calc input{width:100%;font:16px "Source Sans 3";padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.calc .u{white-space:nowrap;color:var(--mute);width:3em}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-bottom:10px}
+.res div{border-left:3px solid var(--cu);padding-left:10px}
+.res strong{display:block;font:800 clamp(24px,3vw,32px)/1.1 Archivo,system-ui,sans-serif;white-space:nowrap}
+.res span{font-size:14px;color:var(--mute)}
+#bode{min-height:320px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.note{font-size:14px;color:var(--mute)}
+.btn{all:unset;cursor:pointer;font:600 15px "Source Sans 3";padding:10px 14px;min-height:24px;border:1px solid var(--line);border-radius:4px;display:inline-block}
+.btn:hover{border-color:var(--cu)}
+.grp{font-size:18px;margin:26px 0 12px}
+.grp:first-child{margin-top:0}
+@media(min-width:1100px){.appgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.appgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5em),1fr));gap:14px 18px}
+.appgrid div{border-top:2px solid var(--line);padding-top:10px}
+.apps b{font-family:Archivo,system-ui,sans-serif}
+.apps small{display:block;color:var(--cu2);font-size:13px;font-weight:600}
+.apps p{font-size:16px;color:var(--mute);margin:4px 0 0}
+.apps p.co{font-size:14px;color:var(--ink);font-weight:600}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tl time{font-family:Archivo,system-ui,sans-serif;font-weight:700;color:var(--cu2);white-space:nowrap}
+footer{background:var(--mask);color:var(--silk)}
+footer h2{color:var(--silk);margin-bottom:16px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:12px}
+.ci{display:block;padding:14px 16px;border:1px solid #ffffff33;border-radius:6px;text-decoration:none;color:var(--silk);min-height:44px}
+.ci:hover{border-color:var(--cu);background:#ffffff0d}
+.ci small{display:block;font-size:13px;color:#c4d4ca}
+.ci b{font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin-top:24px;padding-top:14px;border-top:1px solid #ffffff26;font-size:14px;color:#c4d4ca}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #ffffff66;border-radius:999px;color:var(--silk);text-decoration:none;font-weight:600;font-size:15px}
+.cbtn:hover{border-color:var(--cu)}
+.cbtn.pri{background:var(--cu);border-color:var(--cu);color:#1a0f04}
+.cbtn:focus-visible,.ci:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.hero .top,.calc{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){html{scroll-padding-top:112px}nav .links{display:flex;order:3;flex-basis:100%;gap:18px;overflow-x:auto;padding-bottom:2px}}
+@media(max-width:900px){.edu{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:600px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0;white-space:normal}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute);font-weight:600}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}.stack td:first-child{font-size:17px;font-weight:700}.stack td:first-child::before{display:none}.facts{gap:8px}.facts strong{font-size:24px}.facts span{font-size:13px;line-height:1.35;display:block}.facts div{padding-left:8px}.card{padding:16px}.card dl{grid-template-columns:minmax(0,1fr);gap:0}.card dt{font-size:13px;margin-top:10px}.card dt:first-child{margin-top:4px}.steps{flex-direction:column;border-left:4px solid var(--cu);margin:18px 0 26px 7px}.steps div{flex:none;border-top:0;padding:0 0 12px 18px}.steps div::before{top:3px;left:-13px}#f{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}#f .btn{grid-column:1/-1;margin-bottom:16px}.calc .u{width:auto}.res{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.res strong{font-size:20px}.res span{font-size:13px;line-height:1.3;display:block}.res div{padding-left:8px}#bode{min-height:280px}.crit li{font-size:14px;padding:5px 12px}.appgrid{gap:10px}h2{font-size:28px}.lead{font-size:16px}}
+.frm{display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;grid-column:1/-1}
+.presets .btn{padding:8px 12px;font-size:14px}
+.presets .btn[aria-pressed=true]{border-color:var(--cu);background:color-mix(in srgb,var(--cu) 14%,transparent)}
+.chk{display:flex!important;gap:10px;align-items:center;font-size:15px!important;font-weight:400!important;margin:2px 0 14px!important;grid-column:1/-1;cursor:pointer}
+.calc .chk input{width:20px;height:20px;min-height:0;padding:0;accent-color:var(--cu);flex:none}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:0 0 8px}
+.lgd>span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.lgd .ln{width:22px;height:0;border-top:2.4px solid #d62f1f}
+.lgd .ln.dash{border-top-style:dashed}
+.lgd .st{width:3px;height:14px;background:var(--cu)}
+.lgd .st.bad{background:var(--ink)}
+.chart{min-height:340px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.sl{display:grid;grid-template-columns:3.4em minmax(0,1fr) 3.6em;gap:10px;align-items:center;margin-bottom:6px}
+.sl b{font-family:Archivo,system-ui,sans-serif;font-size:15px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.calc .sl input{padding:0;border:0;min-height:32px;background:none;accent-color:var(--cu)}
+.twoc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.wave{min-height:250px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.hb{display:grid;grid-template-columns:2.6em minmax(0,1fr) 7.4em;gap:10px;align-items:center;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.hb b{font-family:Archivo,system-ui,sans-serif}
+.hb .tr{position:relative;height:14px;background:var(--panel);border:1px solid var(--line);border-radius:3px}
+.hb .fl{position:absolute;left:0;top:0;bottom:0;background:var(--cu);border-radius:2px}
+.hb .fl.bad{background:#c8412b}
+.hb .lim{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hb .v.bad{color:#c8412b;font-weight:600}
+.hkey{font-size:13px;color:var(--mute);margin:8px 0 0}
+.cird{margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
+.cird summary{cursor:pointer;font-weight:600;font-size:15px;padding:10px 0;color:var(--cu2)}
+.tbt td:first-child{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:14px}
+.tbt td{white-space:nowrap}
+.symw{display:flex;justify-content:center;margin:6px 0 4px;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.sym{width:100%;max-width:380px;height:auto;max-height:240px}
+.mcard details{margin-top:10px;border-top:1px solid var(--line);padding-top:4px}
+.mcard summary{cursor:pointer;font-weight:600;font-size:15px;padding:8px 0;color:var(--cu2);min-height:24px}
+pre.sp.tall{max-height:380px;overflow:auto}
+.res.kpi{grid-template-columns:repeat(auto-fit,minmax(10em,1fr));margin:16px 0 4px}
+.res.kpi strong{font-size:clamp(22px,2.4vw,28px)}
+.cehd{font-size:14px;color:var(--mute);margin:14px 0 6px}
+.chart.ce{min-height:280px}
+.models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column}
+.mcard h3{margin-bottom:4px}
+.mcard .sub{font-size:15px;color:var(--mute);margin:0 0 8px}
+.dwg{width:100%;height:auto;display:block;max-width:440px}
+.dwg text{font-family:"Source Sans 3",sans-serif}
+.params{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;margin:10px 0}
+.params label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:600;color:var(--mute)}
+.params input{width:100%;font:16px "Source Sans 3";padding:8px 10px;min-height:40px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.params input:focus-visible{outline:3px solid var(--cu);outline-offset:1px}
+.zfig{min-height:220px;border:1px solid var(--line);border-radius:6px;background:var(--bg);margin-top:4px}
+.kv{font-size:14px;color:var(--mute);margin:8px 0 0}
+.kv b{color:var(--ink);white-space:nowrap}
+.code{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-top:12px}
+pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:12px 12px 12px 12px;font:13px/1.55 "IBM Plex Mono",ui-monospace,Menlo,monospace;overflow-x:auto;white-space:pre;color:var(--ink)}
+.cp{order:-1;font-size:13px!important;padding:6px 12px!important;background:var(--bg)}
+.ptab{font-size:14px;margin-top:10px}
+.ptab td,.ptab th{padding:5px 8px}
+.ptab td:first-child{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.wg{margin-bottom:8px}
+.wg b{font-family:Archivo,system-ui,sans-serif;font-size:15px}
+.thead{font-size:14px;margin:6px 0 8px;color:var(--mute)}
+.thead.bad{color:#c8412b;font-weight:600}
+.xs{display:grid;grid-template-columns:minmax(0,1fr) 15.5em;gap:18px;align-items:center}
+.xsf{min-height:300px}
+.leg{list-style:none;margin:0;padding:0;font-size:15px}
+.leg li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
+.leg i{width:14px;height:14px;border-radius:50%;margin-top:4px}
+.trow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:center}
+.trow .dwg{max-width:380px;justify-self:center}
+.trow .bot{max-width:260px}
+@media(max-width:1100px){.twoc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.models{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.xs,.trow{grid-template-columns:minmax(0,1fr)}.xsf{min-height:250px}}
+@media(max-width:600px){.frm:not(.one){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}.chart{min-height:290px}.mcard{padding:16px}.wave{min-height:210px}.hb{grid-template-columns:2.4em minmax(0,1fr) 6.6em;font-size:13px}.params input{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.tok{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<div class="nickname-badge">
+<svg class="atom-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<circle class="nucleus" cx="12" cy="12" r="2.3"/>
+<ellipse cx="12" cy="12" rx="10" ry="4.2"/>
+<ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/>
+<ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/>
+</svg>
+<span>EdScience</span>
+</div>
+<b>Edelvan Chagas</b>
+<span class="links">
+<a href="#cae"><span class="pt">CAE</span><span class="en">CAE</span></a>
+<a href="#casos"><span class="pt">Projetos</span><span class="en">Projects</span></a>
+<a href="#metodo"><span class="pt">Método</span><span class="en">Method</span></a>
+<a href="#demo"><span class="pt">Laboratório</span><span class="en">Lab</span></a>
+<a href="#modelos"><span class="pt">Modelos</span><span class="en">Models</span></a>
+<a href="#software"><span class="pt">Software</span><span class="en">Software</span></a>
+<a href="#formacao"><span class="pt">Formação</span><span class="en">Education</span></a>
+</span>
+<div class="lang" role="group" aria-label="Idioma / Language"><button id="bPT" aria-pressed="true">PT</button><button id="bEN" aria-pressed="false">EN</button></div>
+<button class="thm" id="thm" type="button"></button>
+</div></nav>
+
+<header class="hero band" id="cae"><div class="wrap">
+<div class="top">
+<div>
+<h1><span class="pt">Simulação de circuitos e projeto de drivers LED</span><span class="en">Circuit simulation and LED driver design</span></h1>
+<p style="margin-top:14px"><span class="pt">Físico e engenheiro de projetos eletrônicos, com mais de 20 anos de eletrônica. Desde 2026 na indústria de iluminação LED, responsável pela simulação de circuitos em um setor de CAE (Computer Aided Engineering). Uno simulação elétrica, térmica e fotométrica para aprovar produtos em normas IEC, EN, UL e INMETRO com menos protótipos.</span><span class="en">Physicist and electronics project engineer with over 20 years in electronics. Since 2026 in the LED lighting industry, responsible for circuit simulation in a CAE (Computer Aided Engineering) group. I couple electrical, thermal and photometric simulation so products meet IEC, EN, UL and INMETRO requirements with fewer prototypes.</span></p>
+<div class="cta"><a class="cbtn pri pt" href="cv/Edelvan-Chagas-CV-PT.pdf" target="_blank" rel="noopener"><span class="pt">Baixar currículo (PDF)</span></a><a class="cbtn pri en" href="cv/Edelvan-Chagas-CV-EN.pdf" target="_blank" rel="noopener">Download CV (PDF)</a><a class="cbtn" href="https://www.linkedin.com/in/edelvan-chagas/" target="_blank" rel="noopener">LinkedIn</a><a class="cbtn" href="#contato"><span class="pt">Contato</span><span class="en">Contact</span></a></div>
+</div>
+<div class="facts">
+<div><strong>20+</strong><span class="pt">anos em eletrônica</span><span class="en">years in electronics</span></div>
+<div><strong>5+</strong><span class="pt">anos como instrutor e professor</span><span class="en">years as instructor and teacher</span></div>
+<div><strong>10+</strong><span class="pt">ferramentas de engenharia próprias</span><span class="en">in-house engineering tools</span></div>
+</div>
+</div>
+<div class="fig" id="loop" role="img" aria-label="CAE co-simulation loop"><svg id="loopSvg"></svg></div>
+<p class="cap"><span class="pt">O laço de co-simulação: as perdas do circuito alimentam o modelo térmico, a temperatura de junção corrige o circuito e o fluxo luminoso, e a bancada valida cada modelo.</span><span class="en">The co-simulation loop: circuit losses feed the thermal model, junction temperature corrects the circuit and the luminous flux, and bench measurements validate every model.</span></p>
+</div></header>
+
+<section class="band" id="competencias"><div class="wrap">
+<h2><span class="pt">Competências</span><span class="en">Skills</span></h2>
+<p class="lead"><span class="pt">Domínios em que atuo, com o que faço em cada um e as ferramentas que uso.</span><span class="en">Domains I work in, what I do in each and the tools I use.</span></p>
+<div class="scroll"><table class="stack"><thead><tr><th><span class="pt">Domínio</span><span class="en">Domain</span></th><th><span class="pt">O que faço</span><span class="en">What I do</span></th><th><span class="pt">Ferramentas</span><span class="en">Tools</span></th></tr></thead><tbody id="skills"></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="casos"><div class="wrap">
+<h2><span class="pt">Estudos de caso</span><span class="en">Case studies</span></h2>
+<p class="lead"><span class="pt">Projetos industriais descritos sem nomes de produtos, clientes ou fornecedores.</span><span class="en">Industrial projects described without product, customer or supplier names.</span></p>
+<div class="grid2" id="cases" style="margin-top:18px"></div>
+</div></section>
+
+<section class="band" id="metodo"><div class="wrap">
+<h2><span class="pt">Método de projeto</span><span class="en">Design method</span></h2>
+<p class="lead"><span class="pt">Cadeia de projeto em estágios (Stage-Gate com modelo V e controle de mudanças ECR/ECO), automatizada em Python onde possível, com o objetivo de aprovar a certificação na primeira rodada.</span><span class="en">A staged design chain (Stage-Gate with V-model and ECR/ECO change control), automated in Python where possible, aiming for first-pass certification.</span></p>
+<div class="steps" id="steps"></div>
+<h3 style="margin-bottom:10px"><span class="pt">Design Review: 14 critérios, nota de 0 a 10, meta acima de 9</span><span class="en">Design review: 14 criteria, scored 0 to 10, target above 9</span></h3>
+<ul class="crit" id="crit"></ul>
+</div></section>
+
+<section class="band alt" id="demo"><div class="wrap">
+<h2><span class="pt">Demonstração: filtro LC para emissão conduzida</span><span class="en">Demo: LC filter for conducted emissions</span></h2>
+<p class="lead"><span class="pt">Resposta de um filtro passa-baixas de 2ª ordem. Os valores iniciais são os de um filtro π real que dimensionei (68 µH e 220 nF).</span><span class="en">Response of a second-order low-pass filter. Default values come from a real π filter I sized (68 µH and 220 nF).</span></p>
+<div class="calc" style="margin-top:18px">
+<form id="f" onsubmit="return false">
+<div class="fld"><label for="iL">L</label><div class="in"><input id="iL" type="number" min="0.1" step="any" value="68"><span class="u">µH</span></div></div>
+<div class="fld"><label for="iC">C</label><div class="in"><input id="iC" type="number" min="0.1" step="any" value="220"><span class="u">nF</span></div></div>
+<div class="fld"><label for="iZ"><span class="pt">Amortecimento ζ</span><span class="en">Damping ζ</span></label><div class="in"><input id="iZ" type="number" min="0.01" max="2" step="0.05" value="0.5"><span class="u"></span></div></div>
+<div class="fld"><label for="iF"><span class="pt">Frequência de interesse</span><span class="en">Frequency of interest</span></label><div class="in"><input id="iF" type="number" min="1" step="any" value="235"><span class="u">kHz</span></div></div>
+<button class="btn" id="rst" type="button"><span class="pt">Restaurar valores</span><span class="en">Reset values</span></button>
+</form>
+<div>
+<div class="res">
+<div><strong id="oFc">–</strong><span class="pt">frequência de corte f<sub>c</sub></span><span class="en">cutoff frequency f<sub>c</sub></span></div>
+<div><strong id="oA">–</strong><span class="pt">atenuação na frequência de interesse</span><span class="en">attenuation at frequency of interest</span></div>
+<div><strong id="oA150">–</strong><span class="pt">atenuação em 150 kHz</span><span class="en">attenuation at 150 kHz</span></div>
+</div>
+<div class="fig" id="bode"><svg id="bodeSvg"></svg></div>
+<p class="note" style="margin-top:8px">f<sub>c</sub> = 1 / (2π√(LC)); |H| = 1 / √((1 − x²)² + (2ζx)²), x = f / f<sub>c</sub>. <span class="pt">Modelo ideal: não inclui ESR, ESL, autorressonância dos componentes nem as impedâncias da LISN e do conversor. Faixa sombreada: 150 kHz a 30 MHz.</span><span class="en">Ideal model: excludes component ESR, ESL and self-resonance, and LISN and converter impedances. Shaded band: 150 kHz to 30 MHz.</span></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="emi"><div class="wrap">
+<h2><span class="pt">EMI conduzida: harmônicas do chaveamento</span><span class="en">Conducted EMI: switching harmonics</span></h2>
+<p class="lead"><span class="pt">Espectro de uma tensão de ruído trapezoidal na LISN, comparado aos limites da CISPR 15 nos terminais de rede. Pode aplicar o filtro LC da demonstração acima. Modelo ilustrativo.</span><span class="en">Spectrum of a trapezoidal noise voltage at the LISN, compared with the CISPR 15 mains-terminal limits. The LC filter from the demo above can be applied. Illustrative model.</span></p>
+<div class="calc" style="margin-top:18px">
+<form class="frm" id="fe" onsubmit="return false">
+<div class="presets"><button class="btn" type="button" data-f="39">39 kHz</button><button class="btn" type="button" data-f="100">100 kHz</button><button class="btn" type="button" data-f="500">500 kHz</button></div>
+<div class="fld"><label for="eF"><span class="pt">Chaveamento</span><span class="en">Switching</span></label><div class="in"><input id="eF" type="number" min="5" step="any" value="39"><span class="u">kHz</span></div></div>
+<div class="fld"><label for="eD"><span class="pt">Razão cíclica D</span><span class="en">Duty cycle D</span></label><div class="in"><input id="eD" type="number" min="0.01" max="0.99" step="0.01" value="0.5"><span class="u"></span></div></div>
+<div class="fld"><label for="eTr"><span class="pt">Subida/descida</span><span class="en">Rise/fall</span></label><div class="in"><input id="eTr" type="number" min="1" step="any" value="50"><span class="u">ns</span></div></div>
+<div class="fld"><label for="eA"><span class="pt">Amplitude na LISN</span><span class="en">Amplitude at LISN</span></label><div class="in"><input id="eA" type="number" min="0.001" step="any" value="0.5"><span class="u">V</span></div></div>
+<label class="chk"><input id="eFil" type="checkbox"><span><span class="pt">Aplicar o filtro LC da demonstração</span><span class="en">Apply the LC filter from the demo</span></span></label>
+</form>
+<div>
+<div class="res">
+<div><strong id="oEm">–</strong><span class="pt">pior margem para o limite médio</span><span class="en">worst margin to the average limit</span></div>
+<div><strong id="oEf">–</strong><span class="pt">frequência do pior ponto</span><span class="en">worst-point frequency</span></div>
+<div><strong id="oEn">–</strong><span class="pt">harmônicas de 150 kHz a 30 MHz</span><span class="en">harmonics from 150 kHz to 30 MHz</span></div>
+</div>
+<div class="lgd"><span><i class="ln"></i><span class="pt">Limite QP</span><span class="en">QP limit</span></span><span><i class="ln dash"></i><span class="pt">Limite AV</span><span class="en">AV limit</span></span><span><i class="st"></i><span class="pt">harmônica dentro do limite</span><span class="en">harmonic within limit</span></span><span><i class="st bad"></i><span class="pt">harmônica acima do limite</span><span class="en">harmonic above limit</span></span></div>
+<div class="fig chart" id="emiFig"><svg id="emiSvg"></svg></div>
+<p class="note" style="margin-top:8px">c<sub>n</sub> = 2AD·|sinc(nπD)|·|sinc(nπt<sub>r</sub>/T)|. <span class="pt">Linha tracejada: envoltória (quebras em f<sub>sw</sub>/(πD) e 1/(πt<sub>r</sub>)). Limites CISPR 15 nos terminais de rede, quase-pico / média: 110 dBµV (9–50 kHz, só QP), 90–80 dBµV (50–150 kHz, só QP), 66–56 / 56–46 dBµV (150–500 kHz, decrescendo com o log da frequência), 56 / 46 dBµV (0,5–5 MHz), 60 / 50 dBµV (5–30 MHz). Não considera caminhos de modo comum nem a resposta do receptor.</span><span class="en">Dashed line: envelope (corners at f<sub>sw</sub>/(πD) and 1/(πt<sub>r</sub>)). CISPR 15 mains-terminal limits, quasi-peak / average: 110 dBµV (9–50 kHz, QP only), 90–80 dBµV (50–150 kHz, QP only), 66–56 / 56–46 dBµV (150–500 kHz, decreasing with log frequency), 56 / 46 dBµV (0.5–5 MHz), 60 / 50 dBµV (5–30 MHz). Common-mode paths and receiver response are not modelled.</span></p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="thd"><div class="wrap">
+<h2><span class="pt">Harmônicas de corrente, THD e fator de potência</span><span class="en">Current harmonics, THD and power factor</span></h2>
+<p class="lead"><span class="pt">Corrente de entrada montada a partir das harmônicas ímpares, com THD, fator de potência e limites da IEC 61000-3-2 Classe C (acima de 25 W). Modelo ilustrativo; os presets usam valores típicos aproximados.</span><span class="en">Input current built from odd harmonics, with THD, power factor and IEC 61000-3-2 Class C limits (above 25 W). Illustrative model; presets use approximate typical values.</span></p>
+<div class="calc" style="margin-top:18px">
+<form class="frm one" id="ft" onsubmit="return false">
+<div class="presets" id="tPre"></div>
+<div id="hSl"></div>
+</form>
+<div>
+<div class="res">
+<div><strong id="oThd">–</strong><span>THD</span></div>
+<div><strong id="oPf">–</strong><span class="pt">fator de potência</span><span class="en">power factor</span></div>
+<div><strong id="oCc">–</strong><span class="pt">harmônicas dentro da Classe C</span><span class="en">harmonics within Class C</span></div>
+</div>
+<div class="twoc">
+<div class="fig wave" id="wFig"><svg id="wSvg"></svg></div>
+<div id="hBars"></div>
+</div>
+<p class="note" style="margin-top:8px">THD = √(Σ I<sub>n</sub>²) / I<sub>1</sub>; FP = 1 / √(1 + THD²) <span class="pt">com a fundamental em fase com a tensão. Limites Classe C: 3ª = 30·FP %, 5ª = 10 %, 7ª = 7 %, 9ª = 5 %, 11ª = 3 % da fundamental.</span><span class="en">with the fundamental in phase with the voltage. Class C limits: 3rd = 30·PF %, 5th = 10 %, 7th = 7 %, 9th = 5 %, 11th = 3 % of the fundamental.</span></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="modelos"><div class="wrap">
+<h2><span class="pt">Modelos SPICE de componentes</span><span class="en">Component SPICE models</span></h2>
+<p class="lead"><span class="pt">Circuitos equivalentes de componentes reais com o texto SPICE gerado a partir dos parâmetros. Valores de exemplo; altere para o seu componente e copie o subcircuito.</span><span class="en">Equivalent circuits of real components with SPICE text generated from the parameters. Example values; change them to your part and copy the subcircuit.</span></p>
+<div class="models" id="models" style="margin-top:18px"></div>
+<h3 class="grp" style="margin-top:40px;font-size:22px"><span class="pt">Testbench de impedância no LTspice</span><span class="en">LTspice impedance testbench</span></h3>
+<p class="lead" style="margin-bottom:14px"><span class="pt">Netlist comentado para medir |Z| de indutores e capacitores reais: fonte de corrente de 1 A AC (a tensão no nó é a própria impedância), varredura .ac dec 200 de 10 kHz a 50 MHz e .meas de |Z| em 200 kHz, 1 MHz e 1,4 MHz e da autorressonância. Três cenários de parasitas por componente. Curvas e tabela calculadas com as mesmas equações do netlist.</span><span class="en">Commented netlist to measure |Z| of real inductors and capacitors: 1 A AC current source (the node voltage equals the impedance), .ac dec 200 sweep from 10 kHz to 50 MHz and .meas of |Z| at 200 kHz, 1 MHz and 1.4 MHz and of self-resonance. Three parasitic scenarios per part. Curves and table computed with the same equations as the netlist.</span></p>
+<div class="presets" id="tbSel"></div>
+<div class="lgd" id="tbLeg"></div>
+<div class="fig chart" id="tbFig"><svg id="tbSvg"></svg></div>
+<div id="tbTab" style="margin-top:12px"></div>
+<p class="note" style="margin-top:8px"><span class="pt">O SRF é refinado em torno do extremo da varredura. Sem perdas no núcleo e no dielétrico, o pico do indutor no SRF fica limitado só pelo DCR (|Z| ≈ L/(R·C<sub>p</sub>)) e o vale do capacitor é o próprio ESR; nos componentes reais as perdas achatam esses extremos.</span><span class="en">SRF is refined around the sweep extreme. Without core and dielectric losses, the inductor peak at SRF is limited only by DCR (|Z| ≈ L/(R·C<sub>p</sub>)) and the capacitor dip equals ESR; in real parts losses flatten these extremes.</span></p>
+<details class="cird"><summary><span class="pt">Ver o netlist comentado</span><span class="en">View the commented netlist</span> testbench_LTspice_comentado_LT.cir (<span id="cirLines"></span> <span class="pt">linhas</span><span class="en">lines</span>)</summary><div class="code"><pre class="sp tall" id="cirPre"></pre><button class="btn cp" id="cirCp" type="button"><span class="pt">Copiar</span><span class="en">Copy</span></button></div></details>
+<h3 class="grp" style="margin-top:40px;font-size:22px"><span class="pt">Modelos gerados pelo meu SpiceModelGenerator</span><span class="en">Models generated by my SpiceModelGenerator</span></h3>
+<p class="lead" style="margin-bottom:16px"><span class="pt">Símbolo (.asy) e subcircuito (.sub) como saem da ferramenta para o LTspice, com as premissas registradas no próprio arquivo.</span><span class="en">Symbol (.asy) and subcircuit (.sub) as the tool writes them for LTspice, with the assumptions recorded in the file itself.</span></p>
+<div class="models" id="smg"></div>
+</div></section>
+
+<section class="band alt" id="trafo"><div class="wrap">
+<h2><span class="pt">Modelo de transformador flyback</span><span class="en">Flyback transformer model</span></h2>
+<p class="lead"><span class="pt">Enrolamentos na janela do carretel, esquema elétrico e pinagem, como na minha calculadora de transformadores. Valores iniciais de um projeto em andamento; altere para recalcular.</span><span class="en">Windings in the bobbin window, schematic and pinout, as in my transformer calculator. Initial values come from a design in progress; change them to recalculate.</span></p>
+<div class="calc" style="margin-top:18px">
+<form class="frm one" id="ftr" onsubmit="return false">
+<div class="wg"><b style="color:#2f7bd6"><span class="pt">Primário</span><span class="en">Primary</span></b><div class="params">
+<label><span class="pt">Espiras</span><span class="en">Turns</span><input id="tNp" type="number" min="1" step="1" value="84"></label>
+<label><span class="pt">Ø fio mm</span><span class="en">Wire Ø mm</span><input id="tdp" type="number" min="0.01" step="any" value="0.30"></label>
+<label><span class="pt">Ø ext. mm</span><span class="en">Outer Ø mm</span><input id="tOp" type="number" min="0.01" step="any" value="0.37"></label></div></div>
+<div class="wg"><b style="color:#e07d10"><span class="pt">Secundário</span><span class="en">Secondary</span></b><div class="params">
+<label><span class="pt">Espiras</span><span class="en">Turns</span><input id="tNs" type="number" min="1" step="1" value="32"></label>
+<label><span class="pt">Ø fio mm</span><span class="en">Wire Ø mm</span><input id="tds" type="number" min="0.01" step="any" value="0.50"></label>
+<label><span class="pt">Ø ext. mm</span><span class="en">Outer Ø mm</span><input id="tOs" type="number" min="0.01" step="any" value="0.74"></label></div>
+<label class="chk"><input id="tTiw" type="checkbox" checked><span><span class="pt">Fio triplo isolado (TIW)</span><span class="en">Triple-insulated wire (TIW)</span></span></label></div>
+<div class="wg"><b style="color:#2e9e4f"><span class="pt">Auxiliar</span><span class="en">Auxiliary</span></b><div class="params">
+<label><span class="pt">Espiras</span><span class="en">Turns</span><input id="tNa" type="number" min="1" step="1" value="16"></label>
+<label><span class="pt">Ø fio mm</span><span class="en">Wire Ø mm</span><input id="tda" type="number" min="0.01" step="any" value="0.13"></label>
+<label><span class="pt">Ø ext. mm</span><span class="en">Outer Ø mm</span><input id="tOa" type="number" min="0.01" step="any" value="0.16"></label></div></div>
+<div class="wg"><b><span class="pt">Janela e entreferro</span><span class="en">Window and gap</span></b><div class="params">
+<label><span class="pt">Largura útil mm</span><span class="en">Usable width mm</span><input id="tW" type="number" min="1" step="any" value="10.0"></label>
+<label><span class="pt">Altura útil mm</span><span class="en">Usable height mm</span><input id="tH" type="number" min="0.5" step="any" value="3.70"></label>
+<label><span class="pt">Gap mm</span><span class="en">Gap mm</span><input id="tG" type="number" min="0" step="any" value="0.64"></label></div></div>
+</form>
+<div>
+<div class="res">
+<div><strong id="oRs">–</strong><span>N<sub>p</sub> : N<sub>s</sub></span></div>
+<div><strong id="oRa">–</strong><span>N<sub>p</sub> : N<sub>aux</sub></span></div>
+<div><strong id="oFill">–</strong><span class="pt">ocupação da altura útil</span><span class="en">usable height filled</span></div>
+</div>
+<p class="thead" id="tHead"></p>
+<div class="xs"><div class="fig xsf" id="xsFig"><svg id="xsSvg"></svg></div><ul class="leg" id="xsLeg"></ul></div>
+<p class="note" id="tFoot" style="margin-top:6px"></p>
+<div class="trow"><svg id="schSvg" class="dwg" viewBox="0 0 340 300" role="img" aria-label="Transformer schematic"></svg><svg id="botSvg" class="dwg bot" viewBox="0 0 230 250" role="img" aria-label="Bobbin bottom view"></svg></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="software"><div class="wrap">
+<h2><span class="pt">Software de engenharia que desenvolvi</span><span class="en">Engineering software I developed</span></h2>
+<p class="lead"><span class="pt">Ferramentas em Python, Electron e C++ que automatizam cálculo, simulação e relatórios, algumas desenvolvidas em coautoria. Projetos pessoais publicados no <a href="https://github.com/EdScience-dev">GitHub</a>.</span><span class="en">Python, Electron and C++ tools that automate calculation, simulation and reporting, some of them co-authored. Personal projects are on <a href="https://github.com/EdScience-dev">GitHub</a>.</span></p>
+<div class="apps" id="apps" style="margin-top:18px"></div>
+</div></section>
+
+<section class="band alt" id="formacao"><div class="wrap grid2 edu" style="gap:40px">
+<div>
+<h2><span class="pt">Formação</span><span class="en">Education</span></h2>
+<ul class="tl" id="edu"></ul>
+</div>
+<div>
+<h2><span class="pt">Experiência</span><span class="en">Experience</span></h2>
+<ul class="tl" id="exp"></ul>
+</div>
+</div></section>
+
+<footer class="band" id="contato"><div class="wrap">
+<h2><span class="pt">Contato</span><span class="en">Contact</span></h2>
+<div class="cgrid">
+<a class="ci" href="mailto:edelvan.chagas@outlook.com"><small>E-mail</small><b>edelvan.chagas@outlook.com</b></a>
+<a class="ci" href="https://wa.me/5551981396542" target="_blank" rel="noopener"><small>WhatsApp</small><b>+55 51 98139-6542</b></a>
+<a class="ci" href="https://www.linkedin.com/in/edelvan-chagas/" target="_blank" rel="noopener"><small>LinkedIn</small><b>linkedin.com/in/edelvan-chagas</b></a>
+<a class="ci" href="https://github.com/EdScience-dev" target="_blank" rel="noopener"><small>GitHub</small><b>github.com/EdScience-dev</b></a>
+<a class="ci pt" href="cv/Edelvan-Chagas-CV-PT.pdf" target="_blank" rel="noopener"><small>Currículo</small><b>Edelvan-Chagas-CV-PT.pdf</b></a>
+<a class="ci en" href="cv/Edelvan-Chagas-CV-EN.pdf" target="_blank" rel="noopener"><small>Résumé</small><b>Edelvan-Chagas-CV-EN.pdf</b></a>
+</div>
+<div class="fbot"><span>Edelvan Chagas · <span class="pt">Rio Grande do Sul, Brasil · Engenharia eletrônica e CAE</span><span class="en">Rio Grande do Sul, Brazil · Electronics engineering and CAE</span></span><span class="pt">Atualizado em dezembro de 2026</span><span class="en">Updated December 2026</span></div>
+</div></footer>
+
+<script>
+{
+const T=(pt,en)=>({pt,en});
+let lang='pt';
+const L=o=>typeof o==='string'?o:o[lang];
+
+const skills=[
+[T('Simulação de circuitos','Circuit simulation'),T('Transitórios, análise AC e estabilidade de malha, Monte Carlo e pior caso','Transients, AC and loop stability analysis, Monte Carlo and worst case'),'LTspice, ngspice, PSIM'],
+[T('Modelagem SPICE','SPICE modelling'),T('Modelos comportamentais de CIs a partir do datasheet, validação de componentes (ESR, ESL, SRF)','Behavioural IC models from datasheets, component validation (ESR, ESL, SRF)'),'Python, SpiceModelGenerator'],
+[T('EMC','EMC'),T('Emissão conduzida, caminhos de modo comum e diferencial, filtros π, aterramento de dissipadores','Conducted emissions, common- and differential-mode paths, π filters, heatsink bonding'),'LTspice, PSIM EMI Design Suite'],
+[T('Drivers LED DC-DC','DC-DC LED drivers'),T('Arquiteturas buck: COT por pico de corrente (World Micro Integration APS54085), histerética (Infineon ILD8150E) e frequência fixa (Silergy SY8745); drivers lineares; dimming 0–10 V e PWM; flicker (IEEE 1789)','Buck architectures: peak-current COT (World Micro Integration APS54085), hysteretic (Infineon ILD8150E) and fixed frequency (Silergy SY8745); linear drivers; 0–10 V and PWM dimming; flicker (IEEE 1789)'),'LTspice, firmware MCU'],
+[T('Drivers LED AC-DC flyback','AC-DC flyback LED drivers'),T('Drivers flyback com controle pelo primário (Diodes AL1665, Silergy SY22652), incluindo o projeto do transformador','Flyback drivers with primary-side control (Diodes AL1665, Silergy SY22652), including transformer design'),T('LTspice, calculadora de transformadores','LTspice, transformer calculator')],
+[T('Transformadores','Transformers'),T('Dimensionamento de transformadores com calculadora própria','Transformer sizing with an in-house calculator'),T('Calculadora de transformadores (própria)','Transformer calculator (in-house)')],
+[T('Qualidade de energia','Power quality'),T('THD e fator de potência (IEC 61000-3-2 Classe C), de valley-fill a PFC boost','THD and power factor (IEC 61000-3-2 Class C), from valley-fill to boost PFC'),'LTspice, Scilab'],
+[T('Fotometria e colorimetria','Photometry and colorimetry'),T('LM-80, TM-21, SDCM IEC × ANSI, eficiência energética (INMETRO 231/2026, EU 2019/2020)','LM-80, TM-21, IEC vs ANSI SDCM, energy efficiency (INMETRO 231/2026, EU 2019/2020)'),T('Dados SPEOS, apps próprios','SPEOS data, own apps')],
+[T('Sistemas embarcados','Embedded systems'),T('Firmware de microcontroladores, prototipagem','Microcontroller firmware, prototyping'),'Arduino, ESP32, Raspberry Pi'],
+[T('Software de engenharia','Engineering software'),T('Automação da cadeia de projeto, aplicativos desktop, relatórios','Design-chain automation, desktop apps, reports'),'Python, Electron, C++, Scilab, Excel'],
+[T('Normas','Standards'),T('Projeto orientado a conformidade e gestão de riscos de certificação','Compliance-driven design and certification risk management'),'IEC, EN, UL, INMETRO, ABNT']
+];
+
+const cases=[
+{tag:T('EMC · drivers LED 24 Vdc','EMC · 24 Vdc LED drivers'),t:T('Emissão conduzida em uma família de quatro drivers','Conducted emissions across a four-driver family'),
+p:T('Reprovação nas harmônicas do PWM de dimming (cerca de 235 e 475 kHz).','Failures at dimming PWM harmonics (about 235 and 475 kHz).'),
+m:T('Separação dos caminhos de modo diferencial e comum; filtro π (68 µH, 2 × 220 nF, fc ≈ 41 kHz) verificado em LTspice e ngspice com ESR e SRF reais. Causa raiz: acoplamento capacitivo de modo comum entre o dissipador flutuante e o nó de chaveamento.','Split of differential- and common-mode paths; π filter (68 µH, 2 × 220 nF, fc ≈ 41 kHz) checked in LTspice and ngspice with real ESR and SRF. Root cause: common-mode capacitive coupling between the floating heatsink and the switching node.'),
+r:T('Modelo de maior potência aprovado após ligar o conjunto dissipador ao retorno; os demais seguem em investigação, com driver linear em avaliação e troca de CI definida (ver seleção de CI).','Highest-power model approved after bonding the heatsink assembly to the return; the others are still under investigation, with a linear driver being evaluated and an IC change decided (see IC selection).')},
+{tag:T('Modelagem SPICE','SPICE modelling'),t:T('Modelo comportamental de um CI buck COT','Behavioural model of a COT buck IC'),
+p:T('O fabricante não fornece modelo SPICE do CI.','The manufacturer provides no SPICE model for the IC.'),
+m:T('Modelo construído do zero a partir do datasheet: controle COT por pico de corrente, dimming DPWM, UVLO e MOSFET interno, gerado pelo SpiceModelGenerator.','Model built from scratch from the datasheet: peak-current COT control, DPWM dimming, UVLO and internal MOSFET, generated by SpiceModelGenerator.'),
+r:T('Modelo integrado ao LTspice; a modelagem revelou uma diferença de 6,7× entre a fórmula e a tabela de caracterização do coeficiente de t_off no datasheet.','Model integrated into LTspice; modelling exposed a 6.7× gap between the formula and the characterisation table for the t_off coefficient in the datasheet.')},
+{wide:1,tag:T('EMC · seleção de CI','EMC · IC selection'),t:T('Três arquiteturas de buck comparadas por simulação','Three buck architectures compared by simulation'),
+p:T('Escolher o CI de duas famílias de drivers LED 24 Vdc com a menor emissão conduzida.','Choose the IC for two 24 Vdc LED driver families with the lowest conducted emissions.'),
+m:T('O mesmo circuito simulado em LTspice com três CIs, FFT da emissão de 150 kHz a 30 MHz e análise do filtro necessário: como L·C ∝ 1/f², a 500 kHz o filtro pode ser cerca de 160× menor que a 39 kHz, e a frequência de corte não cai sobre o PWM de dimming.','The same circuit simulated in LTspice with three ICs, FFT of emissions from 150 kHz to 30 MHz and analysis of the required filter: since L·C ∝ 1/f², at 500 kHz the filter can be about 160× smaller than at 39 kHz, and its cutoff stays clear of the dimming PWM.'),
+r:T('Silergy SY8745 escolhido para as duas famílias.','Silergy SY8745 chosen for both families.'),
+tbl:[[T('CI','IC'),T('Arquitetura','Architecture'),T('Chaveamento','Switching'),T('Pior ponto 150–500 kHz (simulado)','Worst point 150–500 kHz (simulated)')],
+['World Micro Integration APS54085',T('Buck COT por pico de corrente, MOSFET interno (CI original)','Peak-current COT buck, internal MOSFET (original IC)'),'39 kHz',T('84 dBµV, 29,5 dB acima do limite médio','84 dBµV, 29.5 dB above the average limit')],
+['Infineon ILD8150E',T('Buck histerético','Hysteretic buck'),T('≈ 80–140 kHz, variável','≈ 80–140 kHz, variable'),T('48 dBµV, 3,4 dB abaixo do limite médio','48 dBµV, 3.4 dB below the average limit')],
+['Silergy SY8745',T('Buck de frequência fixa','Fixed-frequency buck'),T('500 kHz, fixo','500 kHz, fixed'),T('44–60 dBµV, estimado','44–60 dBµV, estimated')]],
+note:T('Comparação indicativa: os pontos de medição simulados ainda não eram idênticos entre os arquivos.','Indicative comparison: the simulated measurement nodes were not yet identical across files.')},
+{wide:1,tag:T('Driver AC-DC flyback · seleção de CI','AC-DC flyback driver · IC selection'),t:T('Dois controladores flyback com controle pelo primário','Two primary-side-controlled flyback controllers'),
+p:T('Escolher o controlador de um driver LED AC-DC flyback em desenvolvimento.','Choose the controller for an AC-DC flyback LED driver under development.'),
+m:T('Comparação das arquiteturas, dos modos de dimming e das proteções do Diodes AL1665 e do Silergy SY22652, com base nos datasheets, junto com o projeto do transformador. Modelo comportamental do AL1665 criado no SpiceModelGenerator e validado no LTspice em bancada buck-boost (220 Vrms, LED de 24 V, alvo de 700 mA, Lp 1,5 mH). Emissão conduzida estimada a partir do .raw da simulação, com LISN e receptor CISPR emulados e filtro π balanceado (4,7 µF, 2 × 470 µH, 4,7 µF), choke de modo comum de 22 mH e capacitor Y de 10 nF.','Comparison of the architectures, dimming modes and protections of the Diodes AL1665 and the Silergy SY22652, based on their datasheets, alongside the transformer design. Behavioural model of the AL1665 built in SpiceModelGenerator and validated in LTspice on a buck-boost bench (220 Vrms, 24 V LED, 700 mA target, Lp 1.5 mH). Conducted emissions estimated from the simulation .raw, with emulated LISN and CISPR receiver and a balanced π filter (4.7 µF, 2 × 470 µH, 4.7 µF), 22 mH common-mode choke and 10 nF Y capacitor.'),
+r:T('Projeto em andamento. Na simulação, o modelo do AL1665 ficou dentro do critério de ±3 % na corrente de saída e a emissão conduzida estimada passou com folga, com o modo comum dominante.','Project in progress. In simulation the AL1665 model met the ±3 % output-current criterion and the estimated conducted emissions passed with margin, with common mode dominant.'),
+kpi:[['−0,7 %','−0.7 %',T('corrente de saída × referência (critério ±3 %)','output current vs reference (±3 % criterion)')],['0,950','0.950',T('fator de potência (0,843 na leitura emulada do wattímetro)','power factor (0.843 on the emulated power meter)')],['30,4 %','30.4 %',T('THD de corrente até a 40ª, abaixo da Classe C (5–25 W)','current THD up to the 40th, below Class C (5–25 W)')],['87,9 %','87.9 %',T('eficiência aproximada (Pin 17,8 W)','approximate efficiency (Pin 17.8 W)')],['−23,4 dB','−23.4 dB',T('pior margem de EMI conduzida (QP, 150 kHz)','worst conducted-EMI margin (QP, 150 kHz)')]],
+emi:1,
+tbl:[[T('CI','IC'),T('Topologia e modo','Topology and mode'),T('Regulação','Regulation'),'Dimming'],
+['Diodes AL1665',T('Flyback ou buck-boost em estágio único, condução crítica (BCM) com chaveamento no vale; alto FP e baixa THD de 85 a 305 Vac','Single-stage flyback or buck-boost, boundary conduction (BCM) with valley switching; high PF and low THD from 85 to 305 Vac'),T('Pelo primário (PSR), sem optoacoplador; MOSFET externo','Primary side (PSR), no optocoupler; external MOSFET'),T('Analógico 5–100% (0–10 V) e PWM 0,5–100%','Analog 5–100% (0–10 V) and PWM 0.5–100%')],
+['Silergy SY22652',T('Flyback com controle pelo primário; a versão N integra PFC em estágio único (FP > 0,90)','Flyback with primary-side control; the N version integrates single-stage PFC (PF > 0.90)'),T('Pelo primário (PSR), sem optoacoplador; MOSFET externo','Primary side (PSR), no optocoupler; external MOSFET'),T('Analógico; outros modos conforme a versão','Analog; other modes depending on version')]],
+note:T('Tabela conforme os datasheets. Resultados de simulação com modelo comportamental e parâmetros estimados; no último ciclo simulado a corrente ainda variava −0,4 % por ciclo. Não substituem o ensaio em laboratório.','Table from the datasheets. Simulation results with a behavioural model and estimated parameters; in the last simulated cycle the current was still changing by −0.4 % per cycle. They do not replace laboratory testing.')},
+{wide:1,tag:T('Dimming · driver buck 24 Vdc','Dimming · 24 Vdc buck driver'),t:T('Dimming 0–10 V analógico × PWM comparados por simulação','Analog vs PWM 0–10 V dimming compared by simulation'),
+p:T('Definir como implementar o dimming 0–10 V no driver buck com Silergy SY8745.','Decide how to implement 0–10 V dimming on the Silergy SY8745 buck driver.'),
+m:T('Simulação em LTspice dos dois modos (0–10 V aplicado direto como dimming analógico e 0–10 V convertido em PWM por um MCU), avaliando linearidade da corrente, nível mínimo estável, flicker (IEEE 1789), deslocamento de cor (SDCM), eficiência em dimming baixo e emissão conduzida.','LTspice simulation of both modes (0–10 V applied directly as analog dimming, and 0–10 V converted to PWM by an MCU), assessing current linearity, minimum stable level, flicker (IEEE 1789), colour shift (SDCM), low-dim efficiency and conducted emissions.'),
+r:T('O analógico teve a menor emissão conduzida; o PWM com MCU teve o melhor resultado funcional, com rampa de dimming mais suave e ajustável no firmware.','Analog gave the lowest conducted emissions; PWM with MCU gave the best functional result, with a smoother dimming ramp that can be tuned in firmware.'),
+tbl:[[T('Critério','Criterion'),T('Analógico 0–10 V','Analog 0–10 V'),T('PWM 0–10 V via MCU','PWM 0–10 V via MCU')],
+[T('Emissão conduzida','Conducted emissions'),T('Melhor resultado','Best result'),T('Inferior ao analógico','Worse than analog')],
+[T('Rampa de dimming','Dimming ramp'),T('Inferior ao PWM','Worse than PWM'),T('Melhor resultado, ajustável no firmware','Best result, tunable in firmware')]]},
+{tag:T('Adaptação de produto · CE','Product adaptation · CE'),t:T('Linha de luminárias para 12 Vac/12 Vdc','Luminaire line for 12 Vac/12 Vdc'),
+p:T('Atender um cliente europeu com uma versão 12 V de cinco linhas de produto.','Serve a European customer with a 12 V version of five product lines.'),
+m:T('Especificação elétrica, de cabos e conectores, e coordenação técnica da recertificação CE com fabricantes na China.','Electrical, cable and connector specification, and technical coordination of CE recertification with manufacturers in China.'),
+r:T('Amostras aprovadas para produção.','Samples approved for production.')},
+{tag:T('Confiabilidade de LEDs','LED reliability'),t:T('Qualificação LM-80 e vida útil TM-21','LM-80 qualification and TM-21 lifetime'),
+p:T('Definir um LED padrão com dados de manutenção de fluxo confiáveis.','Define a standard LED with reliable lumen-maintenance data.'),
+m:T('Avaliação de LEDs com relatórios LM-80-21, ensaio de amostras em laboratório e cálculo TM-21 com ferramenta própria.','Evaluation of LEDs with LM-80-21 reports, lab testing of samples and TM-21 calculation with an in-house tool.'),
+r:T('Em andamento.','In progress.')},
+{wide:1,tag:T('Colorimetria · qualidade de energia','Colorimetry · power quality'),t:T('Estudos técnicos para padronização','Technical studies for standardisation'),
+p:T('Escolher a referência de cromaticidade (IEC ou ANSI) para toda a linha nacional e definir topologias de correção de THD.','Choose the chromaticity reference (IEC or ANSI) for the whole domestic range and define THD-correction topologies.'),
+m:T('Comparação neutra de prós e contras do SDCM IEC × ANSI; estudo de topologias de valley-fill a PFC boost em dois estágios, considerando a interação com flicker.','Neutral comparison of IEC vs ANSI SDCM; study of topologies from valley-fill to two-stage boost PFC, including interaction with flicker.'),
+r:T('Apresentação técnica e relatórios formais entregues à engenharia.','Technical presentation and formal reports delivered to engineering.')}
+];
+
+const steps=[[T('Dimensionamento','Sizing'),T('Equações e planilhas','Equations and sheets')],[T('Modelo SPICE','SPICE model'),T('Componentes e CIs','Parts and ICs')],[T('Simulação','Simulation'),'LTspice'],[T('Filtro EMI','EMI filter'),T('Filtro π','π filter')],[T('Layout','Layout'),T('PDF para o layout','PDF to layout')],[T('Protótipo','Prototype'),T('Medição em bancada','Bench measurement')],['Design Review',T('14 critérios','14 criteria')]];
+
+const crit=[T('Funcionalidade','Functionality'),T('Estabilidade da malha','Loop stability'),T('Eficiência e perdas','Efficiency and losses'),T('Dimensionamento térmico','Thermal sizing'),T('Seleção de componentes','Component selection'),T('Tolerâncias','Tolerances'),T('Envelhecimento','Ageing'),'Derating',T('EMI conduzida','Conducted EMI'),T('EMI radiada','Radiated EMI'),T('Imunidade','Immunity'),T('Segurança elétrica','Electrical safety'),'DFM',T('Custo','Cost')];
+
+const coau=T('Em coautoria com Ezequias da Cunha','Co-authored with Ezequias da Cunha');
+const apps=[
+['SpiceModelGenerator','Python',T('Gera símbolos e subcircuitos SPICE comportamentais (.asy/.sub) a partir do datasheet, valida o modelo no LTspice com relatório e estima a emissão conduzida a partir do .raw.','Generates behavioural SPICE symbols and subcircuits (.asy/.sub) from the datasheet, validates the model in LTspice with a report and estimates conducted emissions from the .raw.')],
+['pi_filter_calculator','Python',T('Dimensiona filtros π para emissão conduzida.','Sizes π filters for conducted emissions.')],
+[T('Calculadora TM-21','TM-21 calculator'),'Electron',T('Manutenção de fluxo a partir de relatórios LM-80 em PDF de vários laboratórios.','Lumen maintenance from LM-80 PDF reports from several labs.'),1],
+[T('Classificação de eficiência LED','LED efficiency classifier'),'C++ · WebView2',T('Classificação pela Portaria INMETRO 231/2026 e pelo Ecodesign UE 2019/2020.','Classification under INMETRO Ordinance 231/2026 and EU Ecodesign 2019/2020.'),1],
+[T('Análise fotométrica SPEOS','SPEOS photometric analysis'),'Electron',T('Importa relatórios de simulação óptica e gera laudos em PDF em português e inglês.','Imports optical simulation reports and produces PDF reports in Portuguese and English.'),1],
+[T('Gerador de relatório de projeto','Project report builder'),'HTML · JS',T('Une esquema, cálculo de filtro, modelo SPICE e simulações em um relatório.','Merges schematic, filter sizing, SPICE model and simulations into one report.')],
+[T('Central de Planilhas','Spreadsheet hub'),'Electron · exceljs · HyperFormula',T('Gestão de arquivos .xlsx com histórico de versões, em uso diário pela engenharia.','.xlsx management with version history, in daily use by engineering.'),1],
+[T('Tradutor local de documentos','Local document translator'),T('IA offline','Offline AI'),T('Traduz normas e relatórios técnicos preservando layout e tabelas.','Translates standards and technical reports while keeping layout and tables.'),1],
+[T('Gestão de projetos','Project management'),'Electron',T('Controle de estágios e versões (Stage-Gate, modelo V, ECR/ECO). Em desenvolvimento.','Stage and version control (Stage-Gate, V-model, ECR/ECO). In development.')],
+[T('Bancada de Estudos','Study Bench'),'HTML · JS',T('Site de referência em matemática, física e engenharia eletrônica.','Reference site for mathematics, physics and electronics engineering.')]
+];
+
+const edu=[
+[T('em curso','ongoing'),T('Engenharia da Computação — Unifatecie (EAD)','Computer Engineering — Unifatecie (distance learning)')],
+['2026',T('Engenharia de Software com ênfase em Sistemas Embarcados — Anhanguera','Software Engineering with emphasis on Embedded Systems — Anhanguera')],
+['2026',T('Bacharelado em Física — UFRGS','BSc in Physics — UFRGS')],
+['2023',T('Técnico em Mecatrônica — ULBRA','Mechatronics technician — ULBRA')],
+['2022',T('Licenciatura em Física — ULBRA','Physics teaching degree — ULBRA')],
+['2009',T('Técnico em Eletrônica — Escola Mesquita','Electronics technician — Escola Mesquita')],
+['2007',T('Técnico em Eletrotécnica — SENAI (CRT ativo)','Electrotechnics technician — SENAI (active CRT registration)')]
+];
+const exp=[
+[T('2026 – atual','2026 – present'),T('Engenheiro de projetos eletrônicos, indústria de iluminação LED: drivers, EMC, certificação e simulação de circuitos (CAE)','Electronics project engineer, LED lighting industry: drivers, EMC, certification and circuit simulation (CAE)')],
+['20+ '+'',T('Anos de eletrônica de bancada: manutenção de áudio profissional e equipamentos industriais','Years of bench electronics: professional audio and industrial equipment repair')],
+['5+',T('Anos como instrutor técnico de eletrônica e professor de física, matemática, ciências e robótica educacional','Years as electronics technical instructor and teacher of physics, mathematics, science and educational robotics')],
+['2+',T('Anos como professor voluntário do Vestibular Social Dandara dos Palmares e instrutor voluntário de robótica educacional da equipe de robótica do Colégio Carlos Chagas','Years as volunteer teacher at the Dandara dos Palmares social university-entrance course and volunteer educational robotics instructor for the Colégio Carlos Chagas robotics team')],
+['8+',T('Anos em sistemas embarcados com Arduino, ESP32, NodeMCU e Raspberry Pi','Years in embedded systems with Arduino, ESP32, NodeMCU and Raspberry Pi')]
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function render(){
+  const tb=(rows,cls)=>'<div class="scroll"><table class="stack '+(cls||'')+'"><thead><tr>'+rows[0].map(c=>'<th>'+esc(L(c))+'</th>').join('')+'</tr></thead><tbody>'+rows.slice(1).map(r=>'<tr>'+r.map((c,i)=>'<td data-l="'+esc(L(rows[0][i]))+'">'+esc(L(c))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  const sh=[T('Domínio','Domain'),T('O que faço','What I do'),T('Ferramentas','Tools')];
+  $('skills').innerHTML=skills.map(r=>'<tr>'+r.map((c,i)=>'<td data-l="'+esc(L(sh[i]))+'">'+esc(L(c))+'</td>').join('')+'</tr>').join('');
+  const h=[T('Problema','Problem'),T('Método','Method'),T('Resultado','Result')];
+  $('cases').innerHTML=cases.map(c=>'<article class="card'+(c.wide?' wide':'')+'"><span class="tag">'+esc(L(c.tag))+'</span><h3>'+esc(L(c.t)).replace(/-(?=\d)/g,'\u2011')+'</h3><dl><dt>'+esc(L(h[0]))+'</dt><dd>'+esc(L(c.p))+'</dd><dt>'+esc(L(h[1]))+'</dt><dd>'+esc(L(c.m))+'</dd><dt>'+esc(L(h[2]))+'</dt><dd>'+esc(L(c.r))+'</dd></dl>'+(c.tbl?tb(c.tbl,'mini'):'')+(c.kpi?'<div class="res kpi">'+c.kpi.map(k=>'<div><strong>'+esc(lang==='pt'?k[0]:k[1])+'</strong><span>'+esc(L(k[2]))+'</span></div>').join('')+'</div>':'')+(c.emi?'<p class="cehd">'+esc(L(T('Picos de emissão conduzida simulados (linha L): quase-pico ● e média ○, contra a EN 55015 / CISPR 15','Simulated conducted-emission peaks (line L): quasi-peak ● and average ○, against EN 55015 / CISPR 15')))+'</p><div class="fig chart ce"><svg id="ceSvg"></svg></div>':'')+(c.note?'<p class="note" style="margin:8px 0 0">'+esc(L(c.note))+'</p>':'')+'</article>').join('');
+  $('steps').innerHTML=steps.map(s=>'<div><b>'+esc(L(s[0]))+'</b><span>'+esc(L(s[1]))+'</span></div>').join('');
+  $('crit').innerHTML=crit.map((c,i)=>'<li><b>'+(i+1)+'</b>'+esc(L(c))+'</li>').join('');
+  const card=a=>'<div><small>'+esc(L(a[1]))+'</small><b>'+esc(L(a[0]))+'</b><p>'+esc(L(a[2]))+'</p></div>';
+  $('apps').innerHTML='<h3 class="grp">'+esc(L(T('Autoria própria','Sole author')))+'</h3><div class="appgrid">'+apps.filter(a=>!a[3]).map(card).join('')+'</div><h3 class="grp">'+esc(L(coau))+'</h3><div class="appgrid">'+apps.filter(a=>a[3]).map(card).join('')+'</div>';
+  const tl=a=>a.map(e=>'<li><time>'+esc(L(e[0]))+'</time><span>'+esc(L(e[1]))+'</span></li>').join('');
+  $('edu').innerHTML=tl(edu);$('exp').innerHTML=tl(exp);
+  drawLoop();calc();drawLab();
+}
+
+const loopSvg=$('loopSvg');
+const nodes=[[T('Circuito','Circuit'),'LTspice · SPICE',T('perdas P_d, V_f(T_j)','losses P_d, V_f(T_j)')],[T('Térmico','Thermal'),'Ansys','T_j = T_s + R_th·P'],[T('Fotométrico','Photometric'),'SPEOS',T('fluxo Φ(T_j), lm/W','flux Φ(T_j), lm/W')],[T('Bancada','Bench'),T('medição','measurement'),T('correlação','correlation')]];
+const edges=[T('P_diss','P_diss'),T('T_j','T_j'),T('Φ, η','Φ, η')];
+function drawLoop(){
+  const W=loopSvg.clientWidth,H=loopSvg.clientHeight;if(!W)return;
+  const hor=W>=720,n=4;const want=hor?330:560;if(Math.abs($('loop').offsetHeight-want)>2){$('loop').style.minHeight=want+'px';return}let s='',boxes=[],path='';
+  if(hor){
+    const m=8,g=64,bw=(W-2*m-g*(n-1))/n,bh=110,y=(H-bh)/2;
+    for(let i=0;i<n;i++)boxes.push([m+i*(bw+g),y,bw,bh]);
+    const yb=H-22,yt=22,c=b=>b[0]+b[2]/2;
+    path='M'+c(boxes[0])+','+(y+bh/2)+' H'+c(boxes[3])+' V'+yb+' H'+c(boxes[0])+' Z';
+    s+='<path d="M'+c(boxes[1])+','+y+' V'+yt+' H'+c(boxes[0])+' V'+y+'" fill="none" stroke="var(--cu)" stroke-width="3" stroke-dasharray="6 6" opacity=".8"/>';
+    s+='<text x="'+(c(boxes[0])+c(boxes[1]))/2+'" y="'+(yt-6)+'" text-anchor="middle" class="el">'+esc(lang==='pt'?'T_j → V_f(T_j)':'T_j → V_f(T_j)')+'</text>';
+    edges.forEach((e,i)=>{const x=(boxes[i][0]+boxes[i][2]+boxes[i+1][0])/2;s+='<text x="'+x+'" y="'+(y+bh/2-10)+'" text-anchor="middle" class="el">'+esc(L(e))+'</text>'});
+    s+='<text x="'+(c(boxes[0])+c(boxes[3]))/2+'" y="'+(yb-8)+'" text-anchor="middle" class="el">'+esc(lang==='pt'?'ajuste dos modelos pela medição':'model tuning from measurement')+'</text>';
+  }else{
+    const bw=Math.min(W-90,320),bh=92,g=(H-40-bh*n)/(n-1),x=(W-bw)/2+18;
+    for(let i=0;i<n;i++)boxes.push([x,20+i*(bh+g),bw,bh]);
+    const cx=x+bw/2,xl=Math.max(16,x-44);
+    path='M'+cx+','+(boxes[0][1]+bh/2)+' V'+(boxes[3][1]+bh/2)+' H'+xl+' V'+(boxes[0][1]+bh/2)+' Z';
+    edges.forEach((e,i)=>{const yy=(boxes[i][1]+bh+boxes[i+1][1])/2+5;s+='<text x="'+(cx+10)+'" y="'+yy+'" class="el">'+esc(L(e))+'</text>'});
+  }
+  let b='';
+  boxes.forEach((r,i)=>{const nd=nodes[i],cx=r[0]+r[2]/2;
+    b+='<g><rect x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" rx="6" fill="var(--mask2)" stroke="var(--silk)" stroke-opacity=".55"/>';
+    for(let k=0;k<4;k++){b+='<rect x="'+(r[0]+14+k*14)+'" y="'+(r[1]-4)+'" width="8" height="8" fill="var(--cu)"/>'}
+    b+='<text x="'+cx+'" y="'+(r[1]+r[3]/2-12)+'" text-anchor="middle" class="nt">'+esc(L(nd[0]))+'</text>';
+    b+='<text x="'+cx+'" y="'+(r[1]+r[3]/2+10)+'" text-anchor="middle" class="ns">'+esc(L(nd[1]))+'</text>';
+    b+='<text x="'+cx+'" y="'+(r[1]+r[3]/2+30)+'" text-anchor="middle" class="ne">'+esc(L(nd[2]))+'</text></g>'});
+  const anim=matchMedia('(prefers-reduced-motion: reduce)').matches?'':'<circle class="tok" r="7" fill="#ffd9a8" stroke="var(--cu)" stroke-width="3"><animateMotion dur="7s" repeatCount="indefinite" path="'+path+'"/></circle>';
+  loopSvg.innerHTML='<style>.el{font:600 14px "Source Sans 3",sans-serif;fill:#ffd9a8}.nt{font:800 17px Archivo,sans-serif;fill:#f3f0e6}.ns{font:600 14px "Source Sans 3",sans-serif;fill:#e7a35c}.ne{font:14px "Source Sans 3",sans-serif;fill:#d9e5dd}</style><path d="'+path+'" fill="none" stroke="var(--cu)" stroke-width="4" stroke-linejoin="round"/>'+s+anim+b;
+}
+const roL=new ResizeObserver(drawLoop);roL.observe(loopSvg);
+
+const bodeSvg=$('bodeSvg');
+const fmtF=f=>f>=1e6?(+(f/1e6).toPrecision(3))+' MHz':(+(f/1e3).toPrecision(3))+' kHz';
+const num=s=>Number(String(s).replace(',','.'));
+function vals(){return{L:num($('iL').value)*1e-6,C:num($('iC').value)*1e-9,z:num($('iZ').value),f:num($('iF').value)*1e3}}
+const HdB=(f,fc,z)=>{const x=f/fc;return -10*Math.log10((1-x*x)**2+(2*z*x)**2)};
+function calc(){
+  const v=vals();const ok=v.L>0&&v.C>0&&v.z>0&&v.f>0;
+  if(!ok){$('oFc').textContent='–';$('oA').textContent='–';$('oA150').textContent='–';bodeSvg.innerHTML='';return}
+  const fc=1/(2*Math.PI*Math.sqrt(v.L*v.C));
+  const loc=lang==='pt'?'pt-BR':'en-US';const f1=n=>n.toLocaleString(loc,{maximumFractionDigits:1});
+  $('oFc').textContent=fmtF(fc).replace('.',lang==='pt'?',':'.');
+  $('oA').textContent=f1(-HdB(v.f,fc,v.z))+' dB';
+  $('oA150').textContent=f1(-HdB(150e3,fc,v.z))+' dB';
+  drawBode(fc,v);
+}
+function drawBode(fc,v){
+  const W=bodeSvg.clientWidth,H=bodeSvg.clientHeight;if(!W)return;
+  const ml=46,mr=14,mt=16,mb=34,f0=1e3,f1=3e7,y0=20,y1=-100;
+  const X=f=>ml+(Math.log10(f/f0)/Math.log10(f1/f0))*(W-ml-mr),Y=d=>mt+(y0-Math.max(y1,Math.min(y0,d)))/(y0-y1)*(H-mt-mb);
+  let s='<rect x="'+X(150e3)+'" y="'+mt+'" width="'+(X(f1)-X(150e3))+'" height="'+(H-mt-mb)+'" fill="var(--cu)" opacity=".1"/>';
+  for(let d=y0;d>=y1;d-=20){s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(d)+'" y2="'+Y(d)+'" stroke="var(--line)"/><text x="'+(ml-6)+'" y="'+(Y(d)+4)+'" text-anchor="end" class="ax">'+d+'</text>'}
+  const dec=[[1e3,'1k'],[1e4,'10k'],[1e5,'100k'],[1e6,'1M'],[1e7,'10M']];
+  dec.forEach((t,i)=>{s+='<line x1="'+X(t[0])+'" x2="'+X(t[0])+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--line)"/>';if(W>=520||i%2===0)s+='<text x="'+X(t[0])+'" y="'+(H-mb+18)+'" text-anchor="middle" class="ax">'+t[1]+'Hz</text>'});
+  let p='';for(let i=0;i<=300;i++){const f=f0*Math.pow(f1/f0,i/300);p+=(i?'L':'M')+X(f).toFixed(1)+','+Y(HdB(f,fc,v.z)).toFixed(1)}
+  s+='<path d="'+p+'" fill="none" stroke="var(--cu2)" stroke-width="3"/>';
+  if(fc>f0&&fc<f1)s+='<line x1="'+X(fc)+'" x2="'+X(fc)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".5"/><text x="'+(X(fc)+6)+'" y="'+(mt+14)+'" class="lb">f<tspan baseline-shift="sub" font-size="11">c</tspan></text>';
+  if(v.f>f0&&v.f<f1){const a=HdB(v.f,fc,v.z),px=X(v.f),py=Y(a),r=px>W-150;s+='<circle cx="'+px+'" cy="'+py+'" r="6" fill="var(--cu)" stroke="var(--bg)" stroke-width="2"/><text x="'+(r?px-10:px+10)+'" y="'+(py-10)+'" text-anchor="'+(r?'end':'start')+'" class="lb">'+fmtF(v.f)+': '+a.toFixed(1)+' dB</text>'}
+  s+='<text x="'+(X(150e3)+6)+'" y="'+(H-mb-8)+'" class="ax">150 kHz – 30 MHz</text>';
+  bodeSvg.innerHTML='<style>.ax{font:13px "Source Sans 3",sans-serif;fill:var(--mute)}.lb{font:600 14px "Source Sans 3",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}</style>'+s;
+}
+const roB=new ResizeObserver(calc);roB.observe(bodeSvg);
+['iL','iC','iZ','iF'].forEach(id=>$(id).addEventListener('input',calc));
+$('rst').addEventListener('click',()=>{$('iL').value=68;$('iC').value=220;$('iZ').value=0.5;$('iF').value=235;calc()});
+
+
+/* ---------- shared helpers for the lab sections ---------- */
+const dec=s=>lang==='pt'?String(s).replace('.',','):String(s);
+const nv=id=>num($(id).value);
+function eng(v,u,d){if(!isFinite(v))return '–';const P=[[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']];const a=Math.abs(v);const p=P.find(x=>a>=x[0]*0.9995)||P[P.length-1];return dec(+(v/p[0]).toPrecision(d||3))+' '+p[1]+u}
+function spv(v){if(!isFinite(v))return '?';if(v===0)return '0';const P=[[1e9,'G'],[1e6,'Meg'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'u'],[1e-9,'n'],[1e-12,'p'],[1e-15,'f']];const a=Math.abs(v);const p=P.find(x=>a>=x[0]*0.9995)||P[P.length-1];return String(+(v/p[0]).toPrecision(4))+p[1]}
+const logX=(a,b,p,q)=>v=>p+(Math.log10(v)-Math.log10(a))/(Math.log10(b)-Math.log10(a))*(q-p);
+const decades=(a,b)=>{const r=[];for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.floor(Math.log10(b)+1e-9);e++)r.push(10**e);return r};
+const fL=f=>f>=1e9?f/1e9+'G':f>=1e6?f/1e6+'M':f>=1e3?f/1e3+'k':String(f);
+const AX='<style>.ax{font:13px "Source Sans 3",sans-serif;fill:var(--mute)}.lb{font:600 14px "Source Sans 3",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}.lbs{font:600 13px "Source Sans 3",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}</style>';
+const RED='#c8412b';
+
+/* ---------- conducted EMI spectrum ---------- */
+const emiSvg=$('emiSvg');
+const cispr=(f,av)=>{if(f<1.5e5)return av?NaN:(f<5e4?110:90-10*Math.log10(f/5e4)/Math.log10(3));const q=f<5e5?66-10*Math.log10(f/1.5e5)/Math.log10(5e5/1.5e5):f<5e6?56:60;return av?q-10:q};
+const LIMC='#d62f1f';
+const LIMQP=[[9e3,110],[5e4,110],[5e4,90],[1.5e5,80],[1.5e5,66],[5e5,56],[5e6,56],[5e6,60],[3e7,60]],LIMAV=[[1.5e5,56],[5e5,46],[5e6,46],[5e6,50],[3e7,50]];
+const sinc=x=>x===0?1:Math.sin(x)/x;
+function drawEMI(){
+  const fsw=nv('eF')*1e3,D=nv('eD'),tr=nv('eTr')*1e-9,A=nv('eA'),fil=$('eFil').checked;
+  document.querySelectorAll('#fe .presets .btn').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.f*1e3===fsw)));
+  if(!(fsw>0&&D>0&&D<1&&tr>0&&A>0)){['oEm','oEf','oEn'].forEach(i=>$(i).textContent='–');emiSvg.innerHTML='';return}
+  const T=1/fsw,lc=vals(),fc=1/(2*Math.PI*Math.sqrt(lc.L*lc.C)),okF=fil&&lc.L>0&&lc.C>0&&lc.z>0;
+  const lvl=f=>{const n=f/fsw,c=2*A*D*Math.abs(sinc(n*Math.PI*D))*Math.abs(sinc(n*Math.PI*tr/T));let d=20*Math.log10(Math.max(c,1e-12)/Math.SQRT2/1e-6);if(okF)d+=HdB(f,fc,lc.z);return d};
+  const W=emiSvg.clientWidth,H=emiSvg.clientHeight;
+  const f0=9e3,f1=3e7,y0=130,y1=0,ml=44,mr=16,mt=14,mb=34;
+  const X=logX(f0,f1,ml,W-mr),Y=d=>mt+(y0-Math.max(y1,Math.min(y0,d)))/(y0-y1)*(H-mt-mb);
+  let ok='',bad='',worst=Infinity,wf=0,cnt=0;
+  const nMax=Math.floor(f1/fsw),step=Math.max(1,Math.ceil(nMax/4000));
+  for(let n=Math.max(1,Math.ceil(f0/fsw));n<=nMax;n+=step){const f=n*fsw,d=lvl(f);if(d<y1)continue;const x=X(f).toFixed(1),seg='M'+x+','+Y(y1).toFixed(1)+'V'+Y(d).toFixed(1);
+    if(f>=1.5e5){cnt++;const m=cispr(f,true)-d;if(m<worst){worst=m;wf=f}if(m<0){bad+=seg;continue}}else if(d>cispr(f,false)){bad+=seg;continue}ok+=seg}
+  let s='<rect x="'+X(1.5e5)+'" y="'+mt+'" width="'+(X(f1)-X(1.5e5))+'" height="'+(H-mt-mb)+'" fill="var(--cu)" opacity=".07"/>';
+  for(let d=0;d<=y0;d+=20){s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(d)+'" y2="'+Y(d)+'" stroke="var(--line)"/><text x="'+(ml-6)+'" y="'+(Y(d)+4)+'" text-anchor="end" class="ax">'+d+'</text>'}
+  [1e4,1e5,1e6,1e7].forEach(f=>{s+='<line x1="'+X(f)+'" x2="'+X(f)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--line)"/><text x="'+X(f)+'" y="'+(H-mb+18)+'" text-anchor="middle" class="ax">'+fL(f)+'Hz</text>'});
+  s+=(W>=520?'<text x="'+(W-mr)+'" y="'+(H-mb+18)+'" text-anchor="end" class="ax">30M</text>':'')+'<text x="'+(ml-6)+'" y="'+(mt-2)+'" text-anchor="end" class="ax">dBµV</text>';
+  s+='<path d="'+ok+'" stroke="var(--cu)" stroke-width="1.6"/><path d="'+bad+'" stroke="var(--ink)" stroke-width="1.6" opacity=".8"/>';
+  const env=[];for(let i=0;i<=160;i++){const f=f0*(f1/f0)**(i/160);let d=20*Math.log10(2*A*D/Math.SQRT2/1e-6);const k1=fsw/(Math.PI*D),k2=1/(Math.PI*tr);if(f>k1)d-=20*Math.log10(f/k1);if(f>k2)d-=20*Math.log10(f/k2);if(okF)d+=HdB(f,fc,lc.z);env.push((i?'L':'M')+X(f).toFixed(1)+','+Y(d).toFixed(1))}
+  s+='<path d="'+env.join('')+'" fill="none" stroke="var(--ink)" stroke-dasharray="5 4" opacity=".55"/>';
+  const lim=av=>(av?LIMAV:LIMQP).map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join('');
+  s+='<path d="'+lim(false)+'" fill="none" stroke="'+LIMC+'" stroke-width="2.2"/><path d="'+lim(true)+'" fill="none" stroke="'+LIMC+'" stroke-width="2" stroke-dasharray="7 4"/>';
+  if(isFinite(worst)){const px=X(wf),py=Y(cispr(wf,true)-worst),r=px>W-170;s+='<circle cx="'+px+'" cy="'+py+'" r="5" fill="none" stroke="'+(worst<0?RED:'var(--cu)')+'" stroke-width="2.5"/><text x="'+(r?px-9:px+9)+'" y="'+(py-9)+'" text-anchor="'+(r?'end':'start')+'" class="lb">'+eng(wf,'Hz')+'</text>'}
+  emiSvg.innerHTML=AX+s;
+  const m=$('oEm');m.textContent=isFinite(worst)?dec(worst.toFixed(1))+' dB':'–';m.style.color=worst<0?RED:'';
+  $('oEf').textContent=isFinite(worst)?eng(wf,'Hz'):'–';$('oEn').textContent=String(cnt*step);
+}
+const roE=new ResizeObserver(drawEMI);roE.observe(emiSvg);
+['eF','eD','eTr','eA','eFil','iL','iC','iZ'].forEach(id=>$(id).addEventListener('input',drawEMI));
+document.querySelectorAll('#fe .presets .btn').forEach(b=>b.addEventListener('click',()=>{$('eF').value=b.dataset.f;drawEMI()}));
+
+/* ---------- harmonics / THD ---------- */
+const HN=[3,5,7,9,11];
+const hPre=[[T('Retificador com capacitor','Capacitor-input rectifier'),[85,65,40,20,8]],[T('Valley-fill','Valley-fill'),[25,15,10,8,6]],[T('PFC ativo','Active PFC'),[8,4,2,1.5,1]]];
+let hv=hPre[0][1].slice();
+const wSvg=$('wSvg');
+function buildTHD(){
+  $('tPre').innerHTML=hPre.map((p,i)=>'<button class="btn" type="button" data-i="'+i+'">'+esc(L(p[0]))+'</button>').join('');
+  $('hSl').innerHTML=HN.map((n,i)=>'<div class="sl"><b>'+n+'ª</b><input type="range" id="h'+n+'" min="0" max="100" step="0.5" value="'+hv[i]+'" aria-label="'+n+'"><output id="o'+n+'"></output></div>').join('');
+  HN.forEach((n,i)=>$('h'+n).addEventListener('input',e=>{hv[i]=+e.target.value;drawTHD()}));
+  document.querySelectorAll('#tPre .btn').forEach(b=>b.addEventListener('click',()=>{hv=hPre[+b.dataset.i][1].slice();HN.forEach((n,i)=>$('h'+n).value=hv[i]);drawTHD()}));
+}
+function drawTHD(){
+  const a=hv.map(v=>v/100),thd=Math.sqrt(a.reduce((s,x)=>s+x*x,0)),pf=1/Math.sqrt(1+thd*thd);
+  const lim=[30*pf,10,7,5,3];let pass=0;
+  HN.forEach((n,i)=>{$('o'+n).textContent=dec(hv[i])+'%'});
+  document.querySelectorAll('#tPre .btn').forEach(b=>b.setAttribute('aria-pressed',String(hPre[+b.dataset.i][1].every((v,i)=>v===hv[i]))));
+  $('hBars').innerHTML=HN.map((n,i)=>{const bad=hv[i]>lim[i]+1e-9;if(!bad)pass++;return '<div class="hb"><b>'+n+'ª</b><div class="tr"><div class="fl'+(bad?' bad':'')+'" style="width:'+Math.min(100,hv[i])+'%"></div><div class="lim" style="left:calc('+Math.min(100,lim[i])+'% - 1px)"></div></div><span class="v'+(bad?' bad':'')+'">'+dec(hv[i])+'% / '+dec(lim[i].toFixed(1))+'%</span></div>'}).join('')+'<p class="hkey">'+esc(L(T('Barra: harmônica medida; traço: limite Classe C; valores: harmônica / limite.','Bar: harmonic level; tick: Class C limit; values: harmonic / limit.')))+'</p>';
+  $('oThd').textContent=dec((thd*100).toFixed(1))+'%';$('oPf').textContent=dec(pf.toFixed(3));
+  const cc=$('oCc');cc.textContent=pass+' / '+HN.length;cc.style.color=pass<HN.length?RED:'';
+  const W=wSvg.clientWidth,H=wSvg.clientHeight;if(!W)return;
+  const ml=12,mr=12,mt=26,mb=14,N=240;
+  const pts=[];let mx=0;for(let k=0;k<=N;k++){const t=-Math.PI+2*Math.PI*k/N;let v=Math.cos(t);HN.forEach((n,i)=>v+=a[i]*Math.cos(n*t));pts.push([t,v]);mx=Math.max(mx,Math.abs(v))}
+  const X=t=>ml+(t+Math.PI)/(2*Math.PI)*(W-ml-mr),Y=v=>mt+(1-v)/2*(H-mt-mb);
+  let s='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--line)"/>';
+  let pv='';for(let k=0;k<=N;k++){const t=-Math.PI+2*Math.PI*k/N;pv+=(k?'L':'M')+X(t).toFixed(1)+','+Y(Math.cos(t)*0.92).toFixed(1)}
+  s+='<path d="'+pv+'" fill="none" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="5 4"/>';
+  s+='<path d="'+pts.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]/mx*0.92).toFixed(1)).join('')+'" fill="none" stroke="var(--cu2)" stroke-width="2.6"/>';
+  s+='<text x="'+ml+'" y="16" class="lbs" fill="var(--cu2)">'+esc(L(T('corrente','current')))+'</text><text x="'+(ml+80)+'" y="16" class="lbs" fill="var(--mute)">'+esc(L(T('tensão (ref.)','voltage (ref.)')))+'</text>';
+  wSvg.innerHTML=AX+s;
+}
+const roW=new ResizeObserver(drawTHD);roW.observe(wSvg);
+
+/* ---------- SPICE component models ---------- */
+const sw='stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+const wire=(...p)=>'<polyline points="'+p.join(' ')+'" '+sw+'/>';
+const resH=(x,y,l)=>{let d='M'+x+','+y+' l5,0';const n=6,w=(l-10)/n;for(let i=0;i<n;i++)d+=' l'+(w/2)+','+(i%2?7:-7)+' l'+(w/2)+','+(i%2?-7:7);return '<path d="'+d+' l5,0" '+sw+'/>'};
+const capH=(x,y)=>'<path d="M'+x+','+(y-13)+' v26 M'+(x+9)+','+(y-13)+' v26" '+sw+' stroke-width="2.6"/>';
+const capV=(x,y)=>'<path d="M'+(x-13)+','+y+' h26 M'+(x-13)+','+(y+9)+' h26" '+sw+' stroke-width="2.6"/>';
+const indH=(x,y,l)=>{const r=l/8;let d='M'+x+','+y;for(let i=0;i<4;i++)d+=' a'+r+','+r+' 0 0 1 '+(2*r)+',0';return '<path d="'+d+'" '+sw+'/>'};
+const diH=(x,y)=>'<path d="M'+x+','+(y-11)+' L'+(x+20)+','+y+' L'+x+','+(y+11)+' Z M'+(x+20)+','+(y-11)+' v22" '+sw+' fill="var(--ink)"/>';
+const diV=(x,y)=>'<path d="M'+(x-10)+','+y+' L'+x+','+(y-18)+' L'+(x+10)+','+y+' Z M'+(x-10)+','+(y-18)+' h20" '+sw+' fill="var(--ink)"/>';
+const term=(x,y,t,anc)=>'<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><text x="'+(x+(anc==='end'?-9:anc==='start'?9:0))+'" y="'+(anc==='middle'?y-10:y+5)+'" text-anchor="'+(anc||'middle')+'" font-size="15" font-weight="700" fill="var(--ink)">'+t+'</text>';
+const tx=(x,y,t,c,w)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="15" font-weight="'+(w||600)+'" fill="'+(c||'var(--ink)')+'">'+t+'</text>';
+const VAL='var(--cu2)';
+const MODELS=[
+ {id:'C',t:T('Capacitor real','Real capacitor'),s:T('C em série com ESR e ESL. Acima da autorressonância o capacitor se comporta como indutor.','C in series with ESR and ESL. Above self-resonance the capacitor behaves as an inductor.'),
+  p:[['mC1','C','nF',220,1e-9],['mC2','ESR','mΩ',10,1e-3],['mC3','ESL','nH',2,1e-9]],vb:'0 0 420 100',
+  dw:v=>term(14,60,'1','middle')+wire('18,60','70,60')+capH(70,60)+wire('79,60','130,60')+resH(130,60,62)+wire('192,60','240,60')+indH(240,60,72)+wire('312,60','402,60')+term(406,60,'2','middle')+tx(75,40,'C')+tx(75,95,spv(v[0])+'F',VAL,500)+tx(161,40,'ESR')+tx(161,95,spv(v[1])+'Ω',VAL,500)+tx(276,40,'ESL')+tx(276,95,spv(v[2])+'H',VAL,500),
+  z:v=>f=>{const w=2*Math.PI*f;return Math.hypot(v[1],w*v[2]-1/(w*v[0]))},srf:v=>1/(2*Math.PI*Math.sqrt(v[0]*v[2])),
+  code:v=>'* '+L(T('Capacitor real: C + ESR + ESL','Real capacitor: C + ESR + ESL'))+'\n.SUBCKT CAP_REAL 1 2\nC1 1 n1 '+spv(v[0])+'\nR1 n1 n2 '+spv(v[1])+'\nL1 n2 2 '+spv(v[2])+'\n.ENDS CAP_REAL'},
+ {id:'L',t:T('Indutor real','Real inductor'),s:T('L com a resistência do fio (R_dc) e a capacitância entre espiras (C_p) em paralelo.','L with winding resistance (R_dc) and inter-turn capacitance (C_p) in parallel.'),
+  p:[['mL1','L','µH',68,1e-6],['mL2','R_dc','mΩ',120,1e-3],['mL3','C_p','pF',5,1e-12]],vb:'0 0 420 118',
+  dw:v=>term(14,82,'1','middle')+wire('18,82','70,82')+indH(70,82,88)+wire('158,82','210,82')+resH(210,82,62)+wire('272,82','402,82')+term(406,82,'2','middle')+wire('44,82','44,30','203,30')+capH(203,30)+wire('212,30','370,30','370,82')+tx(114,60,'L')+tx(114,112,spv(v[0])+'H',VAL,500)+tx(241,62,'R_dc')+tx(241,112,spv(v[1])+'Ω',VAL,500)+tx(170,20,'C_p')+tx(255,20,spv(v[2])+'F',VAL,500),
+  z:v=>f=>{const w=2*Math.PI*f,ar=v[1],ai=w*v[0],bi=-1/(w*v[2]);const nr=-ai*bi,ni=ar*bi,dr=ar,di=ai+bi;return Math.hypot(nr,ni)/Math.hypot(dr,di)},srf:v=>1/(2*Math.PI*Math.sqrt(v[0]*v[2])),
+  code:v=>'* '+L(T('Indutor real: L + Rdc, Cp em paralelo','Real inductor: L + Rdc, Cp in parallel'))+'\n.SUBCKT IND_REAL 1 2\nL1 1 n1 '+spv(v[0])+'\nR1 n1 2 '+spv(v[1])+'\nC1 1 2 '+spv(v[2])+'\n.ENDS IND_REAL'},
+ {id:'D',t:T('Diodo genérico','Generic diode'),s:T('Junção ideal (IS, N) com resistência série RS, capacitância de junção CJO e tensão de ruptura BV.','Ideal junction (IS, N) with series resistance RS, junction capacitance CJO and breakdown voltage BV.'),
+  p:[['mD1','IS','nA',1,1e-9],['mD2','N','',1.8,1],['mD3','RS','mΩ',50,1e-3],['mD4','CJO','pF',50,1e-12],['mD5','TT','ns',50,1e-9],['mD6','BV','V',600,1]],vb:'0 0 420 118',
+  dw:v=>term(14,82,'A','middle')+wire('18,82','70,82')+resH(70,82,62)+wire('132,82','196,82')+diH(196,82)+wire('216,82','402,82')+term(406,82,'K','middle')+wire('170,82','170,30','201,30')+capH(201,30)+wire('210,30','250,30','250,82')+tx(101,62,'RS')+tx(101,112,spv(v[2])+'Ω',VAL,500)+tx(206,112,'IS · N')+'<text x="262" y="36" font-size="15" font-weight="600" fill="var(--ink)">CJO <tspan fill="'+VAL+'" font-weight="500">'+spv(v[3])+'F</tspan></text>',
+  iv:true,
+  code:v=>'* '+L(T('Diodo genérico','Generic diode'))+'\n.model D_GEN D(IS='+spv(v[0])+' N='+spv(v[1])+' RS='+spv(v[2])+' CJO='+spv(v[3])+' TT='+spv(v[4])+' BV='+spv(v[5])+' IBV=10u)'},
+ {id:'M',t:T('MOSFET de potência genérico','Generic power MOSFET'),s:T('Modelo VDMOS do LTspice: canal com limiar Vto e transcondutância Kp, resistências Rd e Rg, capacitâncias Cgs e Cgd (Miller, não linear) e diodo de corpo.','LTspice VDMOS model: channel with threshold Vto and transconductance Kp, Rd and Rg resistances, Cgs and non-linear Cgd (Miller) capacitances and body diode.'),
+  p:[['mM1','Vto','V',3.5,1],['mM2','Kp','A/V²',5,1],['mM3','Rd','mΩ',500,1e-3],['mM4','Rg','Ω',3,1],['mM5','Cgs','pF',800,1e-12],['mM6','Cgdmax','pF',300,1e-12],['mM7','Cgdmin','pF',10,1e-12],['mM8','Cjo','pF',200,1e-12],['mM9','BV','V',650,1]],vb:'0 0 420 236',
+  dw:v=>term(14,140,'G','middle')+wire('18,140','52,140')+resH(52,140,62)+wire('114,140','176,140')+'<path d="M176,112 v56" '+sw+' stroke-width="3"/>'+'<path d="M186,106 v22 M186,131 v18 M186,152 v22" '+sw+' stroke-width="3"/>'+wire('186,117','250,117','250,24')+term(250,20,'D','start')+wire('186,163','250,163','250,216')+term(250,220,'S','start')+'<path d="M250,140 H192 M198,134 L190,140 L198,146" '+sw+'/>'+wire('250,140','250,163')+wire('250,60','320,60','320,122')+diV(320,140)+wire('320,140','320,198','250,198')+wire('140,140','140,104')+capV(140,95)+wire('140,95','140,60','250,60')+wire('140,140','140,172')+capV(140,172)+wire('140,181','140,198','250,198')+tx(83,124,'Rg')+tx(83,172,spv(v[3])+'Ω',VAL,500)+'<text x="132" y="86" text-anchor="end" font-size="15" font-weight="600" fill="var(--ink)">Cgd</text><text x="132" y="190" text-anchor="end" font-size="15" font-weight="600" fill="var(--ink)">Cgs</text><text x="334" y="128" font-size="15" font-weight="600" fill="var(--ink)">Cjo</text><text x="334" y="146" font-size="14" fill="var(--mute)">BV '+spv(v[8])+'V</text><text x="196" y="232" font-size="14" fill="var(--mute)">Vto '+spv(v[0])+'V</text>',
+  code:v=>'* '+L(T('MOSFET de potência genérico (LTspice VDMOS)','Generic power MOSFET (LTspice VDMOS)'))+'\n.model M_GEN VDMOS(Vto='+spv(v[0])+' Kp='+spv(v[1])+' Rd='+spv(v[2])+' Rg='+spv(v[3])+'\n+ Cgs='+spv(v[4])+' Cgdmax='+spv(v[5])+' Cgdmin='+spv(v[6])+' Cjo='+spv(v[7])+' BV='+spv(v[8])+')',
+  tab:[['Vto',T('tensão de limiar do gate','gate threshold voltage')],['Kp',T('transcondutância do canal','channel transconductance')],['Rd · Rg',T('resistência de dreno e de gate','drain and gate resistance')],['Cgdmax · Cgdmin',T('capacitância Miller com V_gd negativa e positiva','Miller capacitance at negative and positive V_gd')],['Cjo · BV',T('capacitância e ruptura do diodo de corpo','body diode capacitance and breakdown')]]}
+];
+function buildModels(){
+  const prev={};MODELS.forEach(m=>m.p.forEach(q=>{const el=$(q[0]);if(el)prev[q[0]]=el.value}));
+  $('models').innerHTML=MODELS.map(m=>'<article class="mcard"><h3>'+esc(L(m.t))+'</h3><p class="sub">'+esc(L(m.s))+'</p><svg class="dwg" id="dw'+m.id+'" viewBox="'+m.vb+'" role="img" aria-label="'+esc(L(m.t))+'"></svg><div class="params">'+m.p.map(q=>'<label>'+esc(q[1])+(q[2]?' ('+esc(q[2])+')':'')+'<input id="'+q[0]+'" type="number" step="any" value="'+esc(prev[q[0]]??q[3])+'"></label>').join('')+'</div>'+(m.z||m.iv?'<div class="fig zfig"><svg id="zs'+m.id+'"></svg></div><p class="kv" id="kv'+m.id+'"></p>':'')+(m.tab?'<div class="scroll"><table class="ptab"><tbody>'+m.tab.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(L(r[1]))+'</td></tr>').join('')+'</tbody></table></div>':'')+'<div class="code"><pre class="sp" id="cd'+m.id+'"></pre><button class="btn cp" type="button" data-m="'+m.id+'">'+esc(L(T('Copiar','Copy')))+'</button></div></article>').join('');
+  MODELS.forEach(m=>{m.p.forEach(q=>$(q[0]).addEventListener('input',()=>drawModel(m)));if(m.z||m.iv){const ro=new ResizeObserver(()=>drawModel(m));ro.observe($('zs'+m.id))}});
+  document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{const t=$('cd'+b.dataset.m).textContent;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}b.textContent=L(ok?T('Copiado','Copied'):T('Selecione e copie','Select and copy'));setTimeout(()=>{b.textContent=L(T('Copiar','Copy'))},1600)}));
+}
+function drawModel(m){
+  const v=m.p.map(q=>num($(q[0]).value)*q[4]);if(v.some(x=>!(x>0)))return;
+  $('dw'+m.id).innerHTML=m.dw(v);$('cd'+m.id).textContent=m.code(v);
+  const svg=$('zs'+m.id);if(!svg)return;const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const ml=48,mr=12,mt=14,mb=30;let s='';
+  if(m.z){
+    const f0=1e3,f1=1e9,zf=m.z(v),pts=[];let lo=Infinity,hi=0;
+    for(let i=0;i<=240;i++){const f=f0*(f1/f0)**(i/240),z=zf(f);pts.push([f,z]);lo=Math.min(lo,z);hi=Math.max(hi,z)}
+    const z0=10**Math.floor(Math.log10(lo)),z1=10**Math.ceil(Math.log10(hi)),X=logX(f0,f1,ml,W-mr),Y=z=>H-mb-(Math.log10(z)-Math.log10(z0))/(Math.log10(z1)-Math.log10(z0))*(H-mt-mb);
+    s+='<rect x="'+X(1.5e5)+'" y="'+mt+'" width="'+(X(3e7)-X(1.5e5))+'" height="'+(H-mt-mb)+'" fill="var(--cu)" opacity=".08"/>';
+    decades(f0,f1).forEach((f,i)=>{s+='<line x1="'+X(f)+'" x2="'+X(f)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--line)"/>';if(i%2===0||W>=480)s+='<text x="'+X(f)+'" y="'+(H-mb+17)+'" text-anchor="middle" class="ax">'+fL(f)+'</text>'});
+    const zd=decades(z0,z1),zs=Math.max(1,Math.ceil(zd.length/5));zd.forEach((z,i)=>{if(i%zs)return;s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(z)+'" y2="'+Y(z)+'" stroke="var(--line)"/><text x="'+(ml-5)+'" y="'+(Y(z)+4)+'" text-anchor="end" class="ax">'+spv(z).replace('Meg','M')+'Ω</text>'});
+    s+='<path d="'+pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('')+'" fill="none" stroke="var(--cu2)" stroke-width="2.6"/>';
+    const fr=m.srf(v);if(fr>f0&&fr<f1){const zr=zf(fr),px=X(fr),r=px>W-120;s+='<circle cx="'+px+'" cy="'+Y(zr)+'" r="5" fill="var(--cu)" stroke="var(--bg)" stroke-width="2"/><text x="'+(r?px-9:px+9)+'" y="'+(Y(zr)+(m.id==='C'?-10:18))+'" text-anchor="'+(r?'end':'start')+'" class="lb">SRF</text>'}
+    $('kv'+m.id).innerHTML=esc(L(T('Autorressonância','Self-resonance')))+' <b>'+eng(fr,'Hz')+'</b> · '+(m.id==='C'?esc(L(T('impedância mínima','minimum impedance')))+' <b>'+eng(m.z(v)(fr),'Ω')+'</b>':esc(L(T('impedância máxima','peak impedance')))+' <b>'+eng(m.z(v)(fr),'Ω')+'</b>')+' · '+esc(L(T('faixa sombreada: 150 kHz–30 MHz','shaded band: 150 kHz–30 MHz')));
+  }else{
+    const Vt=0.02585,IS=v[0],N=v[1],RS=v[2],Imax=5,pts=[];
+    for(let i=0;i<=200;i++){const I=Imax*(i/200)**2;pts.push([N*Vt*Math.log(I/IS+1)+I*RS,I])}
+    const vmax=Math.max(1,Math.ceil(pts[pts.length-1][0]*5)/5),X=x=>ml+x/vmax*(W-ml-mr),Y=i=>H-mb-i/Imax*(H-mt-mb);
+    for(let i=0;i<=Imax;i++)s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(i)+'" y2="'+Y(i)+'" stroke="var(--line)"/><text x="'+(ml-5)+'" y="'+(Y(i)+4)+'" text-anchor="end" class="ax">'+i+' A</text>';
+    for(let x=0;x<=vmax+1e-9;x+=vmax>1.2?0.4:0.2)s+='<text x="'+X(x)+'" y="'+(H-mb+17)+'" text-anchor="middle" class="ax">'+dec(+x.toFixed(1))+' V</text>';
+    s+='<path d="'+pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('')+'" fill="none" stroke="var(--cu2)" stroke-width="2.6"/>';
+    const v1=N*Vt*Math.log(1/IS+1)+RS;$('kv'+m.id).innerHTML=esc(L(T('Queda direta','Forward voltage')))+': <b>'+dec(v1.toFixed(2))+' V</b> '+esc(L(T('a 1 A','at 1 A')))+' · <b>'+dec((N*Vt*Math.log(Imax/IS+1)+Imax*RS).toFixed(2))+' V</b> '+esc(L(T('a 5 A (25 °C)','at 5 A (25 °C)')));
+  }
+  svg.innerHTML=AX+s;
+}
+
+/* ---------- flyback transformer ---------- */
+const xsSvg=$('xsSvg');
+const WC={p:'#2f7bd6',s:'#e07d10',a:'#2e9e4f'};
+function trafoData(){
+  const w=(N,d,od)=>{const tpl=Math.max(1,Math.floor(nv('tW')/od)),lay=Math.ceil(N/tpl);return{N,d,od,tpl,lay,h:lay*od}};
+  return{p:w(Math.round(nv('tNp')),nv('tdp'),nv('tOp')),s:w(Math.round(nv('tNs')),nv('tds'),nv('tOs')),a:w(Math.round(nv('tNa')),nv('tda'),nv('tOa')),W:nv('tW'),H:nv('tH'),g:nv('tG'),tiw:$('tTiw').checked};
+}
+function drawTrafo(){
+  const t=trafoData();if(![t.p,t.s,t.a].every(x=>x.N>0&&x.od>0)||!(t.W>0&&t.H>0&&t.g>=0))return;
+  const used=t.p.h+t.s.h+t.a.h,pct=used/t.H*100,f2=x=>dec(x.toFixed(2));
+  $('oRs').textContent=dec((t.p.N/t.s.N).toFixed(3));$('oRa').textContent=dec((t.p.N/t.a.N).toFixed(3));
+  const of=$('oFill');of.textContent=dec(pct.toFixed(0))+'%';of.style.color=pct>100?RED:'';
+  const hd=$('tHead');hd.textContent=L(T('altura útil ','usable height '))+f2(t.H)+' mm · '+L(T('ocupada ','used '))+f2(used)+' mm ('+dec(pct.toFixed(0))+'%) · '+L(T('largura útil ','usable width '))+dec(t.W.toFixed(1))+' mm';hd.className='thead'+(pct>100?' bad':'');
+  const lab=(k,n)=>n+': '+t[k].N+' '+L(T('esp','turns'))+', '+t[k].lay+' '+L(T('cam.','layers'))+', '+f2(t[k].d)+' mm'+(k==='s'&&t.tiw?' TIW':'');
+  $('xsLeg').innerHTML=[['a','Aux'],['s','S'],['p','P']].map(([k,n])=>'<li><i style="background:'+WC[k]+'"></i><span>'+esc(lab(k,n))+'<br><small style="color:var(--mute)">'+t[k].tpl+' '+esc(L(T('espiras por camada','turns per layer')))+'</small></span></li>').join('');
+  $('tFoot').textContent='gap '+f2(t.g)+' mm ('+L(T('perna central','centre leg'))+') · '+L(T('eixo do núcleo no centro da perna central','core axis at the centre-leg centre'));
+  const W=xsSvg.clientWidth,H=xsSvg.clientHeight;
+  if(W){
+    const fl=0.6,fb=0.5,cm=2.6,winH=fb+Math.max(t.H,used)+0.35,totW=t.W+2*fl+2*cm,totH=winH+2*cm;
+    const sc=Math.min((W-8)/totW,(H-8)/totH),ox=(W-totW*sc)/2,oy=(H-totH*sc)/2,P=v=>v*sc;
+    const wx=ox+P(cm),wy=oy+P(cm),ww=P(t.W+2*fl),wh=P(winH);
+    let s='<rect x="'+ox+'" y="'+oy+'" width="'+P(totW)+'" height="'+P(totH)+'" fill="#bcc0c8"/><rect x="'+wx+'" y="'+wy+'" width="'+ww+'" height="'+wh+'" fill="var(--bg)"/>';
+    const gw=Math.max(2,P(t.g));s+='<rect x="'+(wx+ww/2-gw/2)+'" y="'+(wy+wh)+'" width="'+gw+'" height="'+(oy+P(totH)-wy-wh)+'" fill="var(--bg)"/>';
+    const bf='#e6dfcf',bs='#c9bfa6';
+    s+='<rect x="'+wx+'" y="'+wy+'" width="'+P(fl)+'" height="'+wh+'" fill="'+bf+'" stroke="'+bs+'"/><rect x="'+(wx+ww-P(fl))+'" y="'+wy+'" width="'+P(fl)+'" height="'+wh+'" fill="'+bf+'" stroke="'+bs+'"/><rect x="'+wx+'" y="'+(wy+wh-P(fb))+'" width="'+ww+'" height="'+P(fb)+'" fill="'+bf+'" stroke="'+bs+'"/>';
+    const x0=wx+P(fl);let yb=wy+wh-P(fb);
+    if(pct>100){const yl=wy+wh-P(fb)-P(t.H);s+='<line x1="'+x0+'" x2="'+(x0+P(t.W))+'" y1="'+yl+'" y2="'+yl+'" stroke="'+RED+'" stroke-width="1.5" stroke-dasharray="5 3"/>'}
+    [['p'],['s'],['a']].forEach(([k])=>{const d=t[k],r=P(d.od)/2;let left=d.N;for(let L2=0;L2<d.lay;L2++){const n=Math.min(d.tpl,left);left-=n;const cy=yb-r-L2*2*r;for(let i=0;i<n;i++)s+='<circle cx="'+(x0+r+i*2*r).toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+Math.max(0.8,r-0.6).toFixed(1)+'" fill="'+WC[k]+'" stroke="#ffffff66" stroke-width="'+(r>3?1:0.4)+'"/>'}yb-=P(d.h);s+='<line x1="'+x0+'" x2="'+(x0+P(t.W))+'" y1="'+(yb-1).toFixed(1)+'" y2="'+(yb-1).toFixed(1)+'" stroke="#e0a526" stroke-width="2"/>';yb-=2});
+    s+='<text x="'+(ox+10)+'" y="'+(oy+P(cm)/2+5)+'" font-size="13" fill="#2b2f36">'+esc(L(T('perna externa','outer leg')))+'</text><text x="'+(ox+10)+'" y="'+(oy+P(totH)-P(cm)/2+5)+'" font-size="13" fill="#2b2f36">'+esc(L(T('perna central','centre leg')))+'</text>';
+    xsSvg.innerHTML=s;
+  }
+  const sch=$('schSvg'),coil=(x,y,n,c,dir)=>{let d='M'+x+','+y;for(let i=0;i<n;i++)d+=' a14,14 0 0 '+(dir>0?1:0)+' 0,28';return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2.2"/>'};
+  const pin=(x,y,n,anc)=>'<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/><text x="'+(anc==='end'?x-8:x+8)+'" y="'+(y+5)+'" text-anchor="'+anc+'" font-size="15" font-weight="700" fill="var(--ink)">'+n+'</text>';
+  const ln=(a,b,c,d)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="var(--ink)" stroke-width="1.6"/>';
+  const wt=(x,y,a,b,n,c,anc)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anc+'" font-size="13" fill="'+c+'">'+a+'</text><text x="'+x+'" y="'+(y+16)+'" text-anchor="'+anc+'" font-size="13" fill="'+c+'">'+n+' '+b+'</text>';
+  sch.innerHTML=ln(150,18,150,280)+ln(162,18,162,280)+pin(24,30,'1','end')+ln(28,30,128,30)+coil(128,30,4,WC.p,-1)+ln(28,142,128,142)+pin(24,142,'2','end')+'<circle cx="121" cy="135" r="3.6" fill="var(--ink)"/>'+pin(24,190,'3','end')+ln(28,190,128,190)+coil(128,190,3,WC.a,-1)+ln(28,274,128,274)+pin(24,274,'4','end')+'<circle cx="121" cy="198" r="3.6" fill="var(--ink)"/>'+pin(316,30,'7','start')+ln(184,30,312,30)+coil(184,30,6,WC.s,1)+ln(184,198,312,198)+pin(316,198,'5','start')+'<circle cx="193" cy="40" r="3.6" fill="var(--ink)"/>'+wt(108,72,esc(L(T('Primário','Primary'))),esc(L(T('esp.','turns'))),t.p.N,WC.p,'end')+wt(108,222,'Aux',esc(L(T('esp.','turns'))),t.a.N,WC.a,'end')+wt(214,112,esc(L(T('Secundário','Secondary'))),esc(L(T('esp.','turns'))),t.s.N,WC.s,'start')+'<text x="170" y="298" text-anchor="middle" font-size="12" fill="var(--mute)">'+esc(L(T('ponto = início do enrolamento','dot = winding start')))+'</text>';
+  const bot=$('botSvg');let b='<text x="115" y="16" text-anchor="middle" font-size="13" fill="var(--ink)">'+esc(L(T('vista de baixo','bottom view')))+'</text><rect x="22" y="28" width="186" height="190" fill="#e6dfcf" stroke="#c9bfa6"/><rect x="70" y="62" width="90" height="120" fill="#b9b6b0"/>';
+  const used2={1:1,2:1,3:1,4:1,5:1,7:1};
+  [1,2,3,4].forEach((n,i)=>{const y=52+i*46;b+=(n===1?'<rect x="34" y="'+(y-8)+'" width="16" height="16" fill="none" stroke="'+RED+'" stroke-width="1.5"/>':'')+'<circle cx="42" cy="'+y+'" r="5" fill="'+(used2[n]?'#1b1d21':'none')+'" stroke="#1b1d21" stroke-width="1.4"/><text x="28" y="'+(y+5)+'" text-anchor="end" font-size="13" fill="var(--ink)">'+n+'</text>'});
+  [8,7,6,5].forEach((n,i)=>{const y=52+i*46;b+='<circle cx="188" cy="'+y+'" r="5" fill="'+(used2[n]?'#1b1d21':'none')+'" stroke="#1b1d21" stroke-width="1.4"/><text x="202" y="'+(y+5)+'" font-size="13" fill="var(--ink)">'+n+'</text>'});
+  b+='<text x="42" y="234" text-anchor="middle" font-size="13" font-weight="600" fill="'+WC.p+'">PRI</text><text x="188" y="234" text-anchor="middle" font-size="13" font-weight="600" fill="'+WC.s+'">SEC</text><text x="115" y="248" text-anchor="middle" font-size="12" fill="var(--mute)">'+esc(L(T('8 pinos, terminal horizontal','8 pins, horizontal terminals')))+'</text>';
+  bot.innerHTML=b;
+}
+const roX=new ResizeObserver(drawTrafo);roX.observe(xsSvg);
+['tNp','tdp','tOp','tNs','tds','tOs','tTiw','tNa','tda','tOa','tW','tH','tG'].forEach(id=>$(id).addEventListener('input',drawTrafo));
+const SYM={"AL1665":{"b":[-128,-64,128,64],"d":"M-80,-64L80,-64M80,-64L80,64M80,64L-80,64M-80,64L-80,-64M-128,-48L-80,-48M-128,-16L-80,-16M-128,16L-80,16M-128,48L-80,48M80,48L128,48M80,16L128,16M80,-16L128,-16M80,-48L128,-48","lab":[[-73,-48,"start","ADIM"],[-73,-16,"start","NTC/PWM"],[-73,16,"start","COMP"],[-73,48,"start","CS"],[73,48,"end","GND"],[73,16,"end","OUT"],[73,-16,"end","VCC"],[73,-48,"end","FB"]],"pp":[[-128,-48,"ADIM"],[-128,-16,"NTC/PWM"],[-128,16,"COMP"],[-128,48,"CS"],[128,48,"GND"],[128,16,"OUT"],[128,-16,"VCC"],[128,-48,"FB"]],"pins":[[1,"ADIM"],[2,"NTC/PWM"],[3,"COMP"],[4,"CS"],[5,"GND"],[6,"OUT"],[7,"VCC"],[8,"FB"]]},"LM258":{"b":[-32,16,32,112],"d":"M-32,32L32,64M-32,96L32,64M-32,32L-32,96M-28,80L-20,80M-28,48L-20,48M-24,52L-24,44M0,16L0,48M0,80L0,112","lab":[],"pp":[[-32,48,"INP"],[-32,80,"INN"],[32,64,"OUT"],[0,16,"VPLUS"],[0,112,"VMINUS"]],"pins":[[1,"INP"],[2,"INN"],[3,"VPLUS"],[4,"VMINUS"],[5,"OUT"]]},"D3030YEA":{"b":[0,0,72,64],"d":"M0,44L32,44M0,20L32,20M32,20L16,44M0,20L16,44M16,0L16,20M16,44L16,64M72,32L68,40M72,32L64,32M72,48L68,56M72,48L64,48M56.00,28.00A8.00,8.00 0 0 0 40.84,24.42M56.00,28.00A8.00,8.00 0 0 0 71.16,31.58M56.00,44.00A8.00,8.00 0 0 0 40.84,40.42M56.00,44.00A8.00,8.00 0 0 0 71.16,47.58","lab":[],"pp":[[16,0,"A"],[16,64,"K"]],"pins":[[1,"A"],[2,"K"]]},"XRGM0904C-250Y":{"b":[-64,-52,64,52],"d":"M-64,-32L-32,-32M32,-32L64,-32M-64,32L-32,32M32,32L64,32M-32,-6L32,-6M-32,6L32,6M-16.00,-32.00A8.00,8.00 0 0 0 -32.00,-32.00M0.00,-32.00A8.00,8.00 0 0 0 -16.00,-32.00M16.00,-32.00A8.00,8.00 0 0 0 0.00,-32.00M32.00,-32.00A8.00,8.00 0 0 0 16.00,-32.00M-32.00,32.00A8.00,8.00 0 0 0 -16.00,32.00M-16.00,32.00A8.00,8.00 0 0 0 0.00,32.00M0.00,32.00A8.00,8.00 0 0 0 16.00,32.00M16.00,32.00A8.00,8.00 0 0 0 32.00,32.00M-44.0,-48.0a4.0,4.0 0 1 0 8.0,0a4.0,4.0 0 1 0 -8.0,0M-44.0,48.0a4.0,4.0 0 1 0 8.0,0a4.0,4.0 0 1 0 -8.0,0","lab":[[-25,-32,"start","L_IN"],[-25,32,"start","N_IN"],[25,-32,"end","L_OUT"],[25,32,"end","N_OUT"]],"pp":[[-64,-32,"L_IN"],[-64,32,"N_IN"],[64,-32,"L_OUT"],[64,32,"N_OUT"]],"pins":[[1,"L_IN"],[2,"L_OUT"],[3,"N_IN"],[4,"N_OUT"]]}};
+const SUBS={"AL1665": "* ============================================================\n* Modelo comportamental gerado automaticamente\n* Arquitetura: Flyback / Buck-Boost PFC PSR (Valley, Corrente Constante)\n* Componente: AL1665\n* Gerado por: SpiceModelGenerator/generator/al1665_led_driver.py\n*\n* Io = Nps * VREF / (2 * Rcs), VREF = 0.4V (Nps = 1 no buck-boost).\n* ESTIMADOS (o datasheet nao publica): ganho ton x COMP (5us/V,\n* offset 1V), limiar de fim de desmagnetizacao no FB (0.1V),\n* blanking do FB (1us) e do CS (300ns), resistencia do OUT.\n* Pinos: 1 ADIM, 2 NTC/PWM, 3 COMP, 4 CS, 5 GND, 6 OUT, 7 VCC, 8 FB.\n* ============================================================\n\n.subckt AL1665 ADIM NTC COMP CS GND OUT VCC FB\n\n* ---------- VCC: UVLO, consumo e OVP ----------\nBuv_drv uv_drv 0 V=IF(V(VCC,GND)>18.5,1,IF(V(VCC,GND)<7.8,0,IF(V(uv)>0.5,1,0)))\nRsn_uv uv_drv uv 100\nCsn_uv uv 0 100p IC=0\n* falhas travadas (OVP do VCC, OVP pelo FB, OCP do CS) - limpam so com o UVLO\nBfalha_drv falha_drv 0 V=IF(V(uv)<0.5,0,IF(V(VCC,GND)>25.0 | V(fbpk)>3.0 | V(csi)>3.0,1,IF(V(falha)>0.5,1,0)))\nRsn_falha falha_drv falha 100\nCsn_falha falha 0 100p IC=0\nGvcc VCC GND value={IF(V(uv)>0.5,0.001+IF(V(falha)>0.5,0.0031,0),0.00012)}\n\n* ---------- Pre-carga do COMP (partida) ----------\nBini_drv ini_drv 0 V=IF(V(uv)<0.5,0,IF(V(COMP,GND)>=1.4,1,IF(V(ini)>0.5,1,0)))\nRsn_ini ini_drv ini 100\nCsn_ini ini 0 100p IC=0\nGpre GND COMP value={IF(V(uv)>0.5 & V(ini)<0.5,0.0007,0)}\n\n* ---------- NTC/PWM: fonte de 85uA com limite em 2,5V; OTP/PWM com histerese ----------\nG_ntc GND NTC value={8.5e-05*LIMIT((2.5-V(NTC,GND))/0.05,0,1)}\nBntc_ok_drv ntc_ok_drv 0 V=IF(V(NTC,GND)>0.7,1,IF(V(NTC,GND)<0.5,0,IF(V(ntc_ok)>0.5,1,0)))\nRsn_ntc_ok ntc_ok_drv ntc_ok 100\nCsn_ntc_ok ntc_ok 0 100p IC=0\nR_adim ADIM GND 10Meg\n* capacitancias de pino (5pF) - tambem evitam nos sem capacitancia na partida com \"uic\"\nC_adim ADIM GND 5p\nC_ntc NTC GND 5p\nC_fb FB GND 5p\nC_cs CS GND 5p\n\n* ---------- Habilitacao geral ----------\nBen_drv en_drv 0 V=IF(V(uv)>0.5 & V(ini)>0.5 & V(falha)<0.5 & V(ntc_ok)>0.5,1,0)\nRsn_en en_drv en 100\nCsn_en en 0 100p IC=0\n\n* ---------- Referencia efetiva: VREF * ADIM * foldback (NTC) * termica ----------\nBvref vref_ef 0 V=0.4*IF(V(ADIM,GND)>=2.5,1,0.05+(0.95)*MAX(V(ADIM,GND)-0.05,0)/2.45)*IF(V(NTC,GND)>=1.0,1,IF(V(NTC,GND)<=0.69,0.5,0.5+(0.5)*(V(NTC,GND)-0.69)/0.31))*1\n\n* ---------- Latch da chave (q) e copias em cadeia ----------\n* liga: habilitado, desligado, fim da desmagnetizacao (dem=0), periodo >= 1/fMAX e,\n* em curto de saida (OSP), toff >= 250us; ou toff >= tOFF_MAX (sem vale detectado)\n* desliga: ton cumprido, CS > 2V depois do LEB, ou desabilitado\nBq_drv q_drv 0 V=IF(V(en)<0.5,0,IF(V(q)>0.5,IF(V(tn)>MIN(MAX(5*(V(COMP,GND)-1),1),15) | (V(tn)>0.3 & V(csi)>2.0),0,1),IF((V(dem)<0.5 & V(FB,GND)<0.1 & V(tof)>MAX(6.66667-MIN(MAX(5*(V(COMP,GND)-1),1),15),0) & (V(osp)<0.5 | V(tof)>250)) | V(tof)>290,1,0)))\nRsn_q q_drv q 100\nCsn_q q 0 100p IC=0\nBqa_drv qa_drv 0 V=IF(V(q)>0.5,1,0)\nRsn_qa qa_drv qa 110\nCsn_qa qa 0 100p IC=0\nBqb_drv qb_drv 0 V=IF(V(qa)>0.5,1,0)\nRsn_qb qb_drv qb 120\nCsn_qb qb 0 100p IC=0\nBqc_drv qc_drv 0 V=IF(V(qb)>0.5,1,0)\nRsn_qc qc_drv qc 130\nCsn_qc qc 0 100p IC=0\n\n* ---------- Timers (1V = 1us): tn conta o ton, tof conta o toff ----------\n* Liga/desliga DIGITAL (IF > 0,5): com o sinal analogico, um q levemente negativo\n* (oscilacao numerica do RC) virava condutancia negativa e o timer ia a -infinito.\nCtn tn 0 1n IC=0\nGtn 0 tn value={IF(V(qa)>0.5,1m,0)}\nGtn_r tn 0 value={IF(V(qa)>0.5,0,1000*V(tn))+1000*MIN(V(tn),0)}\nCtof tof 0 1n IC=0\nGtof 0 tof value={IF(V(qa)<0.5 & V(uv)>0.5,1m,0)}\nGtof_r tof 0 value={IF(V(qa)>0.5,1000*V(tof),0)+1000*MIN(V(tof),0)}\n\n* ---------- CS interno (com o offset da compensacao de linha) e pico amostrado ----------\nGcsinj GND CS value={IF(V(qb)>0.5,1.3e-05*ABS(V(FB,GND)),0)}\nBcsi csi 0 V=V(CS,GND)+IF(V(qb)>0.5,0.078*ABS(V(FB,GND)),0)\nCpk vpk 0 10p IC=0\nGpk 0 vpk value={IF(V(qb)>0.5 & V(tn)>0.3,1m*(V(csi)-V(vpk)),0)}\n\n* ---------- FB: pull-down de 184 ohm no ton; desmagnetizacao e patamar ----------\nGfb3 FB GND value={IF(V(qc)>0.5,V(FB,GND)/184.0,0)}\n* dem = 1 do desligamento ate o JOELHO: V(FB) < 0.6 x patamar (depois do blanking do FB) -\n* e o tONS do secundario usado na regulacao. O religamento espera depois o vale (FB < 0.1V).\nBdem_drv dem_drv 0 V=IF(V(qa)>0.5,1,IF(V(tof)>1 & V(FB,GND)<MAX(0.6*V(fbpk),0.1),0,IF(V(dem)>0.5,1,0)))\nRsn_dem dem_drv dem 100\nCsn_dem dem 0 100p IC=0\n* patamar do FB: segue o FB durante a desmagnetizacao com constante de tempo de 2us\n* (filtra o anel da dispersao do transformador - um detector de pico pegaria o anel e\n* dispararia o OVP) e fica retido fora dela. Usado no joelho, no OVP e no OSP.\nCfbpk fbpk 0 10p IC=0\nGfbpk 0 fbpk value={IF(V(tof)>1 & V(dem)>0.5,5e-06*(V(FB,GND)-V(fbpk)),0)}\nBosp_drv osp_drv 0 V=IF(V(qa)>0.5,V(osp),IF(V(dem)<0.5,IF(V(fbpk)<0.4,1,0),V(osp)))\nRsn_osp osp_drv osp 100\nCsn_osp osp 0 100p IC=0\n\n* ---------- Inicio do tONS: subida do FB (auxiliar positivo), NAO o comando de desligar ----------\n* CORRECAO 2026-12-02 (mesma do SY22652N): o tONS e LIDO NO FB - comeca quando o auxiliar\n* sobe (diodo de saida assumindo a corrente). Contar desde a queda de qa incluia o atraso de\n* desligamento e a subida do dreno (~76 ns na bancada buck-boost padrao); o estimador via\n* corrente de saida antes de existir e a malha baixava o Io (generator/diagnostico_psr.py).\n* Retido ate o proximo ON - a oscilacao da dispersao no inicio nao derruba a contagem.\nBdsec_drv dsec_drv 0 V=IF(V(qa)>0.5,0,IF(V(FB,GND)>0.1,1,IF(V(dsec)>0.5,1,0)))\nRsn_dsec dsec_drv dsec 100\nCsn_dsec dsec 0 100p IC=0\n\n* ---------- Amplificador de erro Gm (media de Vcs_pico*tONS/tSW = VREF) ----------\nBx x 0 V=IF(V(dem)>0.5 & V(qa)<0.5 & V(dsec)>0.5,V(vpk),0)\nGea GND COMP value={IF(V(ini)>0.5 & V(ntc_ok)>0.5 & V(falha)<0.5,LIMIT(2.7e-05*(V(vref_ef)-V(x)),-7.2e-06,7.2e-06),0)}\nGcomp_cl COMP GND value={1m*MAX(V(COMP,GND)-6,0)}\nRcomp_leak COMP GND 1G\n\n* ---------- Saida de gate ----------\nBgate gate_i 0 V=IF(V(qc)>0.5,MIN(MAX(V(VCC,GND),0),12.0),0)+V(GND)\nRout gate_i OUT 30.0\n\n.ends AL1665\n", "LM258": "* ============================================================\n* Modelo GENERICO comportamental de amplificador operacional\n* Componente: LM258\n* Gerado por: SpiceModelGenerator/generator/opamp_model.py\n*\n* PARAMETRIZAVEL (nao extraido de datasheet de um CI real): Av_ol=\n* 100.0dB (1e+05 V/V), GBW=7e+05Hz -> polo dominante\n* em 7Hz, slew rate=0.3V/us, Vos=3.000mV,\n* Rout=75ohm. Saida satura a 1.5V do trilho V+ e\n* 0.02V do trilho V- (trilhos dinamicos, nao valores fixos). NAO\n* modela CMRR/PSRR/ruido/segundo polo/limite de corrente de saida.\n* ============================================================\n\n.subckt LM258 INP INN VPLUS VMINUS OUT\n\n* Estagio 1: ganho DC (Av_ol) + polo dominante (define o GBW)\n*\n* ANTI-WINDUP (dois mecanismos, testados no LTspice com o LM258):\n*  1) Corrente do Gin limitada a +-SR*Cpole (=6821A): o polo\n*     dominante sobe exatamente na taxa de slew, entao ele nao \"passa do\n*     ponto\" enquanto a saida esta limitada - sem isso, um degrau de 1V\n*     num seguidor dava ~50% de sobressinal e oscilacao. Linear ate um\n*     erro de entrada de SR*Cpole/gm (~dezenas de mV), entao a malha\n*     fechada continua convergindo.\n*     HISTORICO: uma tentativa anterior limitava a +-100 (valor arbitrario,\n*     ~70x menor): o 1o estagio saturava com ~1mV de erro, virava um rele\n*     e o seguidor oscilava; alem disso o .sub da biblioteca ficou com\n*     essa versao mesmo depois da reversao no codigo (saida subindo so\n*     ~4,4V/ms) - corrigido com o valor fisico SR*Cpole.\n*  2) pole1 grampeado por diodos logo alem da excursao de saida (trilhos\n*     REAIS +-0,2V): com a saida saturada (ex.: entrada 0V e saida presa\n*     no trilho), pole1 ia a milhares de volts e levava milissegundos para\n*     voltar - um degrau 0->10V ficava preso no trilho. Com o grampo, a\n*     recuperacao e imediata (so o slew rate).\n*     CORRECAO 2026-10-21: com a alimentacao ainda subindo (V+ - V- < ~1,5V,\n*     ex.: partida com uic), o limite de cima ficava ABAIXO do de baixo e os\n*     dois diodos conduziam ao mesmo tempo entre duas fontes ideais -\n*     \"Singular matrix\" em t=0 (visto num circuito real com LISN + trilho\n*     de 12V por zener). O limite de cima agora nunca fica a menos de 0,4V\n*     do de baixo; com a alimentacao normal nada muda. N do diodo 0,05 -> 0,5\n*     (o LTspice avisava \"N too small\"): o grampo continua firme (~0,5V a\n*     SR*Cpole), so menos abrupto para o Newton-Raphson.\nGin 0 pole1 value={MAX(MIN(1.000000e+05*(V(INP)-V(INN)-3.000000e-03),6.820926e+03),-6.820926e+03)}\nRpole1 pole1 0 1\nBpole_hi pole_hi 0 V=MAX(V(VPLUS)-1.5+0.2,V(VMINUS)+0.02+0.2)\nBpole_lo pole_lo 0 V=V(VMINUS)+0.02-0.2\nDpole_hi pole1 pole_hi DCLAMP_LM258\nDpole_lo pole_lo pole1 DCLAMP_LM258\n.model DCLAMP_LM258 D(Is=1e-12 N=0.5)\nCpole1 pole1 0 2.273642e-02\n\n* Estagio 2: limitador de slew rate (integrador com taxa de carga/descarga\n* limitada a +-I_slew - mesma tecnica usada em outras arquiteturas deste\n* projeto para limitar a taxa de variacao de um no interno)\n*\n* O ganho \"1e3\" (antes \"1e6\") so define o quao estreita e a regiao de\n* rastreamento LINEAR antes do clamp entrar - nao afeta em nada o\n* slew rate real (que e sempre +-I_slew, uma vez clampado, independente\n* desse ganho) nem a precisao em malha aberta (testado: ambos os\n* valores dao a MESMA forma de onda). Mas testado e confirmado que\n* 1e6 deixa essa regiao linear absurdamente estreita (~0.3nV) - no\n* ponto de equilibrio de uma malha FECHADA (ex.: seguidor de tensao,\n* saida ligada direto na entrada \"-\"), o operador fica EXATAMENTE em\n* cima desse \"joelho\" afiado demais, onde o gradiente que o\n* Newton-Raphson precisa pra convergir fica proximo de zero\n* (\"Simulation Failed: Iteration limit reached\" em malha fechada,\n* mesmo com Rleak_slewed/snubber de saida ja no lugar). Com 1e3 a\n* regiao linear fica bem mais larga (~0.3uV, ainda irrelevante pra\n* qualquer sinal real) e a malha fechada converge corretamente\n* (verificado: segue a entrada com <1mV de erro, so o Vos configurado).\nGslew 0 slewed value={MAX(MIN((V(pole1)-V(slewed))*1e3,3.000000e-04),-3.000000e-04)}\nCslew slewed 0 1e-09\n* \"slewed\" so tem um G-source (impedancia infinita) e um capacitor\n* (circuito aberto em DC) ligados a ele - sem nenhum caminho resistivo\n* pra terra, o LTspice marca o no como \"floating\" (mesma classe de\n* problema do integrador anti-windup citado no docstring do modulo -\n* ver Rleak_q em generator/hysteretic_avg_current_led_driver.py).\n* Resistor de fuga bem alto (1G) da esse caminho DC sem afetar a\n* dinamica real (constante de tempo R*Cslew = 1G*1n = 1s, bem mais\n* lenta que qualquer slew rate pedido).\nRleak_slewed slewed 0 1G\n\n* Estagio 3: saida saturada pelos trilhos (com folga) + resistencia finita\nBout_ideal out_ideal 0 V=MIN(MAX(V(slewed),V(VMINUS)+0.02),V(VPLUS)-1.5)\n* Snubber RC (10 ohm + 100pF, constante de tempo 1ns - irrelevante pra\n* qualquer dinamica real deste modelo) entre o B-source ideal e o resto\n* da cadeia: testado e confirmado NECESSARIO pra convergencia em malha\n* FECHADA (ex.: seguidor de tensao, saida ligada direto na entrada \"-\")\n* - sem ele, a cadeia de fontes ideais de impedancia zero (G->pole1->\n* G->slewed->B->E->Rout) forma uma malha algebricamente rigida demais\n* pro Newton-Raphson quando fechada por realimentacao direta (\"Simulation\n* Failed: Iteration limit reached\" em malha aberta funcionava normal, so\n* falhava fechada). Mesma tecnica ja usada em outras arquiteturas deste\n* projeto pra amaciar transicao abrupta de B-source (ver Rsnub_q/Csnub_q\n* em generator/hysteretic_avg_current_led_driver.py).\nRsnub_out out_ideal snub_out 10\nCsnub_out snub_out 0 100p\nEout pre_out 0 snub_out 0 1\nRout pre_out OUT 75\n\n.ends LM258\n", "D3030YEA": "* ============================================================\n* Modelo de LED (carga) gerado automaticamente\n* Componente: D3030YEA\n* Gerado por: SpiceModelGenerator/generator/led_model.py\n* Modo de ajuste: ajuste de 1 ponto (N e Rs ESTIMADOS, fixos)\n*\n* ATENCAO: Is/N/Rs sao parametros de AJUSTE de um diodo equivalente que\n* reproduz a curva V-I do encapsulamento inteiro (que pode conter varios\n* dies em serie internamente) - nao sao os parametros fisicos de uma\n* juncao real. Eg=2.9eV (nao o default de silicio 1.11eV) aproxima a\n* dependencia de Vf com a temperatura de um LED InGaN azul/branco.\n* Vf_typ=20.5V @ If_test=0.1A (ponto de ancoragem do ajuste).\n* ============================================================\n\n.subckt D3030YEA A K\n\nD1 A K DMOD_D3030YEA\n.model DMOD_D3030YEA D(Is=1.139962e-44 N=8.0000 Rs=0.5000 Eg=2.9 Xti=3.0 Cjo=20p)\n\n.ends D3030YEA\n", "XRGM0904C-250Y": "* ============================================================\n* Choke de modo comum (filtro EMI) - gerado automaticamente\n* Componente: XRGM0904C-250Y\n* Gerado por: SpiceModelGenerator/generator/choke_cm_model.py\n*\n* L = 2.5e-05 H por enrolamento ; Lk (dispersao/DM) = 1.5e-07 H -> k = 0.997000\n* DCR = 0.2 ohm ; Cp = 3.166e-13 F por enrolamento ; SRF de modo comum = 40 MHz\n* Corrente nominal = 0.6 A (o modelo NAO satura)\n* Ponto (inicio do enrolamento) em L_IN e N_IN.\n* ============================================================\n\n.subckt XRGM0904C-250Y L_IN L_OUT N_IN N_OUT\n\nLw_L L_IN L_OUT 2.5e-05 Rser=0.2 Cpar=3.16629e-13 Rpar=1600\nLw_N N_IN N_OUT 2.5e-05 Rser=0.2 Cpar=3.16629e-13 Rpar=1600\nKcm Lw_L Lw_N 0.997000\n\n.ends XRGM0904C-250Y\n"};
+
+/* ---------- models generated by SpiceModelGenerator (.asy + .sub) ---------- */
+const SMG=[
+ {n:'AL1665',inside:1,t:T('Controlador flyback / buck-boost com PFC (Diodes)','Flyback / buck-boost PFC controller (Diodes)'),
+  s:T('Regulação pelo primário (PSR), chaveamento no vale e corrente constante: Io = Nps·VREF/(2·Rcs), VREF = 0,4 V. Modela UVLO, OVP, OCP, curto de saída, dimming ADIM e foldback por NTC. Ganho t_on×COMP, limiar de desmagnetização e blanking são estimados (não publicados no datasheet).','Primary-side regulation (PSR), valley switching and constant current: Io = Nps·VREF/(2·Rcs), VREF = 0.4 V. Models UVLO, OVP, OCP, output short, ADIM dimming and NTC foldback. t_on×COMP gain, demagnetisation threshold and blanking are estimated (not published in the datasheet).')},
+ {n:'LM258',t:T('Amplificador operacional genérico','Generic op-amp'),
+  s:T('Modelo parametrizável: Av_ol 100 dB, GBW 700 kHz, slew rate 0,3 V/µs, Vos 3 mV, Rout 75 Ω, saída saturando nos trilhos. Inclui anti-windup e ajustes de convergência testados em malha fechada no LTspice.','Parameterised model: Av_ol 100 dB, GBW 700 kHz, slew rate 0.3 V/µs, Vos 3 mV, Rout 75 Ω, output saturating at the rails. Includes anti-windup and convergence fixes tested in closed loop in LTspice.')},
+ {n:'D3030YEA',t:T('LED (carga) ajustado por Vf','LED load fitted to Vf'),
+  s:T('Diodo equivalente que reproduz a curva V–I do encapsulamento: Vf 20,5 V a 100 mA, Eg 2,9 eV para a variação de Vf com a temperatura de um LED InGaN.','Equivalent diode reproducing the package V–I curve: Vf 20.5 V at 100 mA, Eg 2.9 eV for the Vf temperature dependence of an InGaN LED.')},
+ {n:'XRGM0904C-250Y',t:T('Choke de modo comum (filtro EMI)','Common-mode choke (EMI filter)'),
+  s:T('25 µH por enrolamento, acoplamento k = 0,997 (dispersão 150 nH para o modo diferencial), DCR 0,2 Ω e autorressonância de modo comum em 40 MHz.','25 µH per winding, coupling k = 0.997 (150 nH leakage for differential mode), 0.2 Ω DCR and common-mode self-resonance at 40 MHz.')}
+];
+function symSVG(m){
+  const s=SYM[m.n],b=s.b,k=150/Math.max(b[3]-b[1],60),padX=m.inside?14:78,padT=22,padB=38;
+  const x0=b[0]*k-padX,y0=b[1]*k-padT,w=(b[2]-b[0])*k+2*padX,h=(b[3]-b[1])*k+padT+padB,cx=(b[0]+b[2])/2;
+  let t='<g transform="scale('+k.toFixed(4)+')"><path d="'+s.d+'" fill="none" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round"/></g>';
+  if(m.inside)s.lab.forEach(l=>{t+='<text x="'+(l[0]*k).toFixed(1)+'" y="'+(l[1]*k+5).toFixed(1)+'" text-anchor="'+l[2]+'" font-size="13" fill="var(--ink)">'+esc(l[3])+'</text>'});
+  else s.pp.forEach(p=>{const x=p[0]*k,y=p[1]*k;let a,tx,ty;if(Math.abs(p[0]-cx)<6){a='start';tx=x+7;ty=p[1]<=(b[1]+b[3])/2?y+4:y+4}else if(p[0]<cx){a='end';tx=x-7;ty=y+5}else{a='start';tx=x+7;ty=y+5}t+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="'+a+'" font-size="13" fill="var(--mute)">'+esc(p[2])+'</text>'});
+  t+='<text x="'+(cx*k).toFixed(1)+'" y="'+(y0+h-10).toFixed(1)+'" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">'+esc(m.n)+'</text>';
+  return '<svg class="sym" viewBox="'+[x0,y0,w,h].map(v=>v.toFixed(1)).join(' ')+'" role="img" aria-label="'+esc(m.n)+'">'+t+'</svg>';
+}
+function buildSMG(){
+  const open=new Set([...document.querySelectorAll('#smg details[open]')].map(d=>d.dataset.n));
+  $('smg').innerHTML=SMG.map(m=>{const lines=SUBS[m.n].split('\n').length-1;return '<article class="mcard"><span class="tag">SpiceModelGenerator</span><h3>'+esc(L(m.t))+'</h3><p class="sub">'+esc(L(m.s))+'</p><div class="symw">'+symSVG(m)+'</div><p class="kv">'+esc(L(T('Pinos','Pins')))+': '+SYM[m.n].pins.map(p=>'<b>'+p[0]+'</b> '+esc(p[1])).join(' · ')+'</p><details data-n="'+esc(m.n)+'"'+(open.has(m.n)?' open':'')+'><summary>'+esc(L(T('Ver o arquivo ','View file ')))+esc(m.n)+'.sub ('+lines+' '+esc(L(T('linhas','lines')))+')</summary><div class="code"><pre class="sp tall" id="sb'+esc(m.n)+'"></pre><button class="btn cp" type="button" data-s="'+esc(m.n)+'">'+esc(L(T('Copiar','Copy')))+'</button></div></details></article>'}).join('');
+  SMG.forEach(m=>{$('sb'+m.n).textContent=SUBS[m.n]});
+  document.querySelectorAll('#smg .cp').forEach(b=>b.addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(SUBS[b.dataset.s]);ok=true}catch(e){}b.textContent=L(ok?T('Copiado','Copied'):T('Selecione e copie','Select and copy'));setTimeout(()=>{b.textContent=L(T('Copiar','Copy'))},1600)}));
+}
+
+/* ---------- flyback case: simulated conducted-EMI peaks (AL1665) ---------- */
+const PK=[[22.7e3,69.4,66.7,68.9,66.2],[23.9e3,67.9,65.3,67.4,64.8],[51.0e3,49.8,47.4,49.3,46.9],[53.7e3,47.8,44.6,47.4,44.1],[150e3,42.6,29.5,42.2,29.1],[260e3,21.6,11.5,21.3,11.2],[275e3,21.2,12.0,20.9,11.7],[290e3,20.8,11.6,20.5,11.3]];
+let roCE=null;
+function drawCaseEMI(){
+  const svg=$('ceSvg');if(!svg)return;if(!roCE||roCE.el!==svg){if(roCE)roCE.disconnect();roCE=new ResizeObserver(drawCaseEMI);roCE.el=svg;roCE.observe(svg)}
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const f0=9e3,f1=3e7,y0=120,ml=44,mr=14,mt=14,mb=32,X=logX(f0,f1,ml,W-mr),Y=d=>mt+(y0-Math.max(0,Math.min(y0,d)))/y0*(H-mt-mb);
+  let s='';
+  for(let d=0;d<=y0;d+=20)s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(d)+'" y2="'+Y(d)+'" stroke="var(--line)"/><text x="'+(ml-6)+'" y="'+(Y(d)+4)+'" text-anchor="end" class="ax">'+d+'</text>';
+  [1e4,1e5,1e6,1e7].forEach(f=>{s+='<line x1="'+X(f)+'" x2="'+X(f)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--line)"/><text x="'+X(f)+'" y="'+(H-mb+18)+'" text-anchor="middle" class="ax">'+fL(f)+'Hz</text>'});
+  const lim=a=>a.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join('');
+  s+='<path d="'+lim(LIMQP)+'" fill="none" stroke="'+LIMC+'" stroke-width="2.2"/><path d="'+lim(LIMAV)+'" fill="none" stroke="'+LIMC+'" stroke-width="2" stroke-dasharray="7 4"/>';
+  PK.forEach(p=>{const x=X(p[0]);s+='<line x1="'+x+'" x2="'+x+'" y1="'+Y(p[2])+'" y2="'+Y(p[1])+'" stroke="var(--cu2)" stroke-width="1.5"/><circle cx="'+x+'" cy="'+Y(p[1])+'" r="4.5" fill="var(--cu2)"/><circle cx="'+x+'" cy="'+Y(p[2])+'" r="4" fill="var(--bg)" stroke="var(--cu2)" stroke-width="2"/>'});
+  const wx=X(150e3),wy=Y(42.6);s+='<line x1="'+wx+'" x2="'+wx+'" y1="'+Y(66)+'" y2="'+wy+'" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="'+(W<560?W-mr:wx-10)+'" y="'+(Y(W<560?96:26)+4)+'" text-anchor="end" class="lb">'+esc(L(T('−23,4 dB (QP) em 150 kHz','−23.4 dB (QP) at 150 kHz')))+'</text>';
+  svg.innerHTML=AX+s;
+}
+const CIR="* ============================================================\n* TESTBENCH COMENTADO - Modelos RLC (indutores + capacitor)\n* Filtro Pi de EMI (fc ~= 41.15 kHz)\n*\n* Esta e uma versao \"aula\" do mesmo arquivo que ja rodou certo.\n* A logica e identica - so foram adicionados comentarios em\n* quase toda linha para servir de referencia de estudo de SPICE.\n*\n* REGRA DE OURO DO SPICE: qualquer linha comecando com \"*\" e\n* comentario puro, o simulador ignora. Uso isso a vontade abaixo.\n*\n* REGRA DE OURO #2: a PRIMEIRA linha do arquivo (esta aqui) e\n* sempre tratada como TITULO do circuito, mesmo sem ter \"*\".\n* Por isso, por convencao, sempre se coloca um comentario ali,\n* pra nao arriscar que uma linha de componente vire \"titulo\"\n* por engano e seja ignorada.\n* ============================================================\n\n\n* ------------------------------------------------------------\n* BLOCO 1: DEFINICAO DE SUBCIRCUITOS (.subckt / .ends)\n* ------------------------------------------------------------\n* Um subcircuito e um \"componente customizado\": voce define uma\n* vez a topologia interna, e depois usa (instancia) quantas vezes\n* quiser, com o comando X (explicado mais abaixo).\n*\n* Sintaxe geral:\n*   .subckt NOME_DO_BLOCO  pino1  pino2  [pino3 ...]\n*   <componentes internos, usando os pinos e nos locais>\n*   .ends NOME_DO_BLOCO\n*\n* Os pinos (aqui sempre \"1\" e \"2\") sao NUMEROS LOCAIS - eles nao\n* tem nenhuma relacao com nos \"1\" ou \"2\" que apareçam em outro\n* lugar do circuito. Cada subckt tem seu proprio namespace interno,\n* isso e o que permite reusar os mesmos nomes (L1, R1, \"3\", \"4\")\n* em varios subcircuitos diferentes sem conflito.\n\n* --- Indutor NR6045T680M (68uH), cenario BEST (menor parasitismo) ---\n.subckt IND_NR6045_68UH_BEST  1 2\n*                              ^   ^\n*                              |   pino 2 = terminal \"B\" do indutor\n*                              pino 1 = terminal \"A\" do indutor\n*\n* Componente L (indutor ideal): nome sempre comeca com \"L\".\n* Sintaxe:  Lxxx  no_A  no_B  valor\nL1  1  3   68U\n*   ^   ^   ^    ^\n*   |   |   |    valor em Henry (U = micro, entao 68U = 68uH)\n*   |   |   no \"3\" e um NO INTERNO do subcircuito (nao existe\n*   |   |   fora daqui) - serve so pra conectar L1 em serie com R1\n*   |   pino 1 (entrada do subcircuito)\n*   nome do componente (precisa comecar com \"L\" p/ SPICE saber\n*   que e um indutor)\n*\n* Componente R (resistor): nome sempre comeca com \"R\".\n* Aqui representa o DCR (resistencia serie do enrolamento) -\n* e o que da origem ao ESR do indutor.\n* Sintaxe:  Rxxx  no_A  no_B  valor_em_ohms\nR1  3  2   0.15\n*   R1 liga o no interno \"3\" ate o pino 2 (saida do subcircuito) =\n*   fecha a serie L-R entre os pinos 1 e 2.\n*\n* Componente C (capacitor): nome sempre comeca com \"C\".\n* Aqui representa a capacitancia PARASITA entre espiras/carretel -\n* e o que causa a autorressonancia (SRF) do indutor.\n* Sintaxe:  Cxxx  no_A  no_B  valor_em_Farads\nCp  1  2   1P\n*   Cp liga DIRETAMENTE o pino 1 ao pino 2 - ou seja, esta em\n*   PARALELO com a serie L1+R1 inteira (nao em serie com ela).\n*   1P = 1 picofarad (1e-12 F)\n*\n* Fim da definicao do subcircuito - o nome precisa bater com o\n* do .subckt de abertura (boa pratica, ajuda a debugar).\n.ends IND_NR6045_68UH_BEST\n\n* --- Mesmo indutor, cenario TYP (premissa tipica de projeto) ---\n* So mudam os VALORES de R1 (DCR) e Cp - a topologia e identica.\n.subckt IND_NR6045_68UH_TYP  1 2\nL1  1  3   68U\nR1  3  2   0.25\nCp  1  2   2P\n.ends IND_NR6045_68UH_TYP\n\n* --- Mesmo indutor, cenario WORST (pior caso, usar p/ margem) ---\n.subckt IND_NR6045_68UH_WORST  1 2\nL1  1  3   68U\nR1  3  2   0.35\nCp  1  2   3P\n.ends IND_NR6045_68UH_WORST\n\n* --- Indutor alternativo ANR8040T101M (100uH) - mesma logica ---\n.subckt IND_ANR8040_100UH_BEST  1 2\nL1  1  3   100U\nR1  3  2   0.25\nCp  1  2   1P\n.ends IND_ANR8040_100UH_BEST\n\n.subckt IND_ANR8040_100UH_TYP  1 2\nL1  1  3   100U\nR1  3  2   0.35\nCp  1  2   2P\n.ends IND_ANR8040_100UH_TYP\n\n.subckt IND_ANR8040_100UH_WORST  1 2\nL1  1  3   100U\nR1  3  2   0.45\nCp  1  2   3P\n.ends IND_ANR8040_100UH_WORST\n\n* --- Capacitor C25/C26 (220nF, 0805, X7R, 50V) - topologia diferente ---\n* Aqui a ordem fisica e C-ESR-ESL em SERIE (nao ha elemento em\n* paralelo). E o modelo classico de capacitor real:\n*   pino1 --[C]--(no3)--[ESR]--(no4)--[ESL]-- pino2\n.subckt CAP_220NF_0805_X7R_BEST  1 2\nC1  1  3   220N\n*   220N = 220 nanofarads (220e-9 F) - a capacitancia nominal\nR1  3  4   0.02\n*   0.02 ohm = 20 mOhm - o ESR (resistencia serie equivalente)\nL1  4  2   0.5N\n*   0.5N = 0.5 nH - o ESL (indutancia serie equivalente, dos\n*   terminais/eletrodos) - e o que causa a ressonancia do capacitor\n.ends CAP_220NF_0805_X7R_BEST\n\n.subckt CAP_220NF_0805_X7R_TYP  1 2\nC1  1  3   220N\nR1  3  4   0.10\nL1  4  2   1.0N\n.ends CAP_220NF_0805_X7R_TYP\n\n.subckt CAP_220NF_0805_X7R_WORST  1 2\nC1  1  3   220N\nR1  3  4   0.30\nL1  4  2   1.5N\n.ends CAP_220NF_0805_X7R_WORST\n\n\n* ------------------------------------------------------------\n* BLOCO 2: CIRCUITO PRINCIPAL - INSTANCIANDO OS SUBCIRCUITOS\n* ------------------------------------------------------------\n* Tudo que vem AQUI (fora de .subckt/.ends) e o \"circuito de\n* verdade\" que vai ser simulado. E aqui que cada subckt definido\n* acima e efetivamente \"colocado na bancada\" e testado.\n*\n* TRUQUE DE MEDICAO usado no circuito inteiro:\n*   Para medir impedancia |Z| de um componente, injeta-se uma\n*   fonte de CORRENTE de exatamente 1 Ampere AC nele. Como\n*   Z = V / I, e I = 1A sempre, a TENSAO que aparece no no\n*   PASSA A SER NUMERICAMENTE IGUAL A IMPEDANCIA em ohms.\n*   Isso evita ter que fazer conta de V/I manualmente depois -\n*   voce le a tensao e ja e o Z direto.\n\n* --- Indutor NR6045T680M (68uH) - os 3 cenarios lado a lado ---\n\n* Componente I (fonte de corrente independente): nome comeca com \"I\".\n* Sintaxe:  Ixxx  no_positivo  no_negativo  AC  amplitude\nI1  n_L68_best   0   AC 1\n*   ^   ^             ^    ^\n*   |   |             |    amplitude da corrente AC = 1A\n*   |   |             tipo de fonte: AC (usada so na analise .ac)\n*   |   no \"0\" = TERRA/REFERENCIA (reservado no SPICE, sempre\n*   |   representa o no de 0 Volts de referencia)\n*   no onde a corrente entra - criamos um nome descritivo\n*   (\"n_L68_best\") em vez de usar so numero, deixa mais legivel\n\n* Componente X (chamada/instancia de subcircuito): nome comeca com \"X\".\n* Sintaxe:  Xxxx  no_pino1  no_pino2  NOME_DO_SUBCKT\nX1  n_L68_best   0   IND_NR6045_68UH_BEST\n*   Aqui conectamos o subcircuito do indutor exatamente entre os\n*   MESMOS dois nos da fonte de corrente (n_L68_best e terra) -\n*   ou seja, o indutor real fica em PARALELO com a fonte I1.\n*   E assim que se \"injeta corrente conhecida num componente\" pra\n*   medir a impedancia dele via tensao resultante.\n\nI2  n_L68_typ    0   AC 1\nX2  n_L68_typ    0   IND_NR6045_68UH_TYP\n\nI3  n_L68_worst  0   AC 1\nX3  n_L68_worst  0   IND_NR6045_68UH_WORST\n\n* --- Indutor ANR8040T101M (100uH) - mesma logica, 3 cenarios ---\nI4  n_L100_best  0   AC 1\nX4  n_L100_best  0   IND_ANR8040_100UH_BEST\n\nI5  n_L100_typ   0   AC 1\nX5  n_L100_typ   0   IND_ANR8040_100UH_TYP\n\nI6  n_L100_worst 0   AC 1\nX6  n_L100_worst 0   IND_ANR8040_100UH_WORST\n\n* --- Capacitor 220nF/0805/X7R - mesma logica, 3 cenarios ---\nI7  n_C220_best  0   AC 1\nX7  n_C220_best  0   CAP_220NF_0805_X7R_BEST\n\n* Resistor de 1 GIGAOHM (1e9 ohms) em paralelo - \"resistor de\n* sangria DC\". Motivo tecnico: um capacitor bloqueia corrente\n* continua (DC) por definicao. Se a fonte de corrente tentar\n* empurrar 1A por um caminho que so tem capacitor pela frente,\n* em CC (frequencia zero, que o simulador calcula primeiro como\n* \"ponto de operacao\" antes de rodar a AC) isso da um circuito\n* aberto matematicamente indeterminado (\"matriz singular\"), e o\n* simulador trava com erro. O resistor de 1G ohm da um caminho\n* de retorno finito pra CC, mas e grande o suficiente pra nao\n* influenciar em NADA o resultado da analise AC de verdade.\nRdc7 n_C220_best 0   1G\n\nI8  n_C220_typ   0   AC 1\nX8  n_C220_typ   0   CAP_220NF_0805_X7R_TYP\nRdc8 n_C220_typ  0   1G\n\nI9  n_C220_worst 0   AC 1\nX9  n_C220_worst 0   CAP_220NF_0805_X7R_WORST\nRdc9 n_C220_worst 0  1G\n\n\n* ------------------------------------------------------------\n* BLOCO 3: DIRETIVA DE ANALISE (.ac)\n* ------------------------------------------------------------\n* .ac = \"AC sweep\": varre uma faixa de frequencias, calculando a\n* resposta do circuito (magnitude + fase) em cada ponto - e a\n* analise padrao pra ver comportamento de filtros, impedancias,\n* ganho de malha, etc.\n*\n* Sintaxe:  .ac  <tipo_de_passo>  <pontos_por_decada_ou_total>  <f_inicial>  <f_final>\n.ac dec 200 10k 50meg\n*        ^   ^    ^     ^\n*        |   |    |     frequencia final = 50 MHz\n*        |   |    frequencia inicial = 10 kHz\n*        |   quantidade de pontos calculados POR DECADA (200 aqui,\n*        |   resolucao alta o suficiente pra \"pegar\" o pico exato\n*        |   do SRF sem ficar serrilhado)\n*        \"dec\" = varredura logaritmica por decada (a alternativa\n*        seria \"lin\" = varredura linear - nao faz sentido aqui\n*        porque estamos olhando 3 decadas e meia de frequencia,\n*        de 10kHz a 50MHz)\n\n\n* ------------------------------------------------------------\n* BLOCO 4: MEDICOES AUTOMATICAS (.meas)\n* ------------------------------------------------------------\n* .meas extrai UM NUMERO da curva simulada e joga no log\n* (Ctrl+L no LTspice), sem voce precisar ler o grafico manualmente.\n*\n* Sintaxe geral:\n*   .meas  <tipo_de_analise>  <nome_da_medicao>  <FIND|MIN|MAX>  <expressao>  [AT=freq]\n*\n* mag(V(no)) = funcao nativa do LTspice que devolve o MODULO\n* (magnitude) da tensao complexa naquele no, numa analise AC.\n* Como explicado no Bloco 2, essa tensao = impedancia em ohms.\n\n* --- FIND ... AT=freq: le o valor EXATO numa frequencia especifica ---\n.meas AC Z_L68_best_200k   FIND mag(V(n_L68_best))   AT=200k\n*        ^                 ^                          ^\n*        |                 |                          frequencia onde\n*        |                 |                          quero o valor\n*        |                 le a magnitude da tensao (=impedancia)\n*        nome que vai aparecer no log (Ctrl+L) com o resultado\n.meas AC Z_L68_typ_200k    FIND mag(V(n_L68_typ))    AT=200k\n.meas AC Z_L68_worst_200k  FIND mag(V(n_L68_worst))  AT=200k\n.meas AC Z_L68_typ_1M      FIND mag(V(n_L68_typ))    AT=1meg\n.meas AC Z_L68_typ_1M4     FIND mag(V(n_L68_typ))    AT=1.4meg\n\n.meas AC Z_L100_best_200k  FIND mag(V(n_L100_best))  AT=200k\n.meas AC Z_L100_typ_200k   FIND mag(V(n_L100_typ))   AT=200k\n.meas AC Z_L100_worst_200k FIND mag(V(n_L100_worst)) AT=200k\n.meas AC Z_L100_typ_1M     FIND mag(V(n_L100_typ))   AT=1meg\n.meas AC Z_L100_typ_1M4    FIND mag(V(n_L100_typ))   AT=1.4meg\n\n.meas AC Z_C220_best_200k  FIND mag(V(n_C220_best))  AT=200k\n.meas AC Z_C220_typ_200k   FIND mag(V(n_C220_typ))   AT=200k\n.meas AC Z_C220_worst_200k FIND mag(V(n_C220_worst)) AT=200k\n.meas AC Z_C220_typ_1M     FIND mag(V(n_C220_typ))   AT=1meg\n.meas AC Z_C220_typ_1M4    FIND mag(V(n_C220_typ))   AT=1.4meg\n\n* --- MIN / MAX (sem AT=): varre a curva INTEIRA e acha o extremo ---\n* O LTspice reporta automaticamente TANTO o valor do extremo QUANTO\n* a frequencia onde ele ocorre (aparece como \"at freq X\" no log) -\n* e assim que a gente descobre o SRF sem saber de antemao onde ele esta.\n*\n* No capacitor, o SRF e onde |Z| e MINIMO (ressonancia serie:\n* a reatancia capacitiva e a indutiva do ESL se cancelam).\n.meas AC SRF_C220_best   MIN mag(V(n_C220_best))\n.meas AC SRF_C220_typ    MIN mag(V(n_C220_typ))\n.meas AC SRF_C220_worst  MIN mag(V(n_C220_worst))\n\n* No indutor, o SRF e onde |Z| e MAXIMO (ressonancia paralela:\n* o indutor e a Cp parasita formam um tanque LC em paralelo).\n.meas AC SRF_L68_best    MAX mag(V(n_L68_best))\n.meas AC SRF_L68_typ     MAX mag(V(n_L68_typ))\n.meas AC SRF_L68_worst   MAX mag(V(n_L68_worst))\n\n.meas AC SRF_L100_best   MAX mag(V(n_L100_best))\n.meas AC SRF_L100_typ    MAX mag(V(n_L100_typ))\n.meas AC SRF_L100_worst  MAX mag(V(n_L100_worst))\n\n\n* ------------------------------------------------------------\n* BLOCO 5: FIM DO ARQUIVO\n* ------------------------------------------------------------\n* .end e OBRIGATORIO em todo netlist SPICE - marca onde o\n* arquivo de circuito termina. Precisa ser a ULTIMA linha\n* com conteudo (comentarios depois dele sao tolerados, mas\n* nada de componente/diretiva depois disso).\n.end\n";
+
+/* ---------- LTspice impedance testbench (real L and C, best / typ / worst) ---------- */
+const TB=[
+ {k:'L68',lab:T('68 µH · NR6045T680M','68 µH · NR6045T680M'),type:'L',v:68e-6,sc:[['BEST',0.15,1e-12],['TYP',0.25,2e-12],['WORST',0.35,3e-12]],name:'IND_NR6045_68UH_'},
+ {k:'L100',lab:T('100 µH · ANR8040T101M','100 µH · ANR8040T101M'),type:'L',v:100e-6,sc:[['BEST',0.25,1e-12],['TYP',0.35,2e-12],['WORST',0.45,3e-12]],name:'IND_ANR8040_100UH_'},
+ {k:'C220',lab:T('220 nF · 0805 X7R 50 V','220 nF · 0805 X7R 50 V'),type:'C',v:220e-9,sc:[['BEST',0.02,0.5e-9],['TYP',0.10,1.0e-9],['WORST',0.30,1.5e-9]],name:'CAP_220NF_0805_X7R_'}
+];
+const SCC=['#2e9e4f','var(--cu2)','#d62f1f'];
+let tbSel=0;
+const zOf=(c,s,f)=>{const w=2*Math.PI*f;if(c.type==='C')return Math.hypot(s[1],w*s[2]-1/(w*c.v));const ar=s[1],ai=w*c.v,bi=-1/(w*s[2]),nr=-ai*bi,ni=ar*bi;return Math.hypot(nr,ni)/Math.hypot(ar,ai+bi)};
+function srfOf(c,s){const sg=c.type==='C'?1:-1,g=f=>sg*zOf(c,s,f);let bi=0,bv=Infinity;const N=Math.round(200*Math.log10(50e6/1e4));for(let i=0;i<=N;i++){const v=g(1e4*10**(i/200));if(v<bv){bv=v;bi=i}}
+  let a=Math.log10(1e4)+(bi-1)/200,b=Math.log10(1e4)+(bi+1)/200;const r=(Math.sqrt(5)-1)/2;for(let k=0;k<80;k++){const x1=b-r*(b-a),x2=a+r*(b-a);if(g(10**x1)<g(10**x2))b=x2;else a=x1}const f=10**((a+b)/2);return[f,zOf(c,s,f)]}
+const tb2=rows=>'<div class="scroll"><table class="stack mini tbt"><thead><tr>'+rows[0].map(c=>'<th>'+esc(L(c))+'</th>').join('')+'</tr></thead><tbody>'+rows.slice(1).map(r=>'<tr>'+r.map((c,i)=>'<td data-l="'+esc(L(rows[0][i]))+'">'+esc(L(c))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+function buildTB(){
+  $('tbSel').innerHTML=TB.map((c,i)=>'<button class="btn" type="button" data-i="'+i+'" aria-pressed="'+(i===tbSel)+'">'+esc(L(c.lab))+'</button>').join('');
+  document.querySelectorAll('#tbSel .btn').forEach(b=>b.addEventListener('click',()=>{tbSel=+b.dataset.i;buildTB()}));
+  const c=TB[tbSel],hd=[T('Subcircuito','Subcircuit'),c.type==='L'?'DCR':'ESR',c.type==='L'?'Cp':'ESL','|Z| 200 kHz','|Z| 1 MHz','|Z| 1,4 MHz',T('SRF (.meas '+(c.type==='C'?'MIN':'MAX')+')','SRF (.meas '+(c.type==='C'?'MIN':'MAX')+')'),T('|Z| no SRF','|Z| at SRF')];
+  const rows=[hd].concat(c.sc.map(s=>{const r=srfOf(c,s);return[c.name+s[0],eng(s[1],'Ω'),eng(s[2],c.type==='L'?'F':'H'),eng(zOf(c,s,2e5),'Ω',4),eng(zOf(c,s,1e6),'Ω',4),eng(zOf(c,s,1.4e6),'Ω',4),eng(r[0],'Hz'),eng(r[1],'Ω')]}));
+  $('tbTab').innerHTML=tb2(rows);
+  $('tbLeg').innerHTML=c.sc.map((s,i)=>'<span><i class="ln" style="border-top-color:'+SCC[i]+';border-top-style:solid"></i>'+s[0]+'</span>').join('')+'<span><i class="ln dash" style="border-top-color:var(--mute)"></i>'+esc(L(T('pontos do .meas FIND','.meas FIND points')))+'</span>';
+  drawTB();
+}
+function drawTB(){
+  const svg=$('tbSvg'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const c=TB[tbSel],f0=1e4,f1=5e7,ml=52,mr=14,mt=14,mb=32,N=Math.round(200*Math.log10(f1/f0));
+  const cur=c.sc.map(s=>{const p=[];for(let i=0;i<=N;i++){const f=f0*10**(i/200);p.push([f,zOf(c,s,f)])}p.push(srfOf(c,s));p.sort((u,v)=>u[0]-v[0]);return p});
+  let lo=Infinity,hi=0;cur.forEach(p=>p.forEach(q=>{lo=Math.min(lo,q[1]);hi=Math.max(hi,q[1])}));
+  const z0=10**Math.floor(Math.log10(lo)),z1=10**Math.ceil(Math.log10(hi)),X=logX(f0,f1,ml,W-mr),Y=z=>H-mb-(Math.log10(z)-Math.log10(z0))/(Math.log10(z1)-Math.log10(z0))*(H-mt-mb);
+  let s='<rect x="'+X(1.5e5)+'" y="'+mt+'" width="'+(X(3e7)-X(1.5e5))+'" height="'+(H-mt-mb)+'" fill="var(--cu)" opacity=".07"/>';
+  decades(f0,f1).forEach(f=>{s+='<line x1="'+X(f)+'" x2="'+X(f)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--line)"/><text x="'+X(f)+'" y="'+(H-mb+18)+'" text-anchor="middle" class="ax">'+fL(f)+'Hz</text>'});
+  const zd=decades(z0,z1),st=Math.max(1,Math.ceil(zd.length/6));zd.forEach((z,i)=>{if(i%st)return;s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(z)+'" y2="'+Y(z)+'" stroke="var(--line)"/><text x="'+(ml-6)+'" y="'+(Y(z)+4)+'" text-anchor="end" class="ax">'+spv(z).replace('Meg','M')+'Ω</text>'});
+  [2e5,1e6,1.4e6].forEach(f=>{s+='<line x1="'+X(f)+'" x2="'+X(f)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--mute)" stroke-dasharray="3 4"/>'});
+  cur.forEach((p,i)=>{s+='<path d="'+p.map((q,j)=>(j?'L':'M')+X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join('')+'" fill="none" stroke="'+SCC[i]+'" stroke-width="2.2"/>';const r=srfOf(c,c.sc[i]);s+='<circle cx="'+X(r[0])+'" cy="'+Y(r[1])+'" r="4" fill="'+SCC[i]+'" stroke="var(--bg)" stroke-width="1.5"/>'});
+  svg.innerHTML=AX+s;
+}
+const roTB=new ResizeObserver(drawTB);roTB.observe($('tbSvg'));
+function buildCIR(){$('cirPre').textContent=CIR;$('cirLines').textContent=String(CIR.split('\n').length-1)}
+$('cirCp').addEventListener('click',async()=>{const b=$('cirCp'),h=b.innerHTML;let ok=false;try{await navigator.clipboard.writeText(CIR);ok=true}catch(e){}b.textContent=L(ok?T('Copiado','Copied'):T('Selecione e copie','Select and copy'));setTimeout(()=>{b.innerHTML=h},1600)});
+
+function drawLab(){drawEMI();buildTHD();drawTHD();buildModels();MODELS.forEach(drawModel);drawTrafo();buildSMG();drawCaseEMI();buildTB();buildCIR()}
+
+const root=document.documentElement;
+const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+const moon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>';
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+function paintThm(){const d=isDark(),b=$('thm');b.innerHTML=d?sun:moon;const t=d?L(T('Usar tema claro','Use light theme')):L(T('Usar tema escuro','Use dark theme'));b.setAttribute('aria-label',t);b.title=t}
+let savedTheme=null;try{savedTheme=localStorage.getItem('theme')}catch(e){}
+if(savedTheme==='light'||savedTheme==='dark')root.dataset.theme=savedTheme;
+$('thm').addEventListener('click',()=>{const n=isDark()?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}paintThm();calc()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintThm);
+function setLang(l){
+  lang=l;document.documentElement.dataset.lang=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';
+  $('bPT').setAttribute('aria-pressed',l==='pt');$('bEN').setAttribute('aria-pressed',l==='en');
+  try{localStorage.setItem('lang',l)}catch(e){}
+  render();paintThm();
+}
+$('bPT').addEventListener('click',()=>setLang('pt'));
+$('bEN').addEventListener('click',()=>setLang('en'));
+let start='pt';
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+start=saved==='en'||saved==='pt'?saved:((navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':'en');
+setLang(start);
+}
+</script>
+</body>
+</html>
