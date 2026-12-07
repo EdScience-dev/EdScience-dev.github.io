@@ -77,14 +77,15 @@ table.mini td:first-child{white-space:nowrap}
 .card dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;font-size:16px}
 .card dt{font-weight:600;color:var(--mute)}
 .card dd{margin:0}
-.steps{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:26px 12px;margin:18px 0 30px}
-.steps[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
-.steps[data-n="1"]{grid-template-columns:minmax(0,1fr);gap:18px}
-.steps>div{position:relative;padding-top:40px}
-.steps[data-n="1"]>div{padding:0 0 0 44px}
+.steps{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:22px 0 32px}
+.steps>div{box-sizing:border-box;position:relative}
+.steps[data-m="h"]{display:block}
+.steps[data-m="h"]>div{position:absolute;text-align:center}
+.steps[data-m="v"]{grid-template-columns:minmax(0,1fr)}
+.steps[data-m="v"]>div{padding-left:58px}
 .steps .sinew{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .steps b{display:block;font-family:Archivo,system-ui,sans-serif;font-size:16px}
-.steps span{font-size:15px;color:var(--mute)}
+.steps span{display:block;font-size:15px;line-height:1.4;color:var(--mute)}
 .crit{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none;font-size:15px}
 .crit li{position:relative}
 .crit .cb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:baseline;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--panel);color:var(--ink);white-space:nowrap;transition:border-color .15s,background-color .15s}
@@ -608,23 +609,27 @@ function render(){
 function drawSteps(){
   const el=$('steps'),sv=el&&el.querySelector('.sinew');if(!sv)return;
   const W=el.clientWidth;if(!W)return;
-  const n=W>=940?7:W>=520?4:1;if(el.dataset.n!=String(n))el.dataset.n=n;
-  const its=[...el.children].filter(c=>c.tagName==='DIV'),f=v=>v.toFixed(1),pts=[];let d='';
-  if(n===1){
-    const A=9,x0=16,ys=its.map(it=>it.offsetTop+13);
-    d='M'+x0+','+f(ys[0]);
-    for(let i=0;i<ys.length-1;i++){const y1=ys[i],y2=ys[i+1],sg=i%2?-1:1;for(let k=1;k<=28;k++){const t=k/28;d+=' L'+f(x0+sg*A*Math.sin(Math.PI*t))+','+f(y1+(y2-y1)*t)}}
-    ys.forEach(y=>pts.push([x0,y]));
+  const its=[...el.children].filter(c=>c.tagName==='DIV'),n=its.length,f=v=>v.toFixed(1),pts=[];let d='';
+  const Lw=Math.min(230,W/4-12),hor=Lw>=150,m=hor?'h':'v';
+  if(el.dataset.m!==m){el.dataset.m=m;its.forEach(it=>it.style.cssText='');el.style.height=''}
+  if(hor){
+    const A=36,g=12,r=7,pp=(W-Lw)/(n-1),xs=its.map((_,i)=>Lw/2+i*pp);
+    its.forEach((it,i)=>{it.style.width=Lw+'px';it.style.left=f(xs[i]-Lw/2)+'px'});
+    const hs=its.map(it=>it.offsetHeight),topH=Math.max(...hs.filter((_,i)=>i%2===0)),botH=Math.max(0,...hs.filter((_,i)=>i%2===1));
+    const yc=topH+g+r+A,yb=yc+A+r+g;
+    its.forEach((it,i)=>{it.style.top=f(i%2?yb:yc-A-r-g-hs[i])+'px';pts.push([xs[i],i%2?yc+A:yc-A])});
+    const H=Math.ceil(yb+botH);if(el.offsetHeight!==H)el.style.height=H+'px';
+    const y=x=>f(yc-A*Math.cos(Math.PI*(x-xs[0])/pp));
+    d='M0,'+y(0);for(let x=2;x<W;x+=2)d+=' L'+x+','+y(x);d+=' L'+W+','+y(W);
   }else{
-    const A=11,p=its[1].offsetLeft-its[0].offsetLeft,rows=new Map();
-    its.forEach(it=>{const t=it.offsetTop;if(!rows.has(t))rows.set(t,[]);rows.get(t).push(it)});
-    rows.forEach((r,top)=>{const yc=top+16,x0=r[0].offsetLeft+7,y=x=>f(yc-A*Math.sin(Math.PI*(x-x0)/p));
-      d+='M'+x0+','+y(x0);for(let x=x0+2;x<W;x+=2)d+=' L'+x+','+y(x);d+=' L'+W+','+y(W);
-      r.forEach(it=>pts.push([it.offsetLeft+7,yc]))});
+    const A=12,x0=24,ys=its.map(it=>it.offsetTop+13),xs=ys.map((_,i)=>x0+(i%2?A:-A));
+    d='M'+xs[0]+','+f(ys[0]);
+    for(let i=0;i<n-1;i++){const y1=ys[i],y2=ys[i+1],s=i%2?1:-1;for(let k=1;k<=28;k++){const t=k/28;d+=' L'+f(x0+s*A*Math.cos(Math.PI*t))+','+f(y1+(y2-y1)*t)}}
+    ys.forEach((yy,i)=>pts.push([xs[i],yy]));
   }
   sv.innerHTML='<path d="'+d+'" fill="none" stroke="var(--cu)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+pts.map(q=>'<circle cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="5" fill="var(--bg)" stroke="var(--cu)" stroke-width="4"/>').join('');
 }
-new ResizeObserver(drawSteps).observe($('steps'));
+new ResizeObserver(drawSteps).observe($('steps'));if(document.fonts)document.fonts.ready.then(drawSteps);
 
 function closeCrit(){let was=null;document.querySelectorAll('#crit .cb[aria-expanded=true]').forEach(b=>{b.setAttribute('aria-expanded','false');$(b.getAttribute('aria-controls')).hidden=true;was=b});return was}
 function openCrit(b){
