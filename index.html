@@ -137,6 +137,13 @@ td:first-child{font-weight:600;white-space:nowrap}
 #f .btn{justify-self:start}
 .calc input{width:100%;font:16px "Source Sans 3";padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
 .calc .u{white-space:nowrap;color:var(--mute);width:3em}
+.fcs{margin-bottom:14px;grid-column:1/-1}
+.slr{display:grid;grid-template-columns:minmax(0,1fr) 5.4em;gap:10px;align-items:center}
+.calc .slr input{padding:0;border:0;min-height:32px;background:none;accent-color:var(--cu)}
+.slr output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.seg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;color:var(--mute);margin-top:4px}
+.segb{font:600 14px "Source Sans 3",system-ui,sans-serif;padding:3px 12px;min-height:30px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+.segb[aria-pressed=true]{border-color:var(--cu);background:color-mix(in srgb,var(--cu) 16%,var(--bg))}
 .calc select{width:100%;font:16px "Source Sans 3",system-ui,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
 .calc select:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
 .fld.wide,.sch,.fnote{grid-column:1/-1}
@@ -366,6 +373,9 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 <form id="f" onsubmit="return false">
 <div class="fld"><label for="iL">L</label><div class="in"><input id="iL" type="number" min="0.1" step="any" value="68"><span class="u">µH</span></div></div>
 <div class="fld"><label for="iC">C</label><div class="in"><input id="iC" type="number" min="0.1" step="any" value="220"><span class="u">nF</span></div></div>
+<div class="fld fcs"><label for="iFcS"><span class="pt">Frequência de corte f<sub>c</sub></span><span class="en">Cutoff frequency f<sub>c</sub></span></label>
+<div class="slr"><input type="range" id="iFcS" min="3" max="5.699" step="0.002" value="4.614"><output id="oFcS"></output></div>
+<div class="seg" role="group"><span class="pt">A barra ajusta</span><span class="en">The slider adjusts</span><button type="button" class="segb" data-k="C" aria-pressed="true">C</button><button type="button" class="segb" data-k="L" aria-pressed="false">L</button><span class="pt">e mantém o outro</span><span class="en">and keeps the other</span></div></div>
 <div class="fld"><label for="iZ"><span class="pt">Amortecimento ζ</span><span class="en">Damping ζ</span></label><div class="in"><input id="iZ" type="number" min="0.01" max="2" step="0.05" value="0.5"><span class="u"></span></div></div>
 <div class="fld"><label for="iF"><span class="pt">Frequência de interesse</span><span class="en">Frequency of interest</span></label><div class="in"><input id="iF" type="number" min="1" step="any" value="235"><span class="u">kHz</span></div></div>
 <button class="btn" id="rst" type="button"><span class="pt">Restaurar valores</span><span class="en">Reset values</span></button>
@@ -795,6 +805,7 @@ function calc(){
   const fc=1/(2*Math.PI*Math.sqrt(v.L*v.C));
   const loc=lang==='pt'?'pt-BR':'en-US';const f1=n=>n.toLocaleString(loc,{maximumFractionDigits:1});
   $('oFc').textContent=fmtF(fc).replace('.',lang==='pt'?',':'.');
+  $('oFcS').textContent=fmtF(fc).replace('.',lang==='pt'?',':'.');if(!fcDrag)$('iFcS').value=Math.log10(fc);
   $('oA').textContent=f1(-HdB(v.f,fc,v.z))+' dB';
   $('oA150').textContent=f1(-HdB(150e3,fc,v.z))+' dB';
   drawBode(fc,v);
@@ -810,13 +821,19 @@ function drawBode(fc,v){
   let p='';for(let i=0;i<=300;i++){const f=f0*Math.pow(f1/f0,i/300);p+=(i?'L':'M')+X(f).toFixed(1)+','+Y(HdB(f,fc,v.z)).toFixed(1)}
   s+='<path d="'+p+'" fill="none" stroke="var(--cu2)" stroke-width="3"/>';
   if(fc>f0&&fc<f1)s+='<line x1="'+X(fc)+'" x2="'+X(fc)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".5"/><text x="'+(X(fc)+6)+'" y="'+(mt+14)+'" class="lb">f<tspan baseline-shift="sub" font-size="11">c</tspan></text>';
-  if(v.f>f0&&v.f<f1){const a=HdB(v.f,fc,v.z),px=X(v.f),py=Y(a),r=px>W-150;s+='<circle cx="'+px+'" cy="'+py+'" r="6" fill="var(--cu)" stroke="var(--bg)" stroke-width="2"/><text x="'+(r?px-10:px+10)+'" y="'+(py-10)+'" text-anchor="'+(r?'end':'start')+'" class="lb">'+fmtF(v.f)+': '+a.toFixed(1)+' dB</text>'}
+  if(v.f>f0&&v.f<f1){const a=HdB(v.f,fc,v.z),px=X(v.f),py=Y(a),r=px>W-150;s+='<circle cx="'+px+'" cy="'+py+'" r="6" fill="var(--cu)" stroke="var(--bg)" stroke-width="2"/><text x="'+(r?px-10:px+10)+'" y="'+(py-10)+'" text-anchor="'+(r?'end':'start')+'" class="lb">'+(fmtF(v.f)+': '+a.toFixed(1)).replace(/\./g,lang==='pt'?',':'.')+' dB</text>'}
   s+='<text x="'+(X(150e3)+6)+'" y="'+(H-mb-8)+'" class="ax">150 kHz – 30 MHz</text>';
   bodeSvg.innerHTML='<style>.ax{font:13px "Source Sans 3",sans-serif;fill:var(--mute)}.lb{font:600 14px "Source Sans 3",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}</style>'+s;
 }
 const roB=new ResizeObserver(calc);roB.observe(bodeSvg);
 ['iL','iC','iZ','iF'].forEach(id=>$(id).addEventListener('input',calc));
-$('rst').addEventListener('click',()=>{$('iL').value=68;$('iC').value=220;$('iZ').value=0.5;$('iF').value=235;calc()});
+let fcDrag=false,fcK='C';
+document.querySelectorAll('.segb').forEach(b=>b.addEventListener('click',()=>{fcK=b.dataset.k;document.querySelectorAll('.segb').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
+$('iFcS').addEventListener('input',()=>{const fT=10**+$('iFcS').value,v=vals(),w2=(2*Math.PI*fT)**2;
+  if(fcK==='C'){if(!(v.L>0))return;$('iC').value=+(1/(w2*v.L)*1e9).toPrecision(3)}else{if(!(v.C>0))return;$('iL').value=+(1/(w2*v.C)*1e6).toPrecision(3)}
+  fcDrag=true;calc();fcDrag=false;drawEMI()});
+$('iFcS').addEventListener('change',calc);
+$('rst').addEventListener('click',()=>{$('iL').value=68;$('iC').value=220;$('iZ').value=0.5;$('iF').value=235;fcK='C';document.querySelectorAll('.segb').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k==='C')));calc();drawEMI()});
 
 
 /* ---------- shared helpers for the lab sections ---------- */
@@ -1271,7 +1288,7 @@ const BDP=[[T('Bem compensado','Well compensated'),16,150,5000],[T('Ganho alto',
 const BPL={g:10,fo:15,fz:3400,fr:12000,fn:32500,q:0.64};
 function buildBode(){
   $('bdPre').innerHTML=BDP.map((p,i)=>'<button class="btn" type="button" data-i="'+i+'">'+esc(L(p[0]))+'</button>').join('');
-  document.querySelectorAll('#bdPre .btn').forEach(b=>b.addEventListener('click',()=>{const q=BDP[+b.dataset.i];$('bGm').value=q[1];$('bZ').value=Math.log10(q[2]);$('bP').value=Math.log10(q[3]);drawBode()}));
+  document.querySelectorAll('#bdPre .btn').forEach(b=>b.addEventListener('click',()=>{const q=BDP[+b.dataset.i];$('bGm').value=q[1];$('bZ').value=Math.log10(q[2]);$('bP').value=Math.log10(q[3]);drawLoop2()}));
 }
 function bodeAt(f,Gm,fz,fp){
   const p=BPL,x=f/p.fn,dg=Math.atan,r=180/Math.PI;
@@ -1280,7 +1297,7 @@ function bodeAt(f,Gm,fz,fp){
   const cm=Gm+10*Math.log10(1+(fz/f)**2)-10*Math.log10(1+(f/fp)**2),cp=-r*(dg(fz/f)+dg(f/fp));
   return{gm,gp,cm,cp,tm:gm+cm,tp:gp+cp};
 }
-function drawBode(){
+function drawLoop2(){
   const Gm=+$('bGm').value,fz=10**+$('bZ').value,fp=10**+$('bP').value;
   $('obGm').textContent=dec(Gm.toFixed(1))+' dB';$('obZ').textContent=eng(fz,'Hz');$('obP').textContent=eng(fp,'Hz');
   document.querySelectorAll('#bdPre .btn').forEach(b=>{const q=BDP[+b.dataset.i];b.setAttribute('aria-pressed',String(Math.abs(q[1]-Gm)<0.01&&Math.abs(Math.log10(q[2])-+$('bZ').value)<0.006&&Math.abs(Math.log10(q[3])-+$('bP').value)<0.006))});
@@ -1312,10 +1329,10 @@ function drawBode(){
   if(f180&&f180<f1){const x=X(f180),bad=gmg<10;const ym=Ym(-gmg),y0=Ym(0);s+='<line x1="'+x+'" x2="'+x+'" y1="'+Math.min(ym,y0)+'" y2="'+Math.max(ym,y0)+'" stroke="'+(bad?RED:'var(--ink)')+'" stroke-width="3"/><text x="'+(x-8)+'" y="'+(Math.max(ym,y0)+16)+'" text-anchor="end" class="lb">'+esc(L(T('MG','GM')))+' '+dec(gmg.toFixed(1))+' dB</text>'}
   bdSvg.innerHTML=AX+s;
 }
-new ResizeObserver(drawBode).observe(bdSvg);
-['bGm','bZ','bP'].forEach(id=>$(id).addEventListener('input',drawBode));
+new ResizeObserver(drawLoop2).observe(bdSvg);
+['bGm','bZ','bP'].forEach(id=>$(id).addEventListener('input',drawLoop2));
 
-function drawLab(){drawEMI();buildTHD();drawTHD();buildFK();drawFK();buildBode();drawBode();buildModels();MODELS.forEach(drawModel);drawTrafo();buildSMG();drawCaseEMI();buildTB();buildCIR();buildShots()}
+function drawLab(){drawEMI();buildTHD();drawTHD();buildFK();drawFK();buildBode();drawLoop2();buildModels();MODELS.forEach(drawModel);drawTrafo();buildSMG();drawCaseEMI();buildTB();buildCIR();buildShots()}
 
 const root=document.documentElement;
 const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
