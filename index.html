@@ -2179,8 +2179,10 @@ function drawConv(){
   cwSvg.innerHTML=AX+s;
 }
 new ResizeObserver(drawConv).observe(cwSvg);
-try{if(window.self!==window.top)$('cNetDl').hidden=true}catch(e){$('cNetDl').hidden=true}
-$('cNetDl').addEventListener('click',()=>{const t=$('cNet').textContent;if(!t)return;const q=convQ(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='dimensionamento_'+q.t+'_'+q.m+'.cir';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
+let cEmb=false;try{cEmb=window.self!==window.top}catch(e){cEmb=true}
+$('cNetDl').addEventListener('click',async()=>{const t=$('cNet').textContent;if(!t)return;
+  if(cEmb){const m=$('cNetMsg');let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}$('cNet').closest('details').open=true;m.textContent=L(ok?T('Este visualizador bloqueia downloads: o netlist foi copiado; cole num arquivo .cir. No site edscience-dev.github.io o download funciona.','This viewer blocks downloads: the netlist was copied; paste it into a .cir file. On edscience-dev.github.io the download works.'):T('Este visualizador bloqueia downloads: copie o netlist abaixo para um arquivo .cir.','This viewer blocks downloads: copy the netlist below into a .cir file.'));clearTimeout(m._t);m._t=setTimeout(()=>{m.textContent=''},9000);return}
+  const q=convQ(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='dimensionamento_'+q.t+'_'+q.m+'.cir';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
 $('cNetCp').addEventListener('click',async()=>{const t=$('cNet').textContent,m=$('cNetMsg');let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}m.textContent=L(ok?T('Netlist copiado','Netlist copied'):T('Abra "Ver o netlist" e copie','Open "View the netlist" and copy'));clearTimeout(m._t);m._t=setTimeout(()=>{m.textContent=''},2600)});
 
 ['cTop','cMode','cVi1','cVi2','cVo','cIo','cDv','cRefV','cVl','cIl','cDi','cRd','cRefI','cF','cR','cVf','cDm','cLk'].forEach(id=>{$(id).addEventListener('input',drawConv);$(id).addEventListener('change',drawConv)});
