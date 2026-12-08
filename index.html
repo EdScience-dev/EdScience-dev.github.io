@@ -193,6 +193,11 @@ footer h2{color:var(--silk);margin-bottom:16px}
 .sl b{font-family:Archivo,system-ui,sans-serif;font-size:15px}
 .sl output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
 .calc .sl input{padding:0;border:0;min-height:32px;background:none;accent-color:var(--cu)}
+.topo{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.topo h3{font-size:16px;margin:0 0 8px}
+.topo h3 small{display:block;font:600 13px "Source Sans 3",system-ui,sans-serif;color:var(--mute);letter-spacing:0;margin-bottom:2px}
+.topo svg{width:100%;height:auto;display:block;overflow:visible;margin-bottom:8px}
+.topo .note{margin:0;line-height:1.5}
 .twoc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
 .wave{min-height:250px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
 .hb{display:grid;grid-template-columns:2.6em minmax(0,1fr) 7.4em;gap:10px;align-items:center;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
@@ -376,6 +381,7 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 <form class="frm one" id="ft" onsubmit="return false">
 <div class="presets" id="tPre"></div>
 <div id="hSl"></div>
+<div class="topo"><h3 id="tTopoH"></h3><svg id="tSch" viewBox="0 0 400 212" role="img"></svg><p class="note" id="tTopoN"></p></div>
 </form>
 <div>
 <div class="res">
@@ -810,15 +816,63 @@ document.querySelectorAll('#fe .presets .btn').forEach(b=>b.addEventListener('cl
 /* ---------- harmonics / THD ---------- */
 const HN=[3,5,7,9,11];
 const hPre=[[T('Retificador com capacitor','Capacitor-input rectifier'),[85,65,40,20,8]],[T('Valley-fill','Valley-fill'),[25,15,10,8,6]],[T('PFC ativo','Active PFC'),[8,4,2,1.5,1]]];
-let hv=hPre[0][1].slice();
+let hv=hPre[0][1].slice(),hTop=0;
+const TOPN=[[T('Retificador com capacitor','Capacitor-input rectifier'),T('A ponte só conduz perto do pico, quando a tensão da rede passa a do capacitor C. A corrente chega em pulsos estreitos e altos, cheios de 3ª, 5ª e 7ª harmônicas.','The bridge only conducts near the peak, when the line voltage exceeds the voltage on C. The current arrives in narrow, tall pulses, rich in 3rd, 5th and 7th harmonics.')],
+[T('Valley-fill','Valley-fill'),T('C1 e C2 carregam em série por D3 até cerca de metade do pico e descarregam em paralelo por D1 e D2. Enquanto a rede está acima da metade do pico, ela alimenta a carga direto, então a corrente se espalha por um ângulo bem maior. Na prática, D3 leva um resistor em série para limitar o pico de carga.','C1 and C2 charge in series through D3 to about half the peak and discharge in parallel through D1 and D2. While the line is above half the peak it feeds the load directly, so the current spreads over a much wider angle. In practice D3 gets a series resistor to limit the charging peak.')],
+[T('PFC ativo (boost)','Active PFC (boost)'),T('Q chaveia em alta frequência e o controle faz a corrente média em L seguir a forma da tensão retificada. A corrente da rede fica quase senoidal e em fase, com FP perto de 1. Cin é um capacitor de filme pequeno; quem guarda energia é Cout.','Q switches at high frequency and the controller makes the average current in L follow the rectified voltage. The line current becomes almost sinusoidal and in phase, with PF close to 1. Cin is a small film capacitor; energy is stored in Cout.')]];
+function drawTopo(){
+  const k=hTop,yP=40,yN=172,xA=50,xB=130,wire='stroke="var(--ink)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"',cmp='stroke="var(--cu)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  const W=(...p)=>'<polyline points="'+p.join(' ')+'" '+wire+'/>',dot=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="2.6" fill="var(--ink)"/>',tx=(x,y,s,a)=>'<text x="'+x+'" y="'+y+'" class="ax"'+(a?' text-anchor="'+a+'"':'')+'>'+s+'</text>';
+  const dV=(x,y1,y2)=>{const m=(y1+y2)/2;return W(x+','+y1,x+','+(m-7))+W(x+','+(m+7),x+','+y2)+'<path d="M'+(x-7)+','+(m+7)+' L'+(x+7)+','+(m+7)+' L'+x+','+(m-7)+' Z" fill="var(--cu)" stroke="var(--cu)" stroke-width="1.4" stroke-linejoin="round"/><path d="M'+(x-8)+','+(m-7)+' H'+(x+8)+'" '+cmp+'/>'};
+  const dVd=(x,y1,y2)=>{const m=(y1+y2)/2;return W(x+','+y1,x+','+(m-7))+W(x+','+(m+7),x+','+y2)+'<path d="M'+(x-7)+','+(m-7)+' L'+(x+7)+','+(m-7)+' L'+x+','+(m+7)+' Z" fill="var(--cu)" stroke="var(--cu)" stroke-width="1.4" stroke-linejoin="round"/><path d="M'+(x-8)+','+(m+7)+' H'+(x+8)+'" '+cmp+'/>'};
+  const dH=(x1,x2,y)=>{const m=(x1+x2)/2;return W(x1+','+y,(m-7)+','+y)+W((m+7)+','+y,x2+','+y)+'<path d="M'+(m-7)+','+(y-7)+' L'+(m-7)+','+(y+7)+' L'+(m+7)+','+y+' Z" fill="var(--cu)" stroke="var(--cu)" stroke-width="1.4" stroke-linejoin="round"/><path d="M'+(m+7)+','+(y-8)+' V'+(y+8)+'" '+cmp+'/>'};
+  const cV=(x,y1,y2,pol)=>{const m=(y1+y2)/2;return W(x+','+y1,x+','+(m-4))+W(x+','+(m+4),x+','+y2)+'<path d="M'+(x-11)+','+(m-4)+' H'+(x+11)+'" '+cmp+' stroke-width="2.6"/>'+(pol?'<path d="M'+(x-11)+','+(m+6)+' Q'+x+','+(m+1)+' '+(x+11)+','+(m+6)+'" '+cmp+' stroke-width="2.6"/>'+tx(x-17,m-6,'+','middle'):'<path d="M'+(x-11)+','+(m+4)+' H'+(x+11)+'" '+cmp+' stroke-width="2.6"/>')};
+  const lH=(x1,x2,y)=>{const n=4,w=(x2-x1-8)/n;let d='M'+(x1+4)+','+y;for(let i=0;i<n;i++)d+=' a'+(w/2)+','+(w/2)+' 0 0 1 '+w+',0';return W(x1+','+y,(x1+4)+','+y)+W((x2-4)+','+y,x2+','+y)+'<path d="'+d+'" '+cmp+'/>'};
+  const box=(x,y,w,hh,l1,l2)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>'+tx(x+w/2,y+hh/2-3,l1,'middle')+tx(x+w/2,y+hh/2+13,l2,'middle');
+  let s='';
+  // bridge: two legs, source between them
+  s+=dV(xA,yP,105)+dV(xA,105,yN)+dV(xB,yP,105)+dV(xB,105,yN)+dot(xA,105)+dot(xB,105);
+  s+=W(xA+',105','77,105')+W('103,105',xB+',105')+'<circle cx="90" cy="105" r="13" fill="var(--bg)" '+wire+'/><path d="M82,105 q4,-8 8,0 t8,0" '+cmp+'/>'+tx(90,134,L(T('rede','line')),'middle');
+  s+=tx(xA-8,yP-8,'+','middle')+tx(xA-8,yN+16,'−','middle');
+  const xL=318,LW=76;
+  if(k===0){
+    s+=W(xA+','+yP,(xL+LW/2)+','+yP,(xL+LW/2)+',76')+W(xA+','+yN,(xL+LW/2)+','+yN,(xL+LW/2)+',136');
+    s+=cV(220,yP,yN,1)+dot(220,yP)+dot(220,yN)+tx(238,110,'C');
+    s+=box(xL,76,LW,60,'driver','+ LED');
+  }else if(k===1){
+    const xC=228,xD1=186,xD2=270,yA=94,yB=126;
+    s+=W(xA+','+yP,(xL+LW/2)+','+yP,(xL+LW/2)+',76')+W(xA+','+yN,(xL+LW/2)+','+yN,(xL+LW/2)+',136');
+    s+=cV(xC,yP,yA,1)+dVd(xC,yA,yB);
+    s+=cV(xC,yB,yN,1)+dot(xC,yP)+dot(xC,yN)+dot(xC,yA)+dot(xC,yB);
+    s+=W(xC+','+yA,xD1+','+yA)+dV(xD1,yA,yN)+dot(xD1,yN);
+    s+=W(xC+','+yB,xD2+','+yB)+dV(xD2,yP,yB)+dot(xD2,yP);
+    s+=tx(xC+16,yP+28,'C1')+tx(xC+16,yN-18,'C2')+tx(xC+12,(yA+yB)/2+5,'D3')+tx(xD1-26,(yA+yN)/2+5,'D1')+tx(xD2+12,(yP+yB)/2+5,'D2');
+    s+=box(xL,76,LW,60,'driver','+ LED');
+  }else{
+    const xC=152,xS=236,xO=292;
+    s+=W(xA+','+yP,'166,'+yP)+lH(166,214,yP)+W('214,'+yP,xS+','+yP)+dH(xS,284,yP)+W('284,'+yP,(xL+LW/2)+','+yP,(xL+LW/2)+',76');
+    s+=W(xA+','+yN,(xL+LW/2)+','+yN,(xL+LW/2)+',136');
+    s+=cV(xC,yP,yN,0)+dot(xC,yP)+dot(xC,yN)+tx(xC+5,150,'Cin');
+    s+=W(xS+','+yP,xS+',94',(xS-8)+',94')+W((xS-8)+',122',xS+',122',xS+','+yN)+'<path d="M'+(xS-8)+',88 V128" '+cmp+' stroke-width="2.6"/><path d="M'+(xS-14)+',96 V120" '+cmp+' stroke-width="2.2"/>'+W((xS-14)+',108',(xS-26)+',108')+dot(xS,yP)+dot(xS,yN);
+    s+='<rect x="168" y="96" width="42" height="24" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>'+tx(189,113,'PFC','middle');
+    s+=tx(190,yP-12,'L','middle')+tx(xS+8,112,'Q')+tx(260,yP-12,'D','middle');
+    s+=cV(xO,yP,yN,1)+dot(xO,yP)+dot(xO,yN)+tx(xO+5,150,'Cout');
+    s+=box(xL,76,LW,60,'CC/CC','+ LED');
+  }
+  $('tSch').innerHTML=AX+'<g>'+s+'</g>';
+  $('tSch').setAttribute('aria-label',L(TOPN[k][0]));
+  $('tTopoH').innerHTML='<small>'+esc(L(T('Topologia de exemplo','Example topology')))+'</small>'+esc(L(TOPN[k][0]));
+  $('tTopoN').textContent=L(TOPN[k][1])+' '+L(T('Esquema didático, sem filtro de EMI nem proteções.','Teaching sketch, without EMI filter or protections.'));
+}
 const wSvg=$('wSvg');
 function buildTHD(){
   $('tPre').innerHTML=hPre.map((p,i)=>'<button class="btn" type="button" data-i="'+i+'">'+esc(L(p[0]))+'</button>').join('');
   $('hSl').innerHTML=HN.map((n,i)=>'<div class="sl"><b>'+n+'ª</b><input type="range" id="h'+n+'" min="0" max="100" step="0.5" value="'+hv[i]+'" aria-label="'+n+'"><output id="o'+n+'"></output></div>').join('');
   HN.forEach((n,i)=>$('h'+n).addEventListener('input',e=>{hv[i]=+e.target.value;drawTHD()}));
-  document.querySelectorAll('#tPre .btn').forEach(b=>b.addEventListener('click',()=>{hv=hPre[+b.dataset.i][1].slice();HN.forEach((n,i)=>$('h'+n).value=hv[i]);drawTHD()}));
+  document.querySelectorAll('#tPre .btn').forEach(b=>b.addEventListener('click',()=>{hTop=+b.dataset.i;hv=hPre[hTop][1].slice();HN.forEach((n,i)=>$('h'+n).value=hv[i]);drawTHD()}));
 }
 function drawTHD(){
+  drawTopo();
   const a=hv.map(v=>v/100),thd=Math.sqrt(a.reduce((s,x)=>s+x*x,0)),pf=1/Math.sqrt(1+thd*thd);
   const lim=[30*pf,10,7,5,3];let pass=0;
   HN.forEach((n,i)=>{$('o'+n).textContent=dec(hv[i])+'%'});
@@ -1055,7 +1109,10 @@ const SHOTS=[{img:'img/spicemodelgenerator.webp',w:1071,h:1845,tall:1,t:'SpiceMo
  m:T('Elipse de cromaticidade em torno do centro nominal, tabela do orçamento por parcela (Δx, Δy), desbalanço entre strings em paralelo, abas de base de equações e glossário e relatório para impressão.','Chromaticity ellipse around the nominal centre, budget table per contribution (Δx, Δy), imbalance between parallel strings, equation-base and glossary tabs and a printable report.')},
  {img:'img/calculadora-eficiencia.webp',w:1075,h:1894,tall:1,t:'Calculadora de eficiência energética',
  c:T('Classificação de produtos LED para o Brasil (Portaria INMETRO 231/2026) e a Europa (Ecodesign UE 2019/2020 e etiquetagem UE 2019/2015). Calcula a eficácia η = Φ/P e a eficácia mínima exigida a partir de P<sub>máx</sub> = C·(L + Φ/(F·η<sub>ref</sub>))·R, com os fatores de tipo de fonte e antiofuscamento (C), conectividade (L), distribuição do fluxo (F) e IRC (R), e indica a classe de A a G. Na tela: três versões de um produto comparadas.','Classification of LED products for Brazil (INMETRO Ordinance 231/2026) and Europe (EU Ecodesign 2019/2020 and EU energy labelling 2019/2015). Computes the efficacy η = Φ/P and the minimum required efficacy from P<sub>max</sub> = C·(L + Φ/(F·η<sub>ref</sub>))·R, with the light-source type and anti-glare (C), connectivity (L), flux distribution (F) and CRI (R) factors, and gives the A to G class. On screen: three versions of a product compared.'),
- m:T('Em coautoria com Ezequias da Cunha. Comparação de até quatro resultados, relatório em PDF em português ou inglês e tema claro e escuro.','Co-authored with Ezequias da Cunha. Comparison of up to four results, PDF report in Portuguese or English and light and dark themes.')}];
+ m:T('Em coautoria com Ezequias da Cunha. Comparação de até quatro resultados, relatório em PDF em português ou inglês e tema claro e escuro.','Co-authored with Ezequias da Cunha. Comparison of up to four results, PDF report in Portuguese or English and light and dark themes.')},
+ {img:'img/analise-speos.webp',w:1100,h:2119,tall:1,t:'Análise fotométrica SPEOS',
+ c:T('Importa o relatório HTML de uma simulação fotométrica do Ansys SPEOS e extrai o fluxo emitido pelas fontes e o fluxo radiado pela luminária. Calcula a eficiência óptica (fluxo radiado ÷ fluxo das fontes), a potência total a partir da potência dos LEDs e da eficiência do driver, e a eficácia em lm/W, e aplica a mesma lógica de aprovação da calculadora de eficiência (INMETRO 231/2026 ou Ecodesign UE). No exemplo: 87,0 % de eficiência óptica, 139,2 lm/W e classe C, aprovado.','Imports the HTML report of an Ansys SPEOS photometric simulation and extracts the flux emitted by the sources and the flux radiated by the luminaire. Computes the optical efficiency (radiated ÷ source flux), the total power from the LED power and driver efficiency, and the efficacy in lm/W, then applies the same approval logic as the efficiency calculator (INMETRO 231/2026 or EU Ecodesign). In the example: 87.0 % optical efficiency, 139.2 lm/W and class C, approved.'),
+ m:T('Em coautoria com Ezequias da Cunha. Dados complementares opcionais (tensão, corrente, ângulo de abertura, SDCM, UGR), relatório em PDF e levantamento do tempo de simulação de vários projetos.','Co-authored with Ezequias da Cunha. Optional extra data (voltage, current, beam angle, SDCM, UGR), PDF report and simulation-time survey across several projects.')}];
 let shIdx=0;
 function buildShots(){
   $('shots').innerHTML=SHOTS.map((s,i)=>'<figure class="shot'+(s.tall?' tall':'')+'" data-i="'+i+'"><a href="'+s.img+'" target="_blank" rel="noopener" aria-label="'+esc(s.t)+'"><img src="'+s.img+'" width="'+s.w+'" height="'+s.h+'" alt="'+esc(s.t+' — '+L(s.c).replace(/<\/?sub>/g,''))+'" loading="lazy"></a><figcaption><b>'+esc(s.t)+'</b>'+esc(L(s.c)).replace(/&lt;(\/?)sub&gt;/g,'<$1sub>')+'<small>'+esc(L(s.m))+'</small></figcaption></figure>').join('');
