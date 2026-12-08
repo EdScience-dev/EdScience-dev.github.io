@@ -178,6 +178,9 @@ td:first-child{font-weight:600;white-space:nowrap}
 .appgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5em),1fr));gap:14px 18px}
 .appgrid div{border-top:2px solid var(--line);padding-top:10px}
 .open{display:inline-block;margin-top:6px;font-weight:600;font-size:15px}
+.shotx{display:grid;gap:16px;margin-top:18px}
+.shotx figure{margin:0}
+.shot .shotx figcaption{font-size:13.5px;line-height:1.45;margin-top:6px;color:var(--mute)}
 .shot figcaption a.open{display:inline-block;border:0;border-radius:0;background:none;overflow:visible;margin-top:12px}
 .apps b{font-family:Archivo,system-ui,sans-serif}
 .apps small{display:block;color:var(--cu2);font-size:13px;font-weight:600}
@@ -234,6 +237,16 @@ footer h2{color:var(--silk);margin-bottom:16px}
 .lgd .ln.cu{border-top-color:var(--cu)}.lgd .ln.mu{border-top-color:var(--mute)}.lgd .ln.dot{border-top-style:dotted}
 .sl.w{grid-template-columns:2.4em minmax(0,1fr) 5.4em}
 .chart.bode{min-height:470px}
+#malha .calc,#trafo .calc{grid-template-rows:auto 1fr auto}
+#malha .calc>div:first-of-type,#trafo .calc>div:first-of-type{grid-column:2;grid-row:1 / span 2}
+.expl{margin-top:4px;padding-top:14px;border-top:1px solid var(--line)}
+.expl.lr{grid-column:1;grid-row:2}
+.expl.ap{grid-column:2;grid-row:3;margin-top:8px}
+.expl h3{font-size:16px;margin:0 0 6px}
+.expl ul{margin:0 0 14px;padding-left:18px;font-size:14.5px;color:var(--mute);line-height:1.5}
+.expl li{margin-bottom:6px}
+.expl li b{color:var(--ink);font-weight:600}
+@media(max-width:900px){#malha .calc>div,#trafo .calc>div{grid-column:auto!important;grid-row:auto!important}#malha .calc,#trafo .calc{grid-template-rows:none}}
 .bdv{margin:0 0 10px;font-weight:600}
 @media(max-width:600px){.chart.bode{min-height:420px}}
 .topo{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
@@ -496,6 +509,24 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 <div class="fig chart bode" id="bdFig"><svg id="bdSvg"></svg></div>
 <p class="note" style="margin-top:8px"><span class="pt">Planta: G(s) = G<sub>dc</sub>·(1 + s/ω<sub>ESR</sub>)(1 − s/ω<sub>RHP</sub>)/(1 + s/ω<sub>o</sub>)·H<sub>e</sub>(s), com G<sub>dc</sub> = 20 dB, f<sub>o</sub> = 15 Hz (C<sub>out</sub> e carga), f<sub>ESR</sub> = 3,4 kHz, zero no semiplano direito em 12 kHz e polo duplo de amostragem em f<sub>sw</sub>/2 = 32,5 kHz (Q = 0,64). Margem de fase = 180° + ∠T(f<sub>c</sub>); margem de ganho = −|T| onde ∠T = −180°.</span><span class="en">Plant: G(s) = G<sub>dc</sub>·(1 + s/ω<sub>ESR</sub>)(1 − s/ω<sub>RHP</sub>)/(1 + s/ω<sub>o</sub>)·H<sub>e</sub>(s), with G<sub>dc</sub> = 20 dB, f<sub>o</sub> = 15 Hz (C<sub>out</sub> and load), f<sub>ESR</sub> = 3.4 kHz, right-half-plane zero at 12 kHz and sampling double pole at f<sub>sw</sub>/2 = 32.5 kHz (Q = 0.64). Phase margin = 180° + ∠T(f<sub>c</sub>); gain margin = −|T| where ∠T = −180°.</span></p>
 </div>
+<div class="expl lr">
+<h3><span class="pt">Como ler o gráfico</span><span class="en">How to read the plot</span></h3>
+<ul>
+<li><span class="pt"><b>Em cima,</b> o ganho da malha T. Onde ele cruza 0 dB está f<sub>c</sub>, que define a rapidez com que o driver corrige uma perturbação.</span><span class="en"><b>Top:</b> the loop gain T. Where it crosses 0 dB is f<sub>c</sub>, which sets how fast the driver corrects a disturbance.</span></li>
+<li><span class="pt"><b>Embaixo,</b> a fase. A margem de fase é a distância de ∠T(f<sub>c</sub>) até −180°: 45° a 60° dão resposta firme; abaixo de 30°, oscilação.</span><span class="en"><b>Bottom:</b> the phase. The phase margin is the distance from ∠T(f<sub>c</sub>) to −180°: 45° to 60° gives a firm response; below 30°, ringing.</span></li>
+<li><span class="pt"><b>Margem de ganho:</b> quanto |T| fica abaixo de 0 dB onde a fase chega a −180°. É a folga para tolerância, temperatura e envelhecimento.</span><span class="en"><b>Gain margin:</b> how far |T| sits below 0 dB where the phase reaches −180°. It is the headroom for tolerance, temperature and ageing.</span></li>
+<li><span class="pt"><b>Tracejado:</b> planta G. <b>Pontilhado:</b> compensador G<sub>c</sub>. Em dB, T = G + G<sub>c</sub>.</span><span class="en"><b>Dashed:</b> plant G. <b>Dotted:</b> compensator G<sub>c</sub>. In dB, T = G + G<sub>c</sub>.</span></li>
+</ul>
+</div>
+<div class="expl ap">
+<h3><span class="pt">Aplicação</span><span class="en">Application</span></h3>
+<ul>
+<li><span class="pt">Num driver de LED, essa malha regula a corrente ou a tensão de saída. Margem pequena aparece como oscilação na corrente do LED (flicker), ruído audível e sobressinal na partida ou na dimerização.</span><span class="en">In an LED driver this loop regulates the output current or voltage. A small margin shows up as LED current oscillation (flicker), audible noise and overshoot at start-up or when dimming.</span></li>
+<li><span class="pt">No flyback em CCM, o zero no semiplano direito limita a banda: a regra prática é cruzar abaixo de 1/4 a 1/5 dele (aqui, até cerca de 2,4 a 3 kHz).</span><span class="en">In a CCM flyback the right-half-plane zero limits the bandwidth: the rule of thumb is to cross over below 1/4 to 1/5 of it (here, up to about 2.4 to 3 kHz).</span></li>
+<li><span class="pt">O Bode sai da simulação (análise AC no LTspice com uma fonte de injeção na realimentação) e é conferido na bancada com um analisador de resposta em frequência.</span><span class="en">The Bode plot comes from simulation (AC analysis in LTspice with an injection source in the feedback path) and is checked on the bench with a frequency response analyser.</span></li>
+<li><span class="pt"><b>Experimente:</b> parta de "Bem compensado" e suba G<sub>m</sub>. f<sub>c</sub> se aproxima do zero no semiplano direito, a fase cai e a margem de ganho some.</span><span class="en"><b>Try it:</b> start from "Well compensated" and raise G<sub>m</sub>. f<sub>c</sub> moves towards the right-half-plane zero, the phase drops and the gain margin vanishes.</span></li>
+</ul>
+</div>
 </div>
 </div></section>
 
@@ -549,6 +580,22 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 <div class="xs"><div class="fig xsf" id="xsFig"><svg id="xsSvg"></svg></div><ul class="leg" id="xsLeg"></ul></div>
 <p class="note" id="tFoot" style="margin-top:6px"></p>
 <div class="trow"><svg id="schSvg" class="dwg" viewBox="0 0 340 300" role="img" aria-label="Transformer schematic"></svg><svg id="botSvg" class="dwg bot" viewBox="0 0 230 250" role="img" aria-label="Bobbin bottom view"></svg></div>
+</div>
+<div class="expl lr">
+<h3><span class="pt">Como ler as vistas</span><span class="en">How to read the views</span></h3>
+<ul>
+<li><span class="pt"><b>Corte:</b> cada círculo é um fio, camada por camada a partir da perna central; acima de 100 % da altura útil, não cabe.</span><span class="en"><b>Cross-section:</b> each circle is a wire, layer by layer from the centre leg; above 100 % of the usable height, it does not fit.</span></li>
+<li><span class="pt"><b>Esquema:</b> o ponto marca o início de cada enrolamento; secundário e auxiliar têm polaridade oposta à do primário, pois conduzem com a chave aberta.</span><span class="en"><b>Schematic:</b> the dot marks the start of each winding; secondary and auxiliary have the opposite polarity to the primary, as they conduct while the switch is off.</span></li>
+<li><span class="pt"><b>Pinagem:</b> vista de baixo do carretel.</span><span class="en"><b>Pinout:</b> bottom view of the bobbin.</span></li>
+</ul>
+</div>
+<div class="expl ap">
+<h3><span class="pt">Aplicação</span><span class="en">Application</span></h3>
+<ul>
+<li><span class="pt">Antes de pedir a amostra ao fornecedor, confirma que os enrolamentos cabem na janela e que as relações de espiras batem com o projeto: N<sub>p</sub>:N<sub>s</sub> define a tensão refletida sobre a chave e N<sub>p</sub>:N<sub>aux</sub> a alimentação do CI.</span><span class="en">Before ordering a sample from the supplier, it confirms that the windings fit in the window and that the turns ratios match the design: N<sub>p</sub>:N<sub>s</sub> sets the voltage reflected onto the switch and N<sub>p</sub>:N<sub>aux</sub> the IC supply.</span></li>
+<li><span class="pt">O fio triplo isolado (TIW) no secundário dá a isolação reforçada entre primário e secundário sem fita de margem, o que economiza altura; o gap na perna central define a indutância do primário e evita a saturação do núcleo.</span><span class="en">Triple-insulated wire (TIW) on the secondary provides reinforced primary-to-secondary insulation without margin tape, which saves height; the centre-leg gap sets the primary inductance and keeps the core out of saturation.</span></li>
+<li><span class="pt">O corte, o esquema e a pinagem vão direto para a especificação do transformador.</span><span class="en">The cross-section, schematic and pinout go straight into the transformer specification.</span></li>
+</ul>
 </div>
 </div>
 </div></section>
@@ -1201,6 +1248,8 @@ $('cirCp').addEventListener('click',async()=>{const b=$('cirCp'),h=b.innerHTML;l
 
 /* ---------- app screenshots ---------- */
 const SHOTS=[{img:'img/spicemodelgenerator.webp',w:1071,h:1845,tall:1,t:'SpiceModelGenerator',
+ x:[{img:'img/smg-dimensionamento.webp',w:1908,h:1013,t:'SpiceModelGenerator — Dimensionamento',c:T('Aba Dimensionamento: a partir das condições de projeto, calcula os componentes do flyback (corrente de pico e indutância do primário, espiras, divisor de FB, compensação de linha, MOSFET, diodo e capacitor de saída), com a equação de cada linha e o esquema de referência do CI.','Sizing tab: from the design conditions it computes the flyback components (primary peak current and inductance, turns, FB divider, line compensation, MOSFET, diode and output capacitor), with each row\'s equation and the IC reference schematic.')},
+ {img:'img/smg-emc-conduzida.webp',w:1903,h:994,t:'SpiceModelGenerator — EMC conduzida',c:T('Aba EMC conduzida: aplica um filtro virtual (aqui, π balanceado com choke de modo comum) sobre a simulação do LTspice e compara as linhas L e N, em quase-pico e média, com os limites da CISPR 15, separando modo comum e diferencial.','Conducted EMC tab: applies a virtual filter (here, a balanced π with a common-mode choke) to the LTspice simulation and compares lines L and N, quasi-peak and average, with the CISPR 15 limits, separating common and differential mode.')}],
  c:T('Aba Gerar componente: cada parâmetro extraído do datasheet indica a página de origem, os valores que o fabricante não publica aparecem marcados como ESTIMADO, e o botão gera o .sub e o .asy para o LTspice.','Generate component tab: every parameter extracted from the datasheet shows its source page, values the manufacturer does not publish are flagged as ESTIMATED, and the button writes the .sub and .asy for LTspice.'),
  m:T('Outras abas: validação, dimensionamento, EMC conduzida, wattímetro (FP/THD), magnéticos, biblioteca, glossário, bases de equações e de arquiteturas e comparativo de CIs.','Other tabs: validation, sizing, conducted EMC, power meter (PF/THD), magnetics, library, glossary, equation and architecture bases and IC comparison.')},
  {img:'img/pi-filter-calculator.webp',w:1070,h:1550,tall:1,t:'pi_filter_calculator',
@@ -1223,7 +1272,7 @@ const SHOTS=[{img:'img/spicemodelgenerator.webp',w:1071,h:1845,tall:1,t:'SpiceMo
  m:T('Em coautoria com Ezequias da Cunha. Dados complementares opcionais (tensão, corrente, ângulo de abertura, SDCM, UGR), relatório em PDF e levantamento do tempo de simulação de vários projetos.','Co-authored with Ezequias da Cunha. Optional extra data (voltage, current, beam angle, SDCM, UGR), PDF report and simulation-time survey across several projects.')}];
 let shIdx=0;
 function buildShots(){
-  $('shots').innerHTML=SHOTS.map((s,i)=>'<figure class="shot'+(s.tall?' tall':'')+'" data-i="'+i+'"><a href="'+s.img+'" target="_blank" rel="noopener" aria-label="'+esc(s.t)+'"><img src="'+s.img+'" width="'+s.w+'" height="'+s.h+'" alt="'+esc(s.t+' — '+L(s.c).replace(/<\/?sub>/g,''))+'" loading="lazy"></a><figcaption><b>'+esc(s.t)+'</b>'+esc(L(s.c)).replace(/&lt;(\/?)sub&gt;/g,'<$1sub>')+'<small>'+esc(L(s.m))+'</small>'+(s.u?'<a class="open" href="'+s.u+'" target="_blank" rel="noopener">'+esc(L(s.ul))+' ↗</a>':'')+'</figcaption></figure>').join('');
+  $('shots').innerHTML=SHOTS.map((s,i)=>'<figure class="shot'+(s.tall?' tall':'')+'" data-i="'+i+'"><a href="'+s.img+'" target="_blank" rel="noopener" aria-label="'+esc(s.t)+'"><img src="'+s.img+'" width="'+s.w+'" height="'+s.h+'" alt="'+esc(s.t+' — '+L(s.c).replace(/<\/?sub>/g,''))+'" loading="lazy"></a><figcaption><b>'+esc(s.t)+'</b>'+esc(L(s.c)).replace(/&lt;(\/?)sub&gt;/g,'<$1sub>')+'<small>'+esc(L(s.m))+'</small>'+(s.u?'<a class="open" href="'+s.u+'" target="_blank" rel="noopener">'+esc(L(s.ul))+' ↗</a>':'')+(s.x?'<div class="shotx">'+s.x.map(e=>'<figure><a href="'+e.img+'" target="_blank" rel="noopener" aria-label="'+esc(e.t)+'"><img src="'+e.img+'" width="'+e.w+'" height="'+e.h+'" alt="'+esc(e.t+' — '+L(e.c))+'" loading="lazy"></a><figcaption>'+esc(L(e.c))+'</figcaption></figure>').join('')+'</div>':'')+'</figcaption></figure>').join('');
   $('shotnav').hidden=SHOTS.length<2;$('shCount').textContent=(shIdx+1)+' / '+SHOTS.length;
 }
 const goShot=i=>{shIdx=(i+SHOTS.length)%SHOTS.length;const f=$('shots').children[shIdx];if(f)$('shots').scrollTo({left:f.offsetLeft-$('shots').offsetLeft,behavior:'smooth'});$('shCount').textContent=(shIdx+1)+' / '+SHOTS.length};
