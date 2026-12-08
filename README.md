@@ -12,6 +12,9 @@ Publicado com GitHub Pages em **https://edscience-dev.github.io**
 | `cv/Edelvan-Chagas-CV-PT.pdf` | Currículo em português |
 | `cv/Edelvan-Chagas-CV-EN.pdf` | Currículo em inglês |
 | `img/` | Capturas de tela dos aplicativos exibidas no carrossel da seção Software (WebP) |
+| `bancada/index.html` | Bancada de Estudos: site de referência com 142 tópicos de matemática, física e engenharia eletrônica |
+| `favicon.svg`, `favicon.ico`, `img/apple-touch-icon.png` | Ícone EdScience da aba do navegador e da tela inicial |
+| `img/og-card.png` | Imagem de prévia (1200 × 630) exibida quando o link é compartilhado |
 | `.nojekyll` | Diz ao GitHub Pages para servir os arquivos como estão |
 
 ## Como publicar
