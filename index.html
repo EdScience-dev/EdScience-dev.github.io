@@ -113,6 +113,11 @@ td:first-child{font-weight:600;white-space:nowrap}
 #f .btn{justify-self:start}
 .calc input{width:100%;font:16px "Source Sans 3";padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
 .calc .u{white-space:nowrap;color:var(--mute);width:3em}
+.calc select{width:100%;font:16px "Source Sans 3",system-ui,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+.calc select:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.fld.wide,.sch,.fnote{grid-column:1/-1}
+.sch{width:100%;max-width:340px;height:auto;margin:-4px 0 10px;overflow:visible}
+.fnote{margin:-6px 0 12px;line-height:1.45}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-bottom:10px}
 .res div{border-left:3px solid var(--cu);padding-left:10px}
 .res strong{display:block;font:800 clamp(24px,3vw,32px)/1.1 Archivo,system-ui,sans-serif;white-space:nowrap}
@@ -138,7 +143,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 @media(max-width:900px){.shot,.shot.tall{grid-template-columns:minmax(0,1fr)}}
 .grp{font-size:18px;margin:26px 0 12px}
 .grp:first-child{margin-top:0}
-@media(min-width:1100px){.appgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:1100px){#apps .appgrid{grid-template-columns:repeat(var(--cols,5),minmax(0,1fr))}}
 .appgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5em),1fr));gap:14px 18px}
 .appgrid div{border-top:2px solid var(--line);padding-top:10px}
 .apps b{font-family:Archivo,system-ui,sans-serif}
@@ -338,7 +343,7 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 
 <section class="band" id="emi"><div class="wrap">
 <h2><span class="pt">EMI conduzida: harmônicas do chaveamento</span><span class="en">Conducted EMI: switching harmonics</span></h2>
-<p class="lead"><span class="pt">Espectro de uma tensão de ruído trapezoidal na LISN, comparado aos limites da CISPR 15 nos terminais de rede. Pode aplicar o filtro LC da demonstração acima. Modelo ilustrativo.</span><span class="en">Spectrum of a trapezoidal noise voltage at the LISN, compared with the CISPR 15 mains-terminal limits. The LC filter from the demo above can be applied. Illustrative model.</span></p>
+<p class="lead"><span class="pt">Espectro de uma tensão de ruído trapezoidal na LISN, comparado aos limites da CISPR 15 nos terminais de rede. Dá para aplicar um filtro de entrada (C, LC, π, π balanceado, T ou π duplo) com o L e o C da demonstração acima. Modelo ilustrativo.</span><span class="en">Spectrum of a trapezoidal noise voltage at the LISN, compared with the CISPR 15 mains-terminal limits. An input filter (C, LC, π, balanced π, T or double π) can be applied with the L and C from the demo above. Illustrative model.</span></p>
 <div class="calc" style="margin-top:18px">
 <form class="frm" id="fe" onsubmit="return false">
 <div class="presets"><button class="btn" type="button" data-f="39">39 kHz</button><button class="btn" type="button" data-f="100">100 kHz</button><button class="btn" type="button" data-f="500">500 kHz</button></div>
@@ -346,7 +351,10 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 <div class="fld"><label for="eD"><span class="pt">Razão cíclica D</span><span class="en">Duty cycle D</span></label><div class="in"><input id="eD" type="number" min="0.01" max="0.99" step="0.01" value="0.5"><span class="u"></span></div></div>
 <div class="fld"><label for="eTr"><span class="pt">Subida/descida</span><span class="en">Rise/fall</span></label><div class="in"><input id="eTr" type="number" min="1" step="any" value="50"><span class="u">ns</span></div></div>
 <div class="fld"><label for="eA"><span class="pt">Amplitude na LISN</span><span class="en">Amplitude at LISN</span></label><div class="in"><input id="eA" type="number" min="0.001" step="any" value="0.5"><span class="u">V</span></div></div>
-<label class="chk"><input id="eFil" type="checkbox"><span><span class="pt">Aplicar o filtro LC da demonstração</span><span class="en">Apply the LC filter from the demo</span></span></label>
+<div class="fld wide"><label for="eTop"><span class="pt">Filtro de entrada</span><span class="en">Input filter</span></label><div class="in"><select id="eTop"></select></div></div>
+<svg class="sch" id="eSch" viewBox="0 0 320 78" role="img" aria-label="topologia do filtro"></svg>
+<label class="chk"><input id="ePar" type="checkbox"><span><span class="pt">Incluir parasitas dos componentes</span><span class="en">Include component parasitics</span></span></label>
+<p class="note fnote" id="eTopNote"></p>
 </form>
 <div>
 <div class="res">
@@ -356,7 +364,7 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 </div>
 <div class="lgd"><span><i class="ln"></i><span class="pt">Limite QP</span><span class="en">QP limit</span></span><span><i class="ln dash"></i><span class="pt">Limite AV</span><span class="en">AV limit</span></span><span><i class="st"></i><span class="pt">harmônica dentro do limite</span><span class="en">harmonic within limit</span></span><span><i class="st bad"></i><span class="pt">harmônica acima do limite</span><span class="en">harmonic above limit</span></span></div>
 <div class="fig chart" id="emiFig"><svg id="emiSvg"></svg></div>
-<p class="note" style="margin-top:8px">c<sub>n</sub> = 2AD·|sinc(nπD)|·|sinc(nπt<sub>r</sub>/T)|. <span class="pt">Linha tracejada: envoltória (quebras em f<sub>sw</sub>/(πD) e 1/(πt<sub>r</sub>)). Limites CISPR 15 nos terminais de rede, quase-pico / média: 110 dBµV (9–50 kHz, só QP), 90–80 dBµV (50–150 kHz, só QP), 66–56 / 56–46 dBµV (150–500 kHz, decrescendo com o log da frequência), 56 / 46 dBµV (0,5–5 MHz), 60 / 50 dBµV (5–30 MHz). Não considera caminhos de modo comum nem a resposta do receptor.</span><span class="en">Dashed line: envelope (corners at f<sub>sw</sub>/(πD) and 1/(πt<sub>r</sub>)). CISPR 15 mains-terminal limits, quasi-peak / average: 110 dBµV (9–50 kHz, QP only), 90–80 dBµV (50–150 kHz, QP only), 66–56 / 56–46 dBµV (150–500 kHz, decreasing with log frequency), 56 / 46 dBµV (0.5–5 MHz), 60 / 50 dBµV (5–30 MHz). Common-mode paths and receiver response are not modelled.</span></p>
+<p class="note" style="margin-top:8px">c<sub>n</sub> = 2AD·|sinc(nπD)|·|sinc(nπt<sub>r</sub>/T)|. <span class="pt">Linha tracejada: envoltória (quebras em f<sub>sw</sub>/(πD) e 1/(πt<sub>r</sub>)). Limites CISPR 15 nos terminais de rede, quase-pico / média: 110 dBµV (9–50 kHz, só QP), 90–80 dBµV (50–150 kHz, só QP), 66–56 / 56–46 dBµV (150–500 kHz, decrescendo com o log da frequência), 56 / 46 dBµV (0,5–5 MHz), 60 / 50 dBµV (5–30 MHz). Filtros: perda de inserção calculada por matrizes ABCD em sistema 50 Ω / 50 Ω (como na CISPR 17), com o L e o C da demonstração; no π balanceado há um L na fase e outro no neutro, então o modo diferencial vê 2L. Parasitas: ESL de 10 nH e ESR de 20 mΩ nos capacitores, 15 pF entre espiras nos indutores. Não considera caminhos de modo comum, acoplamento pelo layout nem a resposta do receptor.</span><span class="en">Dashed line: envelope (corners at f<sub>sw</sub>/(πD) and 1/(πt<sub>r</sub>)). CISPR 15 mains-terminal limits, quasi-peak / average: 110 dBµV (9–50 kHz, QP only), 90–80 dBµV (50–150 kHz, QP only), 66–56 / 56–46 dBµV (150–500 kHz, decreasing with log frequency), 56 / 46 dBµV (0.5–5 MHz), 60 / 50 dBµV (5–30 MHz). Filters: insertion loss computed with ABCD matrices in a 50 Ω / 50 Ω system (as in CISPR 17), using the L and C from the demo; the balanced π has one L in the line and another in the neutral, so differential mode sees 2L. Parasitics: 10 nH ESL and 20 mΩ ESR on the capacitors, 15 pF inter-winding capacitance on the inductors. Common-mode paths, layout coupling and receiver response are not modelled.</span></p>
 </div>
 </div>
 </div></section>
@@ -565,6 +573,7 @@ const apps=[
 [T('Classificação de eficiência LED','LED efficiency classifier'),'C++ · WebView2',T('Classificação pela Portaria INMETRO 231/2026 e pelo Ecodesign UE 2019/2020.','Classification under INMETRO Ordinance 231/2026 and EU Ecodesign 2019/2020.'),1],
 [T('Análise fotométrica SPEOS','SPEOS photometric analysis'),'Electron',T('Importa relatórios de simulação óptica e gera laudos em PDF em português e inglês.','Imports optical simulation reports and produces PDF reports in Portuguese and English.'),1],
 [T('Gerador de relatório de projeto','Project report builder'),'HTML · JS',T('Une esquema, cálculo de filtro, modelo SPICE e simulações em um relatório.','Merges schematic, filter sizing, SPICE model and simulations into one report.')],
+[T('SDCM no dimensionamento do driver','SDCM in LED driver sizing'),'HTML · JS',T('Orçamento de cor (SDCM) que define quanta tolerância de corrente o driver de LED pode ter.','Colour budget (SDCM) that sets how much current tolerance the LED driver can have.')],
 [T('Central de Planilhas','Spreadsheet hub'),'Electron · exceljs · HyperFormula',T('Gestão de arquivos .xlsx com histórico de versões, em uso diário pela engenharia.','.xlsx management with version history, in daily use by engineering.'),1],
 [T('Tradutor local de documentos','Local document translator'),T('IA offline','Offline AI'),T('Traduz normas e relatórios técnicos preservando layout e tabelas.','Translates standards and technical reports while keeping layout and tables.'),1],
 [T('Gestão de projetos','Project management'),'Electron',T('Controle de estágios e versões (Stage-Gate, modelo V, ECR/ECO). Em desenvolvimento.','Stage and version control (Stage-Gate, V-model, ECR/ECO). In development.')],
@@ -600,7 +609,8 @@ function render(){
   $('steps').innerHTML='<svg class="sinew" aria-hidden="true"></svg>'+steps.map(s=>'<div><b>'+esc(L(s[0]))+'</b><span>'+esc(L(s[1]))+'</span></div>').join('');drawSteps();
   $('crit').innerHTML=crit.map((c,i)=>'<li><button type="button" class="cb" aria-expanded="false" aria-controls="cp'+i+'"><b>'+(i+1)+'</b>'+esc(L(c))+'</button><div class="cpop" id="cp'+i+'" hidden><strong>'+(i+1)+'. '+esc(L(c))+'</strong>'+esc(L(critD[i]))+'</div></li>').join('');
   const card=a=>'<div><small>'+esc(L(a[1]))+'</small><b>'+esc(L(a[0]))+'</b><p>'+esc(L(a[2]))+'</p></div>';
-  $('apps').innerHTML='<h3 class="grp">'+esc(L(T('Autoria própria','Sole author')))+'</h3><div class="appgrid">'+apps.filter(a=>!a[3]).map(card).join('')+'</div><h3 class="grp">'+esc(L(coau))+'</h3><div class="appgrid">'+apps.filter(a=>a[3]).map(card).join('')+'</div>';
+  const own=apps.filter(a=>!a[3]),co=apps.filter(a=>a[3]),gc=n=>n>5?Math.ceil(n/2):n;
+  $('apps').innerHTML='<h3 class="grp">'+esc(L(T('Autoria própria','Sole author')))+'</h3><div class="appgrid" style="--cols:'+gc(own.length)+'">'+own.map(card).join('')+'</div><h3 class="grp">'+esc(L(coau))+'</h3><div class="appgrid" style="--cols:'+gc(co.length)+'">'+co.map(card).join('')+'</div>';
   const tl=a=>a.map(e=>'<li><time>'+esc(L(e[0]))+'</time><span>'+esc(L(e[1]))+'</span></li>').join('');
   $('edu').innerHTML=tl(edu);$('exp').innerHTML=tl(exp);
   drawLoop();calc();drawLab();
@@ -729,12 +739,49 @@ const cispr=(f,av)=>{if(f<1.5e5)return av?NaN:(f<5e4?110:90-10*Math.log10(f/5e4)
 const LIMC='#d62f1f';
 const LIMQP=[[9e3,110],[5e4,110],[5e4,90],[1.5e5,80],[1.5e5,66],[5e5,56],[5e6,56],[5e6,60],[3e7,60]],LIMAV=[[1.5e5,56],[5e5,46],[5e6,46],[5e6,50],[3e7,50]];
 const sinc=x=>x===0?1:Math.sin(x)/x;
+/* ---------- input filters: ABCD insertion loss in 50 ohm / 50 ohm ---------- */
+const FIL={none:[],c:['C'],lc:['L','C'],pi:['C','L','C'],pib:['C','LL','C'],t:['L','C','L'],pi2:['C','L','C','L','C']};
+const FILN={none:T('Sem filtro','No filter'),c:T('C (só capacitor X)','C (X capacitor only)'),lc:'LC',pi:'π (C-L-C)',pib:T('π balanceado (L na fase e no neutro)','Balanced π (L in line and neutral)'),t:'T (L-C-L)',pi2:T('π duplo (C-L-C-L-C)','Double π (C-L-C-L-C)')};
+function buildFil(){const s=$('eTop');if(s.dataset.lang===lang)return;const v=s.value||'none';s.innerHTML=Object.keys(FIL).map(k=>'<option value="'+k+'">'+esc(L(FILN[k]))+'</option>').join('');s.value=v;s.dataset.lang=lang}
+const cx={a:(p,q)=>[p[0]+q[0],p[1]+q[1]],m:(p,q)=>[p[0]*q[0]-p[1]*q[1],p[0]*q[1]+p[1]*q[0]],d:(p,q)=>{const k=q[0]*q[0]+q[1]*q[1];return[(p[0]*q[0]+p[1]*q[1])/k,(p[1]*q[0]-p[0]*q[1])/k]},s:(p,k)=>[p[0]*k,p[1]*k]};
+function filIL(top,f,Lv,Cv,par){
+  const w=2*Math.PI*f,one=[1,0],R0=50;
+  const zL=()=>{const y=cx.a(cx.d(one,[0,w*Lv]),[0,par?w*15e-12:0]);return cx.d(one,y)};
+  const zC=()=>[par?0.02:0,(par?w*10e-9:0)-1/(w*Cv)];
+  let M=[one,[0,0],[0,0],one];
+  const mul=(P,Q)=>[cx.a(cx.m(P[0],Q[0]),cx.m(P[1],Q[2])),cx.a(cx.m(P[0],Q[1]),cx.m(P[1],Q[3])),cx.a(cx.m(P[2],Q[0]),cx.m(P[3],Q[2])),cx.a(cx.m(P[2],Q[1]),cx.m(P[3],Q[3]))];
+  FIL[top].forEach(e=>{const E=e==='C'?[one,[0,0],cx.d(one,zC()),one]:[one,e==='LL'?cx.s(zL(),2):zL(),[0,0],one];M=mul(M,E)});
+  const num=cx.a(cx.a(cx.s(M[0],R0),M[1]),cx.a(cx.s(M[2],R0*R0),cx.s(M[3],R0)));
+  return 20*Math.log10(Math.hypot(num[0],num[1])/(2*R0));
+}
+function filInfo(top,lc,par,ok){
+  drawSch(FIL[top]);
+  const n=$('eTopNote');
+  if(top==='none'){n.textContent=L(T('Escolha um filtro para ver a atenuação no espectro.','Pick a filter to see its attenuation on the spectrum.'));return}
+  if(!ok){n.textContent=L(T('Informe L e C válidos na demonstração acima.','Enter valid L and C in the demo above.'));return}
+  const il=f=>dec(filIL(top,f,lc.L,lc.C,par).toFixed(1))+' dB';
+  n.textContent=L(T('L = '+eng(lc.L,'H')+' e C = '+eng(lc.C,'F')+' da demonstração. Perda de inserção: '+il(1.5e5)+' em 150 kHz, '+il(1e6)+' em 1 MHz e '+il(1e7)+' em 10 MHz.','L = '+eng(lc.L,'H')+' and C = '+eng(lc.C,'F')+' from the demo. Insertion loss: '+il(1.5e5)+' at 150 kHz, '+il(1e6)+' at 1 MHz and '+il(1e7)+' at 10 MHz.'));
+}
+function drawSch(seq){
+  const x0=24,x1=296,yT=20,yB=64,yM=(yT+yB)/2,n=seq.length,sl=i=>x0+(i+1)*(x1-x0)/(n+1);
+  const coil=(x,y)=>{let d=' H'+(x-14).toFixed(1);for(let k=0;k<4;k++)d+=' a3.5,3.5 0 0 1 7,0';return d};
+  let top='M'+x0+','+yT,bot='M'+x0+','+yB,el='';
+  seq.forEach((e,i)=>{const x=sl(i);
+    if(e==='L'||e==='LL'){top+=coil(x,yT);if(e==='LL')bot+=coil(x,yB)}
+    else{el+='<path d="M'+x+','+yT+' V'+(yM-4)+' M'+(x-9)+','+(yM-4)+' H'+(x+9)+' M'+(x-9)+','+(yM+4)+' H'+(x+9)+' M'+x+','+(yM+4)+' V'+yB+'" stroke="var(--cu)"/><circle cx="'+x+'" cy="'+yT+'" r="2.4" fill="var(--ink)"/><circle cx="'+x+'" cy="'+yB+'" r="2.4" fill="var(--ink)"/>'}});
+  top+=' H'+x1;bot+=' H'+x1;
+  const coils=seq.map((e,i)=>e==='L'||e==='LL'?'<path d="M'+(sl(i)-14)+','+yT+coil(sl(i),yT).replace(/^ H[^ ]+/,'')+'" stroke="var(--cu)"/>'+(e==='LL'?'<path d="M'+(sl(i)-14)+','+yB+coil(sl(i),yB).replace(/^ H[^ ]+/,'')+'" stroke="var(--cu)"/>':''):'').join('');
+  const term=x=>'<circle cx="'+x+'" cy="'+yT+'" r="3.2" fill="var(--bg)" stroke="var(--ink)"/><circle cx="'+x+'" cy="'+yB+'" r="3.2" fill="var(--bg)" stroke="var(--ink)"/>';
+  $('eSch').innerHTML=AX+'<g fill="none" stroke-width="2" stroke-linecap="round"><path d="'+top+'" stroke="var(--ink)"/><path d="'+bot+'" stroke="var(--ink)"/>'+el+coils+'</g>'+term(x0)+term(x1)+
+   '<text x="'+x0+'" y="10" text-anchor="middle" class="ax">'+esc(L(T('ruído','noise')))+'</text><text x="'+x1+'" y="10" text-anchor="middle" class="ax">LISN</text>'+(n?'':'<text x="160" y="'+(yM+4)+'" text-anchor="middle" class="ax">'+esc(L(T('sem filtro','no filter')))+'</text>');
+}
 function drawEMI(){
-  const fsw=nv('eF')*1e3,D=nv('eD'),tr=nv('eTr')*1e-9,A=nv('eA'),fil=$('eFil').checked;
+  buildFil();const fsw=nv('eF')*1e3,D=nv('eD'),tr=nv('eTr')*1e-9,A=nv('eA'),top=$('eTop').value,par=$('ePar').checked;
   document.querySelectorAll('#fe .presets .btn').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.f*1e3===fsw)));
   if(!(fsw>0&&D>0&&D<1&&tr>0&&A>0)){['oEm','oEf','oEn'].forEach(i=>$(i).textContent='–');emiSvg.innerHTML='';return}
-  const T=1/fsw,lc=vals(),fc=1/(2*Math.PI*Math.sqrt(lc.L*lc.C)),okF=fil&&lc.L>0&&lc.C>0&&lc.z>0;
-  const lvl=f=>{const n=f/fsw,c=2*A*D*Math.abs(sinc(n*Math.PI*D))*Math.abs(sinc(n*Math.PI*tr/T));let d=20*Math.log10(Math.max(c,1e-12)/Math.SQRT2/1e-6);if(okF)d+=HdB(f,fc,lc.z);return d};
+  const T=1/fsw,lc=vals(),okF=top!=='none'&&lc.L>0&&lc.C>0,IL=f=>okF?filIL(top,f,lc.L,lc.C,par):0;
+  filInfo(top,lc,par,okF);
+  const lvl=f=>{const n=f/fsw,c=2*A*D*Math.abs(sinc(n*Math.PI*D))*Math.abs(sinc(n*Math.PI*tr/T));return 20*Math.log10(Math.max(c,1e-12)/Math.SQRT2/1e-6)-IL(f)};
   const W=emiSvg.clientWidth,H=emiSvg.clientHeight;
   const f0=9e3,f1=3e7,y0=130,y1=0,ml=44,mr=16,mt=14,mb=34;
   const X=logX(f0,f1,ml,W-mr),Y=d=>mt+(y0-Math.max(y1,Math.min(y0,d)))/(y0-y1)*(H-mt-mb);
@@ -747,7 +794,7 @@ function drawEMI(){
   [1e4,1e5,1e6,1e7].forEach(f=>{s+='<line x1="'+X(f)+'" x2="'+X(f)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--line)"/><text x="'+X(f)+'" y="'+(H-mb+18)+'" text-anchor="middle" class="ax">'+fL(f)+'Hz</text>'});
   s+=(W>=520?'<text x="'+(W-mr)+'" y="'+(H-mb+18)+'" text-anchor="end" class="ax">30M</text>':'')+'<text x="'+(ml-6)+'" y="'+(mt-2)+'" text-anchor="end" class="ax">dBµV</text>';
   s+='<path d="'+ok+'" stroke="var(--cu)" stroke-width="1.6"/><path d="'+bad+'" stroke="var(--ink)" stroke-width="1.6" opacity=".8"/>';
-  const env=[];for(let i=0;i<=160;i++){const f=f0*(f1/f0)**(i/160);let d=20*Math.log10(2*A*D/Math.SQRT2/1e-6);const k1=fsw/(Math.PI*D),k2=1/(Math.PI*tr);if(f>k1)d-=20*Math.log10(f/k1);if(f>k2)d-=20*Math.log10(f/k2);if(okF)d+=HdB(f,fc,lc.z);env.push((i?'L':'M')+X(f).toFixed(1)+','+Y(d).toFixed(1))}
+  const env=[];for(let i=0;i<=160;i++){const f=f0*(f1/f0)**(i/160);let d=20*Math.log10(2*A*D/Math.SQRT2/1e-6);const k1=fsw/(Math.PI*D),k2=1/(Math.PI*tr);if(f>k1)d-=20*Math.log10(f/k1);if(f>k2)d-=20*Math.log10(f/k2);d-=IL(f);env.push((i?'L':'M')+X(f).toFixed(1)+','+Y(d).toFixed(1))}
   s+='<path d="'+env.join('')+'" fill="none" stroke="var(--ink)" stroke-dasharray="5 4" opacity=".55"/>';
   const lim=av=>(av?LIMAV:LIMQP).map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join('');
   s+='<path d="'+lim(false)+'" fill="none" stroke="'+LIMC+'" stroke-width="2.2"/><path d="'+lim(true)+'" fill="none" stroke="'+LIMC+'" stroke-width="2" stroke-dasharray="7 4"/>';
@@ -757,7 +804,7 @@ function drawEMI(){
   $('oEf').textContent=isFinite(worst)?eng(wf,'Hz'):'–';$('oEn').textContent=String(cnt*step);
 }
 const roE=new ResizeObserver(drawEMI);roE.observe(emiSvg);
-['eF','eD','eTr','eA','eFil','iL','iC','iZ'].forEach(id=>$(id).addEventListener('input',drawEMI));
+['eF','eD','eTr','eA','eTop','ePar','iL','iC'].forEach(id=>$(id).addEventListener('input',drawEMI));$('eTop').addEventListener('change',drawEMI);
 document.querySelectorAll('#fe .presets .btn').forEach(b=>b.addEventListener('click',()=>{$('eF').value=b.dataset.f;drawEMI()}));
 
 /* ---------- harmonics / THD ---------- */
