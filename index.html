@@ -28,10 +28,12 @@
 <meta name="twitter:title" content="Edelvan Chagas · Portfólio de engenharia eletrônica">
 <meta name="twitter:description" content="Físico e engenheiro de projetos eletrônicos: simulação de circuitos (CAE), drivers de LED e EMC conduzida, com estudos de caso e demonstrações interativas.">
 <meta name="twitter:image" content="https://edscience-dev.github.io/img/og-card.png">
-<meta name="claude:search" content="Bilingual (Portuguese/English) engineering portfolio for an electronics project engineer in circuit simulation (CAE), LED drivers and conducted EMI. Shows a co-simulation loop, anonymised case studies, in-house software, and a tabbed interactive lab (LC filter Bode plot, EMI harmonic spectrum against CISPR 15, THD and power factor, IEEE 1789 flicker, control-loop Bode, flyback and buck loss budget, LED junction temperature chain, TM-21 lumen-maintenance projection, SDCM against IEC 60081 and ANSI C78.377 with a driver colour budget) plus DC-DC converter sizing for buck, boost, inverting buck-boost and flyback in constant-voltage or constant-current mode, with shareable links, SPICE models of real components and a flyback transformer winding view. PCB-styled, light and dark themes.">
+<meta name="claude:search" content="Bilingual (Portuguese/English) engineering portfolio for an electronics project engineer in circuit simulation (CAE), LED drivers and conducted EMI. Shows a co-simulation loop, anonymised case studies, in-house software, and a tabbed interactive lab (LC filter Bode plot, EMI harmonic spectrum against CISPR 15, THD and power factor, IEEE 1789 flicker, control-loop Bode, flyback and buck loss budget, LED junction temperature chain, TM-21 lumen-maintenance projection, SDCM against IEC 60081 and ANSI C78.377 with a driver colour budget, LED-current tolerance Monte Carlo, electrolytic capacitor life) plus DC-DC converter sizing for buck, boost, inverting buck-boost and flyback in constant-voltage or constant-current mode with LTspice netlist export, with shareable links, SPICE models of real components and a flyback transformer winding view. PCB-styled, light and dark themes.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://edscience-dev.github.io/#person","name":"Edelvan Chagas","url":"https://edscience-dev.github.io/","jobTitle":"Engenheiro de projetos eletrônicos — simulação de circuitos (CAE) e drivers LED","description":"Físico e engenheiro de projetos eletrônicos: simulação de circuitos (CAE), drivers de LED e EMC conduzida.","email":"mailto:edelvan.chagas@outlook.com","address":{"@type":"PostalAddress","addressRegion":"RS","addressCountry":"BR"},"sameAs":["https://www.linkedin.com/in/edelvan-chagas/","https://github.com/EdScience-dev"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universidade Federal do Rio Grande do Sul (UFRGS)"},{"@type":"CollegeOrUniversity","name":"Universidade Luterana do Brasil (ULBRA)"},{"@type":"CollegeOrUniversity","name":"Anhanguera"},{"@type":"EducationalOrganization","name":"SENAI"},{"@type":"EducationalOrganization","name":"Escola Mesquita"}],"knowsAbout":["Simulação de circuitos","LTspice","Modelagem SPICE","Drivers de LED","Conversores CC-CC","Flyback","Compatibilidade eletromagnética (EMC)","Emissão conduzida","CISPR 15","IEC 61000-3-2","IEEE 1789","LM-80","TM-21","SDCM","Sistemas embarcados","Python","Física"],"knowsLanguage":["pt-BR","en"]},{"@type":"WebSite","@id":"https://edscience-dev.github.io/#site","url":"https://edscience-dev.github.io/","name":"EdScience · Edelvan Chagas","inLanguage":["pt-BR","en"],"author":{"@id":"https://edscience-dev.github.io/#person"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Source+Sans+3:wght@400;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Source+Sans+3:wght@400;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap"></noscript>
 <style>
 /* VOICE work portfolio for engineers, recruiters and academics: precise, dense, calm
    IDEA a printed circuit board: soldermask fields, copper traces, silkscreen labels
@@ -360,6 +362,9 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 .ptab.ctab td{white-space:nowrap;vertical-align:middle}
 .ptab.ctab td:first-child{font-family:inherit;font-weight:600}
 .ptab.ctab td:nth-child(3){color:var(--cu2);font-weight:600}
+.netw{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0 4px}
+.netw .btn{font-size:14px;padding:8px 12px;background:var(--bg)}
+.netw .btn[hidden]{display:none}
 .chart.sdc{min-height:500px}
 .frm .sdh{grid-column:1 / -1;margin:8px 0 6px;padding-top:12px;border-top:1px solid var(--line);font-weight:600;color:var(--ink);font-size:15px}
 .sbt{position:relative;display:flex;height:22px;border:1px solid var(--line);border-radius:4px;background:var(--bg);margin:6px 0 8px}
@@ -371,6 +376,9 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 .sbl i.lm{width:3px;height:14px;background:var(--ink);border-radius:0}
 .sbl .sbn{font-size:13px}
 @media(max-width:600px){.chart.sdc{min-height:360px}}
+.chart.mch{min-height:320px}
+.chart.ecc{min-height:340px}
+@media(max-width:600px){.chart.mch{min-height:280px}.chart.ecc{min-height:300px}}
 </style>
 </head>
 <body>
@@ -438,8 +446,8 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 
 <section class="band alt" id="lab"><div class="wrap">
 <h2><span class="pt">Laboratório interativo</span><span class="en">Interactive lab</span></h2>
-<p class="lead"><span class="pt">Dez calculadoras com os modelos que uso nos projetos: dimensionamento de conversores, filtros e EMI, qualidade de energia, controle, perdas, térmica, vida útil e cor do LED. Cada aba guarda a própria configuração, e o botão Copiar link gera um endereço que abre a aba exatamente como está.</span><span class="en">Ten calculators built on the models I use in projects: converter sizing, filters and EMI, power quality, control, losses, thermal, LED lifetime and colour. Each tab keeps its own settings, and Copy link produces an address that opens the tab exactly as it is.</span></p>
-<div class="tabs" id="labtabs" role="tablist" aria-label="Laboratórios / Labs"><button class="tab" type="button" role="tab" id="tb-conv" aria-controls="conv" aria-selected="true" tabindex="0"><span class="pt">Dimensionamento</span><span class="en">Converter sizing</span></button><button class="tab" type="button" role="tab" id="tb-demo" aria-controls="demo" aria-selected="false" tabindex="-1"><span class="pt">Filtro LC</span><span class="en">LC filter</span></button><button class="tab" type="button" role="tab" id="tb-emi" aria-controls="emi" aria-selected="false" tabindex="-1"><span class="pt">EMI conduzida</span><span class="en">Conducted EMI</span></button><button class="tab" type="button" role="tab" id="tb-thd" aria-controls="thd" aria-selected="false" tabindex="-1"><span class="pt">THD e FP</span><span class="en">THD and PF</span></button><button class="tab" type="button" role="tab" id="tb-flicker" aria-controls="flicker" aria-selected="false" tabindex="-1"><span class="pt">Flicker</span><span class="en">Flicker</span></button><button class="tab" type="button" role="tab" id="tb-malha" aria-controls="malha" aria-selected="false" tabindex="-1"><span class="pt">Malha de controle</span><span class="en">Control loop</span></button><button class="tab" type="button" role="tab" id="tb-perdas" aria-controls="perdas" aria-selected="false" tabindex="-1"><span class="pt">Perdas</span><span class="en">Losses</span></button><button class="tab" type="button" role="tab" id="tb-tj" aria-controls="tj" aria-selected="false" tabindex="-1"><span class="pt">Temperatura de junção</span><span class="en">Junction temperature</span></button><button class="tab" type="button" role="tab" id="tb-tm21" aria-controls="tm21" aria-selected="false" tabindex="-1"><span class="pt">Vida útil TM-21</span><span class="en">TM-21 lifetime</span></button><button class="tab" type="button" role="tab" id="tb-sdcm" aria-controls="sdcm" aria-selected="false" tabindex="-1"><span class="pt">Cor (SDCM)</span><span class="en">Colour (SDCM)</span></button></div>
+<p class="lead"><span class="pt">Doze calculadoras com os modelos que uso nos projetos: dimensionamento de conversores, filtros e EMI, qualidade de energia, controle, perdas, tolerâncias, térmica, vida útil (LED e eletrolítico) e cor do LED. Cada aba guarda a própria configuração, e o botão Copiar link gera um endereço que abre a aba exatamente como está.</span><span class="en">Twelve calculators built on the models I use in projects: converter sizing, filters and EMI, power quality, control, losses, tolerances, thermal, lifetime (LED and electrolytic) and LED colour. Each tab keeps its own settings, and Copy link produces an address that opens the tab exactly as it is.</span></p>
+<div class="tabs" id="labtabs" role="tablist" aria-label="Laboratórios / Labs"><button class="tab" type="button" role="tab" id="tb-conv" aria-controls="conv" aria-selected="true" tabindex="0"><span class="pt">Dimensionamento</span><span class="en">Converter sizing</span></button><button class="tab" type="button" role="tab" id="tb-demo" aria-controls="demo" aria-selected="false" tabindex="-1"><span class="pt">Filtro LC</span><span class="en">LC filter</span></button><button class="tab" type="button" role="tab" id="tb-emi" aria-controls="emi" aria-selected="false" tabindex="-1"><span class="pt">EMI conduzida</span><span class="en">Conducted EMI</span></button><button class="tab" type="button" role="tab" id="tb-thd" aria-controls="thd" aria-selected="false" tabindex="-1"><span class="pt">THD e FP</span><span class="en">THD and PF</span></button><button class="tab" type="button" role="tab" id="tb-flicker" aria-controls="flicker" aria-selected="false" tabindex="-1"><span class="pt">Flicker</span><span class="en">Flicker</span></button><button class="tab" type="button" role="tab" id="tb-malha" aria-controls="malha" aria-selected="false" tabindex="-1"><span class="pt">Malha de controle</span><span class="en">Control loop</span></button><button class="tab" type="button" role="tab" id="tb-perdas" aria-controls="perdas" aria-selected="false" tabindex="-1"><span class="pt">Perdas</span><span class="en">Losses</span></button><button class="tab" type="button" role="tab" id="tb-mc" aria-controls="mc" aria-selected="false" tabindex="-1"><span class="pt">Tolerâncias</span><span class="en">Tolerances</span></button><button class="tab" type="button" role="tab" id="tb-tj" aria-controls="tj" aria-selected="false" tabindex="-1"><span class="pt">Temperatura de junção</span><span class="en">Junction temperature</span></button><button class="tab" type="button" role="tab" id="tb-tm21" aria-controls="tm21" aria-selected="false" tabindex="-1"><span class="pt">Vida útil TM-21</span><span class="en">TM-21 lifetime</span></button><button class="tab" type="button" role="tab" id="tb-ecap" aria-controls="ecap" aria-selected="false" tabindex="-1"><span class="pt">Vida do eletrolítico</span><span class="en">Capacitor life</span></button><button class="tab" type="button" role="tab" id="tb-sdcm" aria-controls="sdcm" aria-selected="false" tabindex="-1"><span class="pt">Cor (SDCM)</span><span class="en">Colour (SDCM)</span></button></div>
 <div class="labp" id="conv" role="tabpanel" aria-labelledby="tb-conv">
 <div class="lhd"><h3 class="lt"><span class="pt">Dimensionamento de conversores CC-CC</span><span class="en">DC-DC converter sizing</span></h3><div class="shw"><button class="btn shr" type="button" data-lab="conv"><span class="pt">Copiar link</span><span class="en">Copy link</span></button><span class="shm" aria-live="polite"></span></div></div>
 <p class="lead"><span class="pt">As quatro topologias básicas, sem CI: escolha a topologia e o modo de controle, informe a entrada e a saída e veja o valor de cada componente, os esforços de tensão e corrente e as formas de onda. Cálculo ideal em modo de condução contínua (MCC), para o primeiro dimensionamento.</span><span class="en">The four basic topologies, without an IC: pick the topology and control mode, enter the input and output and get each component value, the voltage and current stresses and the waveforms. Ideal calculation in continuous conduction mode (CCM), for first-pass sizing.</span></p>
@@ -477,6 +485,8 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 <p class="bdv" id="oCv"></p>
 <figure class="csch"><svg id="cSch" viewBox="0 0 500 262" role="img"></svg><figcaption class="note" id="cCap"></figcaption></figure>
 <div id="cTab"></div>
+<div class="netw"><button class="btn" type="button" id="cNetDl"><span class="pt">Baixar netlist LTspice (.cir)</span><span class="en">Download LTspice netlist (.cir)</span></button><button class="btn" type="button" id="cNetCp"><span class="pt">Copiar netlist</span><span class="en">Copy netlist</span></button><span class="shm" id="cNetMsg" aria-live="polite"></span></div>
+<details class="cird"><summary><span class="pt">Ver o netlist (malha aberta, chave e diodos idealizados)</span><span class="en">View the netlist (open loop, idealised switch and diodes)</span></summary><pre class="sp tall" id="cNet"></pre></details>
 <p class="cehd"><span class="pt">Formas de onda no pior caso de ondulação (2 períodos)</span><span class="en">Waveforms at the worst-case ripple (2 periods)</span></p>
 <div class="fig chart cw" id="cwFig"><svg id="cwSvg"></svg></div>
 <div class="tjgo"><button class="btn" type="button" id="cGo"></button></div>
@@ -488,6 +498,7 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 <li><span class="pt"><b>Tabela:</b> valor calculado, sugestão comercial e o esforço que o componente precisa suportar em toda a faixa de entrada.</span><span class="en"><b>Table:</b> calculated value, commercial suggestion and the stress the part must withstand over the whole input range.</span></li>
 <li><span class="pt"><b>Formas de onda:</b> em cima, a tensão na chave; embaixo, a corrente no indutor (no flyback, a magnetizante referida ao primário), com pico, média e vale.</span><span class="en"><b>Waveforms:</b> top, the switch voltage; bottom, the inductor current (in the flyback, the magnetising current referred to the primary), with peak, average and valley.</span></li>
 <li><span class="pt"><b>CV × CC:</b> em tensão constante a saída alimenta uma carga qualquer; em corrente constante alimenta uma string de LEDs e regula pela queda em R<sub>s</sub>.</span><span class="en"><b>CV vs CC:</b> in constant voltage the output feeds any load; in constant current it feeds an LED string and regulates on the drop across R<sub>s</sub>.</span></li>
+<li><span class="pt"><b>Netlist:</b> o mesmo circuito pronto para o LTspice, em malha aberta com D fixo, com .meas da tensão de saída e da corrente no indutor para conferir o cálculo por simulação.</span><span class="en"><b>Netlist:</b> the same circuit ready for LTspice, in open loop with fixed D, with .meas of the output voltage and inductor current to check the calculation by simulation.</span></li>
 </ul>
 </div>
 </div>
@@ -713,6 +724,52 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 </div>
 </div>
 
+<div class="labp" id="mc" role="tabpanel" aria-labelledby="tb-mc" hidden>
+<div class="lhd"><h3 class="lt"><span class="pt">Tolerâncias da corrente do LED: pior caso e Monte Carlo</span><span class="en">LED current tolerances: worst case and Monte Carlo</span></h3><div class="shw"><button class="btn shr" type="button" data-lab="mc"><span class="pt">Copiar link</span><span class="en">Copy link</span></button><span class="shm" aria-live="polite"></span></div></div>
+<p class="lead"><span class="pt">Num driver de corrente constante, I<sub>LED</sub> = (V<sub>ref</sub> + V<sub>off</sub>)/R<sub>s</sub>. A aba sorteia 10 000 drivers com as tolerâncias de cada parâmetro, compara com o pior caso e mostra quanto da produção fica dentro da especificação.</span><span class="en">In a constant-current driver, I<sub>LED</sub> = (V<sub>ref</sub> + V<sub>off</sub>)/R<sub>s</sub>. The tab draws 10,000 drivers with each parameter's tolerance, compares them with the worst case and shows how much of the production stays within specification.</span></p>
+<div class="calc ex" style="margin-top:18px">
+<form class="frm two" id="fmc" onsubmit="return false">
+<div class="fld"><label for="mI">I<sub>LED</sub> <span class="pt">nominal</span><span class="en">nominal</span></label><div class="in"><input id="mI" type="number" min="0.001" step="any" value="0.7"><span class="u">A</span></div></div>
+<div class="fld"><label for="mV">V<sub>ref</sub></label><div class="in"><input id="mV" type="number" min="0.01" step="any" value="0.2"><span class="u">V</span></div></div>
+<div class="fld"><label for="mTv"><span class="pt">Tolerância de V<sub>ref</sub></span><span class="en">V<sub>ref</sub> tolerance</span></label><div class="in"><input id="mTv" type="number" min="0" step="any" value="2"><span class="u">± %</span></div></div>
+<div class="fld"><label for="mTr"><span class="pt">Tolerância de R<sub>s</sub></span><span class="en">R<sub>s</sub> tolerance</span></label><div class="in"><input id="mTr" type="number" min="0" step="any" value="1"><span class="u">± %</span></div></div>
+<div class="fld"><label for="mOf"><span class="pt">Offset do comparador</span><span class="en">Comparator offset</span></label><div class="in"><input id="mOf" type="number" min="0" step="any" value="3"><span class="u">± mV</span></div></div>
+<div class="fld"><label for="mTc">TC <span class="pt">de</span><span class="en">of</span> R<sub>s</sub></label><div class="in"><input id="mTc" type="number" step="any" value="100"><span class="u">ppm/°C</span></div></div>
+<div class="fld"><label for="mDt"><span class="pt">Aquecimento de R<sub>s</sub></span><span class="en">R<sub>s</sub> temperature rise</span></label><div class="in"><input id="mDt" type="number" step="any" value="40"><span class="u">°C</span></div></div>
+<div class="fld"><label for="mSp"><span class="pt">Especificação</span><span class="en">Specification</span></label><div class="in"><input id="mSp" type="number" min="0.1" step="any" value="5"><span class="u">± %</span></div></div>
+<div class="fld wide"><label for="mDi"><span class="pt">Distribuição das tolerâncias</span><span class="en">Tolerance distribution</span></label><div class="in"><select id="mDi"></select></div></div>
+<p class="note fnote"><span class="pt">Valores típicos de exemplo; use os do datasheet do CI e do resistor. A deriva de R<sub>s</sub> com a temperatura entra como deslocamento sistemático (TC × ΔT).</span><span class="en">Typical example values; use those from the IC and resistor datasheets. The R<sub>s</sub> temperature drift enters as a systematic shift (TC × ΔT).</span></p>
+<button class="btn rst2" type="button" data-lab="mc"><span class="pt">Restaurar valores</span><span class="en">Reset values</span></button>
+</form>
+<div>
+<div class="res q" id="mRes"></div>
+<p class="bdv" id="oMv"></p>
+<div class="lgd"><span><i class="sw" style="background:color-mix(in srgb,var(--cu) 55%,transparent);border:1px solid var(--cu)"></i><span class="pt">10 000 drivers sorteados</span><span class="en">10,000 drawn drivers</span></span><span><i class="ln" style="border-top-color:#d62f1f"></i><span class="pt">especificação</span><span class="en">specification</span></span><span><i class="ln dash" style="border-top-color:var(--ink)"></i><span class="pt">pior caso</span><span class="en">worst case</span></span></div>
+<div class="fig chart mch" id="mFig"><svg id="mSvg"></svg></div>
+<p class="cehd"><span class="pt">Quem pesa na variação (participação na variância)</span><span class="en">What drives the spread (share of variance)</span></p>
+<div id="mBars"></div>
+<div class="tjgo"><button class="btn" type="button" id="mGo"></button></div>
+<p class="note" style="margin-top:8px"><span class="pt">R<sub>s</sub> nominal = V<sub>ref</sub>/I<sub>LED</sub>. Pior caso: todos os parâmetros nos extremos no sentido desfavorável, somados à deriva térmica. Monte Carlo: 10 000 amostras com semente fixa; na distribuição normal a tolerância vale 3σ, na uniforme é o limite da faixa. Cpk = mín(LSE − μ, μ − LIE)/(3σ). Participação na variância pelas sensibilidades relativas: ∂I/I = ∂V<sub>ref</sub>/V<sub>ref</sub> + ∂V<sub>off</sub>/V<sub>ref</sub> − ∂R<sub>s</sub>/R<sub>s</sub>.</span><span class="en">Nominal R<sub>s</sub> = V<sub>ref</sub>/I<sub>LED</sub>. Worst case: every parameter at its unfavourable extreme, plus the thermal drift. Monte Carlo: 10,000 samples with a fixed seed; with the normal distribution the tolerance is 3σ, with the uniform one it is the range limit. Cpk = min(USL − μ, μ − LSL)/(3σ). Share of variance from relative sensitivities: ∂I/I = ∂V<sub>ref</sub>/V<sub>ref</sub> + ∂V<sub>off</sub>/V<sub>ref</sub> − ∂R<sub>s</sub>/R<sub>s</sub>.</span></p>
+<div class="expl rd">
+<h3><span class="pt">Como ler</span><span class="en">How to read it</span></h3>
+<ul>
+<li><span class="pt"><b>Histograma:</b> a corrente dos 10 000 drivers sorteados. As linhas vermelhas são a especificação e as tracejadas, o pior caso.</span><span class="en"><b>Histogram:</b> the current of the 10,000 drawn drivers. Red lines are the specification and dashed ones, the worst case.</span></li>
+<li><span class="pt"><b>Pior caso × estatística:</b> o pior caso supõe tudo no extremo ao mesmo tempo, o que quase nunca acontece; o Monte Carlo mostra a distribuição esperada da produção.</span><span class="en"><b>Worst case vs statistics:</b> the worst case assumes everything at its extreme at once, which almost never happens; Monte Carlo shows the expected production spread.</span></li>
+<li><span class="pt"><b>Barras:</b> quem domina a variância é onde vale gastar dinheiro: um resistor de 0,5 % só ajuda se R<sub>s</sub> pesar.</span><span class="en"><b>Bars:</b> whatever dominates the variance is where money is worth spending: a 0.5 % resistor only helps if R<sub>s</sub> matters.</span></li>
+</ul>
+</div>
+</div>
+<div class="expl ap">
+<h3><span class="pt">Aplicação</span><span class="en">Application</span></h3>
+<ul>
+<li><span class="pt">É o critério "Tolerâncias" do Design Review: a mesma análise roda no LTspice com Monte Carlo e pior caso, com a tolerância de cada componente e a dispersão dos parâmetros do CI.</span><span class="en">It is the "Tolerances" criterion of the design review: the same analysis runs in LTspice with Monte Carlo and worst case, using each part's tolerance and the spread of the IC parameters.</span></li>
+<li><span class="pt">A tolerância da corrente entra no orçamento de cor (aba SDCM) e na variação de fluxo entre luminárias da mesma instalação.</span><span class="en">The current tolerance feeds the colour budget (SDCM tab) and the flux variation between luminaires in the same installation.</span></li>
+<li><span class="pt">Com V<sub>ref</sub> baixo, o offset do comparador pesa mais: é o compromisso entre perda no resistor sensor (aba Perdas) e precisão.</span><span class="en">With a low V<sub>ref</sub>, the comparator offset matters more: it is the trade-off between sense-resistor loss (Losses tab) and accuracy.</span></li>
+<li><span class="pt"><b>Experimente:</b> baixe V<sub>ref</sub> para 0,1 V e veja o offset dominar; depois troque para distribuição uniforme e compare o rendimento.</span><span class="en"><b>Try it:</b> lower V<sub>ref</sub> to 0.1 V and watch the offset take over; then switch to the uniform distribution and compare the yield.</span></li>
+</ul>
+</div>
+</div>
+</div>
 <div class="labp" id="tj" role="tabpanel" aria-labelledby="tb-tj" hidden>
 <div class="lhd"><h3 class="lt"><span class="pt">Temperatura de junção do LED</span><span class="en">LED junction temperature</span></h3><div class="shw"><button class="btn shr" type="button" data-lab="tj"><span class="pt">Copiar link</span><span class="en">Copy link</span></button><span class="shm" aria-live="polite"></span></div></div>
 <p class="lead"><span class="pt">Cadeia de resistências térmicas da junção ao ar, como um circuito: calor no lugar de corrente e temperatura no lugar de tensão. Dá T<sub>j</sub>, a temperatura no ponto de solda (T<sub>s</sub>) e a queda de fluxo. Valores típicos aproximados.</span><span class="en">Chain of thermal resistances from junction to air, treated as a circuit: heat in place of current and temperature in place of voltage. It gives T<sub>j</sub>, the solder-point temperature (T<sub>s</sub>) and the flux drop. Approximate typical values.</span></p>
@@ -792,6 +849,51 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 <li><span class="pt">A T<sub>s</sub> vem da medição ou do modelo térmico: poucos graus a menos no ponto de solda podem valer dezenas de milhares de horas.</span><span class="en">T<sub>s</sub> comes from measurement or from the thermal model: a few degrees less at the solder point can be worth tens of thousands of hours.</span></li>
 <li><span class="pt">A calculadora TM-21 que desenvolvi em coautoria faz esse cálculo a partir dos PDFs LM-80; aqui os dados são sintéticos.</span><span class="en">The TM-21 calculator I co-developed does this from LM-80 PDF reports; here the data are synthetic.</span></li>
 <li><span class="pt"><b>Experimente:</b> com o conjunto A, encurte o ensaio para 6 000 h e veja o limite declarável cair para 36 000 h; depois escolha o conjunto C e suba T<sub>s</sub> para 95 °C.</span><span class="en"><b>Try it:</b> with set A, shorten the test to 6,000 h and watch the claimable limit drop to 36,000 h; then pick set C and raise T<sub>s</sub> to 95 °C.</span></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="labp" id="ecap" role="tabpanel" aria-labelledby="tb-ecap" hidden>
+<div class="lhd"><h3 class="lt"><span class="pt">Vida útil do capacitor eletrolítico</span><span class="en">Electrolytic capacitor lifetime</span></h3><div class="shw"><button class="btn shr" type="button" data-lab="ecap"><span class="pt">Copiar link</span><span class="en">Copy link</span></button><span class="shm" aria-live="polite"></span></div></div>
+<p class="lead"><span class="pt">Estimativa pela regra dos 10 °C (a vida dobra a cada 10 °C a menos no núcleo), com o aquecimento causado pela corrente de ripple, e comparação com a vida do LED. Em muitos drivers, é o eletrolítico que limita a vida da luminária.</span><span class="en">Estimate by the 10 °C rule (life doubles for every 10 °C less at the core), with the heating caused by ripple current, compared with the LED lifetime. In many drivers it is the electrolytic that limits the luminaire life.</span></p>
+<div class="calc ex" style="margin-top:18px">
+<form class="frm two" id="fec" onsubmit="return false">
+<div class="fld"><label for="eL0"><span class="pt">Vida nominal L<sub>0</sub></span><span class="en">Rated life L<sub>0</sub></span></label><div class="in"><input id="eL0" type="number" min="100" step="any" value="10000"><span class="u">h</span></div></div>
+<div class="fld"><label for="eT0"><span class="pt">a T<sub>0</sub></span><span class="en">at T<sub>0</sub></span></label><div class="in"><input id="eT0" type="number" min="40" max="150" step="any" value="105"><span class="u">°C</span></div></div>
+<div class="fld"><label for="eTa"><span class="pt">Ambiente no capacitor</span><span class="en">Ambient at the capacitor</span></label><div class="in"><input id="eTa" type="number" min="-20" max="150" step="any" value="85"><span class="u">°C</span></div></div>
+<div class="fld"><label for="eHd"><span class="pt">Uso por dia</span><span class="en">Use per day</span></label><div class="in"><input id="eHd" type="number" min="1" max="24" step="any" value="12"><span class="u">h</span></div></div>
+<div class="fld"><label for="eIr"><span class="pt">Ripple aplicado</span><span class="en">Applied ripple</span></label><div class="in"><input id="eIr" type="number" min="0" step="any" value="0.6"><span class="u">A<sub>rms</sub></span></div></div>
+<div class="fld"><label for="eIn"><span class="pt">Ripple nominal</span><span class="en">Rated ripple</span></label><div class="in"><input id="eIn" type="number" min="0.001" step="any" value="1"><span class="u">A<sub>rms</sub></span></div></div>
+<div class="fld"><label for="eKf"><span class="pt">Fator de frequência</span><span class="en">Frequency factor</span></label><div class="in"><input id="eKf" type="number" min="0.1" step="any" value="1"><span class="u">×</span></div></div>
+<div class="fld"><label for="eD0">ΔT<sub>0</sub> <span class="pt">no ripple nominal</span><span class="en">at rated ripple</span></label><div class="in"><input id="eD0" type="number" min="0" step="any" value="5"><span class="u">°C</span></div></div>
+<div class="fld wide"><label for="eK"><span class="pt">Termo do ripple</span><span class="en">Ripple term</span></label><div class="in"><select id="eK"></select></div></div>
+<div class="fld wide"><label for="eLed">L70 <span class="pt">do LED, para comparar</span><span class="en">of the LED, to compare</span></label><div class="in"><input id="eLed" type="number" min="0" step="any" value="50000"><span class="u">h</span></div></div>
+<p class="note fnote"><span class="pt">Ripple nominal e ΔT<sub>0</sub> do datasheet; o fator de frequência corrige o ripple nominal para a frequência de operação (por exemplo, nominal em 120 Hz e operação em 100 kHz).</span><span class="en">Rated ripple and ΔT<sub>0</sub> from the datasheet; the frequency factor corrects the rated ripple to the operating frequency (for example, rated at 120 Hz and operating at 100 kHz).</span></p>
+<button class="btn rst2" type="button" data-lab="ecap"><span class="pt">Restaurar valores</span><span class="en">Reset values</span></button>
+</form>
+<div>
+<div class="res q" id="eRes"></div>
+<p class="bdv" id="oEv"></p>
+<div class="lgd"><span><i class="ln cu"></i><span class="pt">com o ripple aplicado</span><span class="en">with the applied ripple</span></span><span><i class="ln dash" style="border-top-color:var(--mute)"></i><span class="pt">sem ripple</span><span class="en">no ripple</span></span><span><i class="ln" style="border-top-color:var(--c1)"></i>L70 <span class="pt">do LED</span><span class="en">of the LED</span></span><span><i class="pt0"></i><span class="pt">ponto de operação</span><span class="en">operating point</span></span></div>
+<div class="fig chart ecc" id="ecFig"><svg id="ecSvg"></svg></div>
+<div class="tjgo"><button class="btn" type="button" id="eGo"></button></div>
+<p class="note" style="margin-top:8px"><span class="pt">T<sub>núcleo</sub> = T<sub>a</sub> + ΔT<sub>0</sub>·(I<sub>ripple</sub>/(I<sub>nominal</sub>·fator))². L = L<sub>0</sub>·2<sup>(T<sub>0</sub> − T<sub>a</sub>)/10</sup>·2<sup>−ΔT/K</sup>, com K = 10 (ripple tratado como temperatura) ou K = 5 (forma usada por alguns fabricantes, mais conservadora). Não inclui o efeito da tensão aplicada. Muitos fabricantes não garantem extrapolações além de cerca de 15 anos, pela secagem do eletrólito e o envelhecimento da vedação.</span><span class="en">T<sub>core</sub> = T<sub>a</sub> + ΔT<sub>0</sub>·(I<sub>ripple</sub>/(I<sub>rated</sub>·factor))². L = L<sub>0</sub>·2<sup>(T<sub>0</sub> − T<sub>a</sub>)/10</sup>·2<sup>−ΔT/K</sup>, with K = 10 (ripple treated as temperature) or K = 5 (the form some manufacturers use, more conservative). The applied-voltage effect is not included. Many manufacturers do not warrant extrapolations beyond about 15 years, because of electrolyte dry-out and seal ageing.</span></p>
+<div class="expl rd">
+<h3><span class="pt">Como ler</span><span class="en">How to read it</span></h3>
+<ul>
+<li><span class="pt"><b>Curva cheia:</b> vida estimada em função da temperatura ambiente no capacitor, com o ripple aplicado; a tracejada é sem ripple. A escala vertical é logarítmica.</span><span class="en"><b>Solid curve:</b> estimated life versus ambient temperature at the capacitor, with the applied ripple; the dashed one is without ripple. The vertical scale is logarithmic.</span></li>
+<li><span class="pt"><b>Linha azul:</b> L70 do LED. Onde a curva fica abaixo dela, é o capacitor que define a vida da luminária.</span><span class="en"><b>Blue line:</b> LED L70. Where the curve sits below it, the capacitor sets the luminaire life.</span></li>
+<li><span class="pt"><b>Anos:</b> horas de vida divididas pelo uso diário informado.</span><span class="en"><b>Years:</b> life hours divided by the daily use entered.</span></li>
+</ul>
+</div>
+</div>
+<div class="expl ap">
+<h3><span class="pt">Aplicação</span><span class="en">Application</span></h3>
+<ul>
+<li><span class="pt">É o critério "Envelhecimento" do Design Review: a temperatura do eletrolítico sai da simulação térmica ou de termopar no driver fechado, e a corrente de ripple, da simulação do circuito.</span><span class="en">It is the "Ageing" criterion of the design review: the electrolytic temperature comes from thermal simulation or a thermocouple in the closed driver, and the ripple current from circuit simulation.</span></li>
+<li><span class="pt">A vida declarada da luminária é a menor entre a do LED (TM-21) e a do driver; o botão abaixo do gráfico traz o L70 da aba TM-21.</span><span class="en">The declared luminaire life is the shorter of the LED (TM-21) and the driver; the button under the chart brings the L70 from the TM-21 tab.</span></li>
+<li><span class="pt">Mostra o valor de trocar por uma série de 105 °C ou de vida maior, de afastar o capacitor das fontes de calor e de reduzir o ripple com capacitores em paralelo.</span><span class="en">It shows the value of moving to a 105 °C or longer-life series, of keeping the capacitor away from heat sources and of reducing ripple with capacitors in parallel.</span></li>
+<li><span class="pt"><b>Experimente:</b> suba o ambiente de 85 °C para 95 °C e veja a vida cair pela metade; depois troque o termo do ripple para K = 5.</span><span class="en"><b>Try it:</b> raise the ambient from 85 °C to 95 °C and watch the life halve; then switch the ripple term to K = 5.</span></li>
 </ul>
 </div>
 </div>
@@ -1836,6 +1938,7 @@ const tmLp=(B,a,p)=>a>0?Math.log(B/(p/100))/a:Infinity;
 function fmtA(a){if(!isFinite(a)||a<=0)return '–';const e=Math.floor(Math.log10(a)),m=a/10**e;return dec(m.toFixed(2))+' × 10<sup>'+e+'</sup>'}
 const fH=h=>Math.round(h/100)*100;
 const fHs=h=>fH(h).toLocaleString(lang==='pt'?'pt-BR':'en-US')+' h';
+let tmLast=null;
 function drawTM(){
   const si=+$('tmS').value,Tsc=+$('tmT').value,dur=+$('tmD').value,mult=+$('tmN').value,p=+$('tmP').value,lim=mult*dur;
   $('otmT').textContent=dec(Tsc)+' °C';$('otmD').textContent=(dur).toLocaleString(lang==='pt'?'pt-BR':'en-US')+' h';
@@ -1846,7 +1949,7 @@ function drawTM(){
     if(a1>0&&a2>0){const k=Math.log(a1/a2)/(1/T2-1/T1),A=a1*Math.exp(k/T1);as=A*Math.exp(-k/Tk);Ea=k*KB}else{as=Math.max(a1,a2);}Bs=Math.sqrt(fits[i].B*fits[i+1].B)}
   else flag='hi';
   const key='L'+p+'('+(dur/1000)+'k)',rep=x=>!isFinite(x)||x>lim?key+' > '+fHs(lim):key+' = '+fHs(x);
-  const Lc=as!==null?tmLp(Bs,as,p):null;
+  const Lc=as!==null?tmLp(Bs,as,p):null;tmLast=Lc===null?null:{Lc,lim};
   $('tmRes').innerHTML=[[Lc===null?'–':isFinite(Lc)?fHs(Lc):'∞',T('L'+p+' calculado em T<sub>s</sub>','calculated L'+p+' at T<sub>s</sub>')],[Lc===null?'–':(Lc>lim?'> ':'')+fHs(Math.min(Lc,lim)),T('valor declarável (TM-21)','claimable value (TM-21)')],[fmtA(as===null?NaN:as),T('α em T<sub>s</sub> (1/h)','α at T<sub>s</sub> (1/h)')],[Ea===null?'–':dec(Ea.toFixed(2))+' eV',T('energia de ativação E<sub>a</sub>','activation energy E<sub>a</sub>')]].map(t=>'<div><strong>'+t[0]+'</strong><span>'+L(t[1])+'</span></div>').join('');
   const v=$('oTmv');v.style.color=flag==='hi'?RED:'';
   v.innerHTML=flag==='hi'?L(T('T<sub>s</sub> acima da maior temperatura ensaiada (105 °C): a TM-21 não permite extrapolar.','T<sub>s</sub> above the highest test temperature (105 °C): TM-21 does not allow extrapolation.')):esc(rep(Lc))+(flag==='lo'?L(T(' · T<sub>s</sub> abaixo de 55 °C: usado o conjunto de 55 °C.',' · T<sub>s</sub> below 55 °C: the 55 °C set is used.')):Lc>lim?L(T(' · o ajuste passa do limite de '+dec(mult)+'× a duração do ensaio.',' · the fit exceeds the '+dec(mult)+'× test-duration limit.')):'');
@@ -1995,11 +2098,50 @@ function convSch(o){
   }
   return '<style>.cn{font:600 13.5px "Source Sans 3",sans-serif;fill:var(--ink)}.cv{font:600 12.5px "Source Sans 3",sans-serif;fill:var(--cu2)}</style>'+s;
 }
+function convNet(o){
+  const q=o.q,t=q.t,cc=q.m==='cc',f=q.f,vin=(q.Va+q.Vb)/2,p=cPt(q,vin,o.Ls,o.n),D=p.D,N=x=>spv(+x.toPrecision(4)),lng=lang==='pt';
+  const Vt=0.02585,Rsd=0.02,Ism=(I,Vf)=>I*Math.exp(-(Vf-Rsd*I)/Vt),Id=Math.max(q.Io,0.01);
+  const Co=o.co?o.co.Cs:null,esr=o.co?Math.max(1e-3,o.co.esr/2):0,R=cc?q.rd+o.fb.Rs:q.Vo/q.Io;
+  const Leff=t==='buck'?o.Ls:t==='fly'?o.Ls/(o.n*o.n)/((1-D)**2):o.Ls/((1-D)**2);
+  let Ts=Math.max(400/f,Co?15*R*Co:0,Co?30*2*Math.PI*Math.sqrt(Leff*Co):0);Ts=Math.min(0.2,+Ts.toPrecision(2));
+  const T1=+(Ts-10/f).toPrecision(6),Tsv=+(Ts-20/f).toPrecision(6),c=s=>'* '+s;
+  const out=[];
+  const nm=L(CTN[t])+' · '+L(cc?T('corrente constante','constant current'):T('tensão constante','constant voltage'));
+  out.push(c(nm+' — '+L(T('gerado pelo laboratório de dimensionamento','generated by the sizing lab'))+' · edscience-dev.github.io'));
+  out.push(c(L(T('Malha aberta: D fixo calculado para V_in nominal. Chave e diodos idealizados; não há CI.','Open loop: fixed D computed for nominal V_in. Idealised switch and diodes; no IC.'))));
+  out.push(c(L(T('Esperado pelo cálculo: ','Expected from the calculation: '))+'D = '+p.D.toFixed(3)+(t==='fly'?', I_p '+L(T('pico','peak'))+' = '+p.Ipk.toFixed(3)+' A, I_in '+L(T('média','avg'))+' = '+(p.D*p.IL).toFixed(3)+' A':', I_L '+L(T('média','avg'))+' = '+p.IL.toFixed(3)+' A, ΔI_L = '+p.dI.toFixed(3)+' A, I_pk = '+p.Ipk.toFixed(3)+' A')+(cc?', I_LED = '+o.fb.I.toFixed(3)+' A':', V_out = '+(t==='bb'?'-':'')+q.Vo.toFixed(2)+' V')));
+  if(cc)out.push(c(L(T('Com LED em malha aberta, a corrente é muito sensível às perdas (r_d é baixo): poucos mV de queda mudam I_LED. Use como ponto de partida e feche a malha com o CI.','With an LED in open loop, the current is very sensitive to losses (r_d is low): a few mV of drop change I_LED. Use it as a starting point and close the loop with the IC.'))));
+  out.push('.param Vin='+N(vin)+' D='+D.toFixed(4)+' f='+N(f));
+  out.push('V1 in 0 {Vin} Rser=10m');
+  out.push('Cin in 0 '+N(o.ci.Cs)+' Rser=10m');
+  out.push('VG gate 0 PULSE(0 10 0 10n 10n {D/f-10n} {1/f})');
+  if(t==='buck')out.push('S1 in sw gate 0 SWI','D1 0 sw DS','L1 sw out '+N(o.Ls)+' Rser=10m');
+  else if(t==='boost')out.push('L1 in sw '+N(o.Ls)+' Rser=10m','S1 sw 0 gate 0 SWI','D1 sw out DS');
+  else if(t==='bb')out.push('S1 in sw gate 0 SWI','L1 sw 0 '+N(o.Ls)+' Rser=10m','D1 out sw DS');
+  else{const k=Math.sqrt(Math.max(0.5,1-q.lk));out.push(c('N_p:N_s = '+o.n.toFixed(3)+'; '+L(T('acoplamento k = √(1 − L_lk/L_m)','coupling k = √(1 − L_lk/L_m)'))+'; '+L(T('na simulação os dois terras são o nó 0','in simulation both grounds are node 0'))),'Lp in d '+N(o.Ls)+' Rser=20m','Ls 0 sa '+N(o.Ls/(o.n*o.n))+' Rser=5m','K1 Lp Ls '+k.toFixed(4),'S1 d 0 gate 0 SWI','D1 sa out DS');
+    if(o.cl)out.push(c(L(T('grampeador RCD','RCD clamp'))),'Dcl d cl DF','Rcl cl in '+N(o.cl.Rs),'Ccl cl in '+N(o.cl.Cc))}
+  if(Co)out.push('Cout out 0 '+N(Co)+' Rser='+N(esr));
+  else out.push(c(L(T('sem C_out: o LED tolera a ondulação do indutor','no C_out: the LED tolerates the inductor ripple'))));
+  if(cc){const vf=q.Vl-q.Io*q.rd;out.push(c(L(T('string de LEDs: V = V_fwd + r_d·I','LED string: V = V_fwd + r_d·I'))));
+    if(t==='bb')out.push('Rs 0 nrs '+N(o.fb.Rs),'DLED nrs out DLEDS');else out.push('DLED out nrs DLEDS','Rs nrs 0 '+N(o.fb.Rs));
+    out.push('.model DLEDS D(Ron='+N(q.rd)+' Roff=1G Vfwd='+N(Math.max(0.1,vf))+')')}
+  else out.push('Rload out 0 '+N(q.Vo/q.Io));
+  out.push('.model SWI SW(Ron=10m Roff=10Meg Vt=5 Vh=0)');
+  out.push('.model DS D(Is='+N(Ism(Id,q.Vf))+' N=1 Rs='+Rsd+')');
+  if(t==='fly')out.push('.model DF D(Is=1n N=1.8 Rs=0.1)');
+  out.push('.tran 0 '+N(Ts)+' '+N(Tsv)+' '+N(1/(f*100)));
+  const W='FROM='+N(T1)+' TO='+N(Ts);
+  out.push('.meas TRAN Vout_med AVG V(out) '+W,'.meas TRAN Vout_pp PP V(out) '+W);
+  if(t==='fly')out.push('.meas TRAN Ip_max MAX I(Lp) '+W,'.meas TRAN Iin_med AVG I(Lp) '+W);else out.push('.meas TRAN IL_med AVG I(L1) '+W,'.meas TRAN IL_max MAX I(L1) '+W,'.meas TRAN IL_min MIN I(L1) '+W);
+  if(cc)out.push('.meas TRAN ILED_med AVG I(Rs) '+W);
+  out.push('.backanno','.end');
+  return out.join('\n').replace(/√/g,'sqrt').replace(/Δ/g,'d').replace(/·/g,'*').replace(/—/g,'-').normalize('NFD').replace(/[\u0300-\u036f]/g,'')+'\n';
+}
 function drawConv(){
   const q=convQ(),fly=q.t==='fly',cc=q.m==='cc';
   $('cgCV').classList.toggle('off',cc);$('cgCC').classList.toggle('off',!cc);$('cgFly').classList.toggle('off',!fly);
   const o=sizeConv(q),v=$('oCv');
-  if(o.err){$('cRes').innerHTML='';$('cTab').innerHTML='';$('cSch').innerHTML='';cwSvg.innerHTML='';$('cCap').textContent='';$('cGo').hidden=true;v.style.color=RED;v.innerHTML=o.err.map(L).join(' ');return}
+  if(o.err){$('cNet').textContent='';$('cRes').innerHTML='';$('cTab').innerHTML='';$('cSch').innerHTML='';cwSvg.innerHTML='';$('cCap').textContent='';$('cGo').hidden=true;v.style.color=RED;v.innerHTML=o.err.map(L).join(' ');return}
   const A=x=>eng(x,'A');
   $('cRes').innerHTML=[[dec(o.Dmin.toFixed(2))+' – '+dec(o.Dmax.toFixed(2)),T('razão cíclica D (V<sub>in</sub> máx → mín)','duty cycle D (V<sub>in</sub> max → min)')],[eng(o.Ls,'H'),fly?T('indutância magnetizante L<sub>m</sub>','magnetising inductance L<sub>m</sub>'):T('indutância L','inductance L')],[A(o.Ipk),fly?T('pico no primário','primary peak'):T('pico no indutor','inductor peak')],[eng(q.Vo*q.Io,'W'),cc?T('potência nos LEDs + R<sub>s</sub>','power in LEDs + R<sub>s</sub>'):T('potência de saída','output power')]].map(t=>'<div><strong>'+esc(t[0])+'</strong><span>'+L(t[1])+'</span></div>').join('');
   v.style.color='';v.innerHTML=(o.ccm?esc(L(T('MCC em toda a faixa de entrada com carga plena.','CCM over the whole input range at full load.'))):'')+(o.warn.length?' <span style="color:'+RED+'">'+o.warn.map(L).join(' ')+'</span>':'');
@@ -2018,6 +2160,7 @@ function drawConv(){
   else rows.push(['R'+sb('1')+' / R'+sb('2'),'R'+sb('1')+' '+eng(o.fb.R1,'Ω'),eng(o.fb.R1s,'Ω')+' / '+eng(o.fb.R2,'Ω')+' (E96)','V'+sb('out')+' '+L(T('real','actual'))+' '+dec(o.fb.Vreal.toFixed(2))+' V']);
   const hd=[T('Componente','Part'),T('Calculado','Calculated'),T('Sugestão','Suggestion'),T('Esforço / requisito','Stress / requirement')];
   $('cTab').innerHTML='<div class="scroll"><table class="ptab ctab"><thead><tr>'+hd.map(h=>'<th>'+esc(L(h))+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  $('cNet').textContent=convNet(o);
   const go=$('cGo');go.hidden=!(q.t==='buck'||fly);go.textContent=L(T('Levar para a aba Perdas →','Send to the Losses tab →'));
   // waveforms
   const W=cwSvg.clientWidth,H=cwSvg.clientHeight;if(!W)return;
@@ -2036,6 +2179,10 @@ function drawConv(){
   cwSvg.innerHTML=AX+s;
 }
 new ResizeObserver(drawConv).observe(cwSvg);
+try{if(window.self!==window.top)$('cNetDl').hidden=true}catch(e){$('cNetDl').hidden=true}
+$('cNetDl').addEventListener('click',()=>{const t=$('cNet').textContent;if(!t)return;const q=convQ(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='dimensionamento_'+q.t+'_'+q.m+'.cir';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
+$('cNetCp').addEventListener('click',async()=>{const t=$('cNet').textContent,m=$('cNetMsg');let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}m.textContent=L(ok?T('Netlist copiado','Netlist copied'):T('Abra "Ver o netlist" e copie','Open "View the netlist" and copy'));clearTimeout(m._t);m._t=setTimeout(()=>{m.textContent=''},2600)});
+
 ['cTop','cMode','cVi1','cVi2','cVo','cIo','cDv','cRefV','cVl','cIl','cDi','cRd','cRefI','cF','cR','cVf','cDm','cLk'].forEach(id=>{$(id).addEventListener('input',drawConv);$(id).addEventListener('change',drawConv)});
 $('cTop').addEventListener('change',()=>{const p=CPRE[$('cTop').value];if(!p)return;['cVi1','cVi2','cF','cVo','cIo','cVl','cIl','cR'].forEach((id,i)=>{$(id).value=p[i]});drawConv()});
 $('cGo').addEventListener('click',()=>{const q=convQ(),o=sizeConv(q);if(o.err)return;let clip=0;const put=(id,v)=>{const e=$(id),lo=+e.min,hi=+e.max;if(v<lo*0.999||v>hi*1.001)clip++;e.value=String(Math.max(lo,Math.min(hi,v)))};
@@ -2123,7 +2270,80 @@ function drawSd(){
 new ResizeObserver(drawSd).observe(sdSvg);
 ['sStd','sCct','sX','sY','sLim','sBin','sTh','sTol','sDx','sDy','sMet'].forEach(id=>{$(id).addEventListener('input',drawSd);$(id).addEventListener('change',drawSd)});
 
-function drawLab(){buildConv();drawConv();buildSd();drawSd();drawEMI();buildTHD();drawTHD();buildFK();drawFK();buildBode();drawLoop2();buildLoss();drawLoss();buildTj();drawTj();buildTM();drawTM();buildModels();MODELS.forEach(drawModel);drawTrafo();buildSMG();drawCaseEMI();buildTB();buildCIR();buildShots()}
+/* ---------- LED current tolerances: worst case and Monte Carlo ---------- */
+const mSvg=$('mSvg');
+function buildMc(){const s=$('mDi'),v=s.value||'n';s.innerHTML='<option value="n">'+esc(L(T('Normal (tolerância = 3σ)','Normal (tolerance = 3σ)')))+'</option><option value="u">'+esc(L(T('Uniforme (tolerância = limite)','Uniform (tolerance = limit)')))+'</option>';s.value=v}
+function mcRun(){
+  const g=id=>num($(id).value),I0=g('mI'),V0=g('mV'),tv=g('mTv')/100,tr=g('mTr')/100,of=g('mOf')/1000,tc=g('mTc')*1e-6,dt=g('mDt'),sp=g('mSp')/100,uni=$('mDi').value==='u';
+  if(!(I0>0&&V0>0&&tv>=0&&tr>=0&&of>=0&&sp>0))return null;
+  const R0=V0/I0,Rd=R0*(1+tc*dt);
+  let a=0x9e3779b9>>>0;const rnd=()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296};
+  const gs=()=>{let u=0,v=0;while(u===0)u=rnd();v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+  const dr=tol=>uni?(2*rnd()-1)*tol:gs()*tol/3;
+  const N=10000,xs=new Float64Array(N);let sm=0,s2=0,inS=0;
+  for(let i=0;i<N;i++){const I=(V0*(1+dr(tv))+dr(of))/(Rd*(1+dr(tr)));xs[i]=I;sm+=I;s2+=I*I;if(Math.abs(I/I0-1)<=sp)inS++}
+  const mu=sm/N,sd=Math.sqrt(Math.max(0,s2/N-mu*mu)),hi=(V0*(1+tv)+of)/(Rd*(1-tr)),lo=(V0*(1-tv)-of)/(Rd*(1+tr));
+  const usl=I0*(1+sp),lsl=I0*(1-sp),cpk=sd>0?Math.min(usl-mu,mu-lsl)/(3*sd):Infinity;
+  const f=uni?1/Math.sqrt(3):1/3,cv=[tv*f,(of/V0)*f,tr*f],vt=cv.reduce((s,x)=>s+x*x,0);
+  return{I0,V0,R0,Rd,sp,uni,xs,mu,sd,hi,lo,usl,lsl,cpk,yld:inS/N,share:cv.map(x=>vt>0?x*x/vt:0),wc:Math.max(hi/I0-1,1-lo/I0)};
+}
+function drawMc(){
+  const r=mcRun(),v=$('oMv');
+  if(!r){$('mRes').innerHTML='';mSvg.innerHTML='';$('mBars').innerHTML='';v.style.color=RED;v.textContent=L(T('Confira os campos: valores positivos.','Check the fields: positive values.'));return}
+  const A=x=>eng(x,'A',4),pc=x=>dec((100*x).toFixed(x<0.1?2:1))+' %';
+  $('mRes').innerHTML=[[A(r.mu),T('média (μ)','mean (μ)')],['± '+pc(3*r.sd/r.I0),T('3σ em relação ao nominal','3σ relative to nominal')],['± '+pc(r.wc),T('pior caso','worst case')],[pc(r.yld),T('dentro de ± '+dec(+(r.sp*100).toPrecision(3))+' %','within ± '+dec(+(r.sp*100).toPrecision(3))+' %')]].map(t=>'<div><strong>'+esc(t[0])+'</strong><span>'+L(t[1])+'</span></div>').join('');
+  const wcOk=r.hi<=r.usl&&r.lo>=r.lsl,cp=isFinite(r.cpk)?dec(r.cpk.toFixed(2)):'∞';
+  v.style.color=r.cpk<1.33?RED:'';
+  v.innerHTML=esc(L(T('R','R')))+'<sub>s</sub> '+esc(L(T('nominal','nominal')))+' '+esc(dec(r.R0.toPrecision(3))+' Ω')+(r.Rd!==r.R0?' ('+esc(dec(r.Rd.toPrecision(3))+' Ω')+' '+esc(L(T('aquecido','hot')))+')':'')+' · Cpk '+cp+' · '+esc(L(wcOk?T('o pior caso cabe na especificação.','the worst case fits the specification.'):r.cpk>=1.33?T('o pior caso passa da especificação, mas a produção fica dentro (Cpk ≥ 1,33).','the worst case exceeds the specification, but production stays within (Cpk ≥ 1.33).'):T('Cpk abaixo de 1,33: parte da produção sai da especificação.','Cpk below 1.33: part of the production falls outside the specification.')));
+  const nm=[T('V<sub>ref</sub>','V<sub>ref</sub>'),T('offset do comparador','comparator offset'),T('R<sub>s</sub>','R<sub>s</sub>')],mx=Math.max(...r.share);
+  $('mBars').innerHTML=r.share.map((w,i)=>'<div class="lb2'+(w===mx?' mx':'')+'"><span>'+L(nm[i])+'</span><span class="tr"><i style="width:'+(mx>0?100*w/mx:0).toFixed(1)+'%"></i></span><span class="v">'+dec((100*w).toFixed(0))+' %</span></div>').join('');
+  $('mGo').textContent=L(T('Levar o pior caso (± '+dec((100*r.wc).toFixed(1))+' %) para a aba SDCM →','Send the worst case (± '+dec((100*r.wc).toFixed(1))+' %) to the SDCM tab →'));
+  const W=mSvg.clientWidth,H=mSvg.clientHeight;if(!W)return;
+  const span=Math.max(r.sp,r.wc)*1.15,x0=r.I0*(1-span),x1=r.I0*(1+span),nb=W<520?32:48,bw=(x1-x0)/nb,cnt=new Array(nb).fill(0);
+  r.xs.forEach(I=>{const k=Math.floor((I-x0)/bw);if(k>=0&&k<nb)cnt[k]++});
+  const cm=Math.max(...cnt),ml=44,mr=14,mt=18,mb=34,X=I=>ml+(I-x0)/(x1-x0)*(W-ml-mr),Y=c=>H-mb-c/cm*(H-mt-mb);
+  let s='';for(let k=0;k<=4;k++){const c=cm*k/4;s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(c)+'" y2="'+Y(c)+'" stroke="var(--line)"/><text x="'+(ml-6)+'" y="'+(Y(c)+4)+'" text-anchor="end" class="ax">'+Math.round(c)+'</text>'}
+  cnt.forEach((c,k)=>{if(c)s+='<rect x="'+(X(x0+k*bw)+0.5).toFixed(1)+'" y="'+Y(c).toFixed(1)+'" width="'+Math.max(1,X(x0+bw)-X(x0)-1).toFixed(1)+'" height="'+(H-mb-Y(c)).toFixed(1)+'" fill="var(--cu)" opacity=".7"/>'});
+  const tk=[-span,-span/2,0,span/2,span].map(u=>r.I0*(1+u));tk.forEach((I,i)=>{s+='<text x="'+X(I)+'" y="'+(H-mb+18)+'" text-anchor="'+(i===0?'start':i===4?'end':'middle')+'" class="ax">'+(i===2?A(I):(I>r.I0?'+':'−')+dec((100*Math.abs(I/r.I0-1)).toFixed(1))+' %')+'</text>'});
+  [[r.lsl,'#d62f1f',''],[r.usl,'#d62f1f',''],[r.lo,'var(--ink)','5 4'],[r.hi,'var(--ink)','5 4']].forEach(q=>{if(q[0]>=x0&&q[0]<=x1)s+='<line x1="'+X(q[0])+'" x2="'+X(q[0])+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="'+q[1]+'" stroke-width="2" stroke-dasharray="'+(q[2]||'0')+'"/>'});
+  s+='<line x1="'+X(r.mu)+'" x2="'+X(r.mu)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--ink)" opacity=".5"/><text x="'+(X(r.mu)+6)+'" y="'+(mt+12)+'" class="lbs" fill="var(--ink)">μ</text>';
+  mSvg.innerHTML=AX+s;
+}
+new ResizeObserver(drawMc).observe(mSvg);
+['mI','mV','mTv','mTr','mOf','mTc','mDt','mSp','mDi'].forEach(id=>{$(id).addEventListener('input',drawMc);$(id).addEventListener('change',drawMc)});
+$('mGo').addEventListener('click',()=>{const r=mcRun();if(!r)return;const e=$('sTol');e.value=String(+(100*r.wc).toFixed(1));fire(e);showLab('sdcm');try{history.replaceState(null,'','#sdcm')}catch(_){}$('labtabs').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+
+/* ---------- electrolytic capacitor lifetime (10 °C rule with ripple heating) ---------- */
+const ecSvg=$('ecSvg');
+function buildEc(){const s=$('eK'),v=s.value||'10';s.innerHTML='<option value="10">K = 10 ('+esc(L(T('ripple como temperatura','ripple as temperature')))+')</option><option value="5">K = 5 ('+esc(L(T('conservador','conservative')))+')</option>';s.value=v}
+function ecCalc(Ta,Iap){const g=id=>num($(id).value),L0=g('eL0'),T0=g('eT0'),In=g('eIn')*g('eKf'),D0=g('eD0'),K=+$('eK').value,dT=D0*(Iap/In)**2;return{dT,Tc:Ta+dT,Lh:L0*Math.pow(2,(T0-Ta)/10)*Math.pow(2,-dT/K)}}
+function drawEc(){
+  const g=id=>num($(id).value),Ta=g('eTa'),Ir=g('eIr'),hd=g('eHd'),Led=g('eLed'),v=$('oEv');
+  if(!(g('eL0')>0&&g('eIn')>0&&g('eKf')>0&&hd>0)){$('eRes').innerHTML='';ecSvg.innerHTML='';v.style.color=RED;v.textContent=L(T('Confira os campos: valores positivos.','Check the fields: positive values.'));return}
+  const c=ecCalc(Ta,Ir),yr=c.Lh/(hd*365),loc=lang==='pt'?'pt-BR':'en-US',H_=h=>Math.round(h).toLocaleString(loc)+' h',sys=Led>0?Math.min(Led,c.Lh):c.Lh;
+  $('eRes').innerHTML=[[dec(c.Tc.toFixed(1))+' °C',T('temperatura do núcleo','core temperature')],[H_(c.Lh),T('vida estimada do capacitor','estimated capacitor life')],[dec(yr.toFixed(yr<10?1:0))+' '+L(T('anos','years')),T('a '+dec(hd)+' h por dia','at '+dec(hd)+' h per day')],[H_(sys),T('vida da luminária (menor das duas)','luminaire life (shorter of the two)')]].map(t=>'<div><strong>'+esc(t[0])+'</strong><span>'+L(t[1])+'</span></div>').join('');
+  const lim=Led>0&&c.Lh<Led,over=c.Tc>g('eT0');
+  v.style.color=over||lim?RED:'';
+  v.innerHTML=L(over?T('O núcleo passa da temperatura nominal do capacitor: fora da especificação.','The core exceeds the capacitor rated temperature: out of specification.'):lim?T('O capacitor limita a vida da luminária: '+H_(c.Lh)+' contra '+H_(Led)+' do LED.','The capacitor limits the luminaire life: '+H_(c.Lh)+' against '+H_(Led)+' for the LED.'):T('O LED limita a vida; o capacitor tem folga.','The LED limits the life; the capacitor has headroom.'))+(yr>15?' <span style="color:var(--mute)">'+esc(L(T('Acima de ~15 anos, a extrapolação costuma não ser garantida.','Beyond ~15 years, the extrapolation is usually not warranted.')))+'</span>':'');
+  $('eGo').textContent=L(T('Usar o L70 da aba TM-21','Use the L70 from the TM-21 tab'));
+  const W=ecSvg.clientWidth,H=ecSvg.clientHeight;if(!W)return;
+  const t0=25,t1=Math.max(g('eT0'),Ta+5),ml=58,mr=16,mt=16,mb=34,X=t=>ml+(t-t0)/(t1-t0)*(W-ml-mr);
+  const pts=[],pz=[];for(let i=0;i<=80;i++){const t=t0+(t1-t0)*i/80;pts.push([t,ecCalc(t,Ir).Lh]);pz.push([t,ecCalc(t,0).Lh])}
+  const vals=pts.map(p=>p[1]).concat(pz.map(p=>p[1]),Led>0?[Led]:[]),lo=Math.pow(10,Math.floor(Math.log10(Math.max(100,Math.min(...vals))))),hi=Math.pow(10,Math.ceil(Math.log10(Math.max(...vals)))),Y=h=>mt+(Math.log10(hi)-Math.log10(Math.min(hi,Math.max(lo,h))))/(Math.log10(hi)-Math.log10(lo))*(H-mt-mb);
+  let s='';for(let e=Math.log10(lo);e<=Math.log10(hi)+1e-9;e++){const h=10**e;s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(h)+'" y2="'+Y(h)+'" stroke="var(--line)"/><text x="'+(ml-6)+'" y="'+(Y(h)+4)+'" text-anchor="end" class="ax">'+(h>=1e6?h/1e6+'M':h>=1e3?h/1e3+'k':h)+' h</text>'}
+  for(let t=Math.ceil(t0/10)*10;t<=t1;t+=10)s+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--line)"/><text x="'+X(t)+'" y="'+(H-mb+18)+'" text-anchor="middle" class="ax">'+t+' °C</text>';
+  const P=a=>a.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+  if(Led>0&&Led>=lo&&Led<=hi)s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(Led)+'" y2="'+Y(Led)+'" stroke="var(--c1)" stroke-width="2"/><text x="'+(W-mr-4)+'" y="'+(Y(Led)-6)+'" text-anchor="end" class="lbs" fill="var(--c1)">L70 LED</text>';
+  s+='<path d="'+P(pz)+'" fill="none" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="6 4"/><path d="'+P(pts)+'" fill="none" stroke="var(--cu)" stroke-width="2.6"/>';
+  const px=X(Ta),py=Y(c.Lh),rt=px>W-170,ly=Led>0&&Math.abs(Y(Led)-(py-10))<16?py+22:py-10;s+='<circle cx="'+px+'" cy="'+py+'" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text x="'+(rt?px-10:px+10)+'" y="'+ly+'" text-anchor="'+(rt?'end':'start')+'" class="lb">'+dec(Ta)+' °C · '+H_(c.Lh)+'</text>';
+  s+='<text x="'+(W-mr)+'" y="'+(H-mb-6)+'" text-anchor="end" class="ax">'+esc(L(T('ambiente no capacitor','ambient at the capacitor')))+'</text>';
+  ecSvg.innerHTML=AX+s;
+}
+new ResizeObserver(drawEc).observe(ecSvg);
+['eL0','eT0','eTa','eHd','eIr','eIn','eKf','eD0','eK','eLed'].forEach(id=>{$(id).addEventListener('input',drawEc);$(id).addEventListener('change',drawEc)});
+$('eGo').addEventListener('click',()=>{drawTM();if(!tmLast)return;const e=$('eLed');e.value=String(Math.round((isFinite(tmLast.Lc)?Math.min(tmLast.Lc,tmLast.lim):tmLast.lim)/100)*100);fire(e)});
+
+function drawLab(){buildConv();buildSd();buildMc();buildEc();buildTHD();buildFK();buildBode();buildLoss();buildTj();buildTM();[['conv',drawConv],['sdcm',drawSd],['mc',drawMc],['ecap',drawEc],['emi',drawEMI],['thd',drawTHD],['flicker',drawFK],['malha',drawLoop2],['perdas',drawLoss],['tj',drawTj],['tm21',drawTM]].forEach(a=>{if(!$(a[0]).hidden)a[1]()});buildModels();MODELS.forEach(drawModel);drawTrafo();buildSMG();drawCaseEMI();buildTB();buildCIR();buildShots()}
 
 const root=document.documentElement;
 const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
