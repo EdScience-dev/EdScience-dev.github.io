@@ -28,7 +28,7 @@
 <meta name="twitter:title" content="Edelvan Chagas · Portfólio de engenharia eletrônica">
 <meta name="twitter:description" content="Físico e engenheiro de projetos eletrônicos: simulação de circuitos (CAE), drivers de LED e EMC conduzida, com estudos de caso e demonstrações interativas.">
 <meta name="twitter:image" content="https://edscience-dev.github.io/img/og-card.png">
-<meta name="claude:search" content="Bilingual (Portuguese/English) engineering portfolio for an electronics project engineer in circuit simulation (CAE), LED drivers and conducted EMI. Shows a co-simulation loop, anonymised case studies, in-house software, and a tabbed interactive lab (LC filter Bode plot, EMI harmonic spectrum against CISPR 15, THD and power factor, IEEE 1789 flicker, control-loop Bode, flyback and buck loss budget, LED junction temperature chain, TM-21 lumen-maintenance projection) with shareable links, SPICE models of real components and a flyback transformer winding view. PCB-styled, light and dark themes.">
+<meta name="claude:search" content="Bilingual (Portuguese/English) engineering portfolio for an electronics project engineer in circuit simulation (CAE), LED drivers and conducted EMI. Shows a co-simulation loop, anonymised case studies, in-house software, and a tabbed interactive lab (LC filter Bode plot, EMI harmonic spectrum against CISPR 15, THD and power factor, IEEE 1789 flicker, control-loop Bode, flyback and buck loss budget, LED junction temperature chain, TM-21 lumen-maintenance projection) plus DC-DC converter sizing for buck, boost, inverting buck-boost and flyback in constant-voltage or constant-current mode, with shareable links, SPICE models of real components and a flyback transformer winding view. PCB-styled, light and dark themes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -350,6 +350,16 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 .ptab.tmt td{white-space:nowrap}
 .ptab.tmt td:first-child{font-family:inherit;font-weight:400}
 @media(max-width:600px){.res.q{grid-template-columns:repeat(2,minmax(0,1fr))}.lb2{grid-template-columns:minmax(0,1fr) 7.4em;row-gap:4px}.lb2 .tr{grid-column:1 / -1;grid-row:2}.chart.tjc{min-height:360px}.chart.tmc{min-height:320px}}
+.frm.two{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:end}
+.frm.two .rst2{grid-column:1 / -1}
+.frm.two .in{gap:6px}.frm.two .in input{flex:1 1 0;width:0;padding:10px 10px}.frm.two .u{flex:none;width:1.9em}
+.csch{margin:0 0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:10px 10px 8px}
+.csch svg{display:block;width:100%;height:auto;max-height:360px}
+.csch figcaption{margin:6px 4px 0}
+.chart.cw{min-height:270px;margin-top:4px}
+.ptab.ctab td{white-space:nowrap;vertical-align:middle}
+.ptab.ctab td:first-child{font-family:inherit;font-weight:600}
+.ptab.ctab td:nth-child(3){color:var(--cu2);font-weight:600}
 </style>
 </head>
 <body>
@@ -417,9 +427,71 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 
 <section class="band alt" id="lab"><div class="wrap">
 <h2><span class="pt">Laboratório interativo</span><span class="en">Interactive lab</span></h2>
-<p class="lead"><span class="pt">Oito calculadoras com os modelos que uso nos projetos: filtros e EMI, qualidade de energia, controle, perdas, térmica e vida útil do LED. Cada aba guarda a própria configuração, e o botão Copiar link gera um endereço que abre a aba exatamente como está.</span><span class="en">Eight calculators built on the models I use in projects: filters and EMI, power quality, control, losses, thermal and LED lifetime. Each tab keeps its own settings, and Copy link produces an address that opens the tab exactly as it is.</span></p>
-<div class="tabs" id="labtabs" role="tablist" aria-label="Laboratórios / Labs"><button class="tab" type="button" role="tab" id="tb-demo" aria-controls="demo" aria-selected="true" tabindex="0"><span class="pt">Filtro LC</span><span class="en">LC filter</span></button><button class="tab" type="button" role="tab" id="tb-emi" aria-controls="emi" aria-selected="false" tabindex="-1"><span class="pt">EMI conduzida</span><span class="en">Conducted EMI</span></button><button class="tab" type="button" role="tab" id="tb-thd" aria-controls="thd" aria-selected="false" tabindex="-1"><span class="pt">THD e FP</span><span class="en">THD and PF</span></button><button class="tab" type="button" role="tab" id="tb-flicker" aria-controls="flicker" aria-selected="false" tabindex="-1"><span class="pt">Flicker</span><span class="en">Flicker</span></button><button class="tab" type="button" role="tab" id="tb-malha" aria-controls="malha" aria-selected="false" tabindex="-1"><span class="pt">Malha de controle</span><span class="en">Control loop</span></button><button class="tab" type="button" role="tab" id="tb-perdas" aria-controls="perdas" aria-selected="false" tabindex="-1"><span class="pt">Perdas</span><span class="en">Losses</span></button><button class="tab" type="button" role="tab" id="tb-tj" aria-controls="tj" aria-selected="false" tabindex="-1"><span class="pt">Temperatura de junção</span><span class="en">Junction temperature</span></button><button class="tab" type="button" role="tab" id="tb-tm21" aria-controls="tm21" aria-selected="false" tabindex="-1"><span class="pt">Vida útil TM-21</span><span class="en">TM-21 lifetime</span></button></div>
-<div class="labp" id="demo" role="tabpanel" aria-labelledby="tb-demo">
+<p class="lead"><span class="pt">Nove calculadoras com os modelos que uso nos projetos: dimensionamento de conversores, filtros e EMI, qualidade de energia, controle, perdas, térmica e vida útil do LED. Cada aba guarda a própria configuração, e o botão Copiar link gera um endereço que abre a aba exatamente como está.</span><span class="en">Nine calculators built on the models I use in projects: converter sizing, filters and EMI, power quality, control, losses, thermal and LED lifetime. Each tab keeps its own settings, and Copy link produces an address that opens the tab exactly as it is.</span></p>
+<div class="tabs" id="labtabs" role="tablist" aria-label="Laboratórios / Labs"><button class="tab" type="button" role="tab" id="tb-conv" aria-controls="conv" aria-selected="true" tabindex="0"><span class="pt">Dimensionamento</span><span class="en">Converter sizing</span></button><button class="tab" type="button" role="tab" id="tb-demo" aria-controls="demo" aria-selected="false" tabindex="-1"><span class="pt">Filtro LC</span><span class="en">LC filter</span></button><button class="tab" type="button" role="tab" id="tb-emi" aria-controls="emi" aria-selected="false" tabindex="-1"><span class="pt">EMI conduzida</span><span class="en">Conducted EMI</span></button><button class="tab" type="button" role="tab" id="tb-thd" aria-controls="thd" aria-selected="false" tabindex="-1"><span class="pt">THD e FP</span><span class="en">THD and PF</span></button><button class="tab" type="button" role="tab" id="tb-flicker" aria-controls="flicker" aria-selected="false" tabindex="-1"><span class="pt">Flicker</span><span class="en">Flicker</span></button><button class="tab" type="button" role="tab" id="tb-malha" aria-controls="malha" aria-selected="false" tabindex="-1"><span class="pt">Malha de controle</span><span class="en">Control loop</span></button><button class="tab" type="button" role="tab" id="tb-perdas" aria-controls="perdas" aria-selected="false" tabindex="-1"><span class="pt">Perdas</span><span class="en">Losses</span></button><button class="tab" type="button" role="tab" id="tb-tj" aria-controls="tj" aria-selected="false" tabindex="-1"><span class="pt">Temperatura de junção</span><span class="en">Junction temperature</span></button><button class="tab" type="button" role="tab" id="tb-tm21" aria-controls="tm21" aria-selected="false" tabindex="-1"><span class="pt">Vida útil TM-21</span><span class="en">TM-21 lifetime</span></button></div>
+<div class="labp" id="conv" role="tabpanel" aria-labelledby="tb-conv">
+<div class="lhd"><h3 class="lt"><span class="pt">Dimensionamento de conversores CC-CC</span><span class="en">DC-DC converter sizing</span></h3><div class="shw"><button class="btn shr" type="button" data-lab="conv"><span class="pt">Copiar link</span><span class="en">Copy link</span></button><span class="shm" aria-live="polite"></span></div></div>
+<p class="lead"><span class="pt">As quatro topologias básicas, sem CI: escolha a topologia e o modo de controle, informe a entrada e a saída e veja o valor de cada componente, os esforços de tensão e corrente e as formas de onda. Cálculo ideal em modo de condução contínua (MCC), para o primeiro dimensionamento.</span><span class="en">The four basic topologies, without an IC: pick the topology and control mode, enter the input and output and get each component value, the voltage and current stresses and the waveforms. Ideal calculation in continuous conduction mode (CCM), for first-pass sizing.</span></p>
+<div class="calc ex" style="margin-top:18px">
+<form class="frm two" id="fcv" onsubmit="return false">
+<div class="fld wide"><label for="cTop"><span class="pt">Topologia</span><span class="en">Topology</span></label><div class="in"><select id="cTop"></select></div></div>
+<div class="fld wide"><label for="cMode"><span class="pt">Modo de controle</span><span class="en">Control mode</span></label><div class="in"><select id="cMode"></select></div></div>
+<p class="note fnote" style="margin-top:-8px"><span class="pt">Ao trocar a topologia, os campos recebem um exemplo típico dela.</span><span class="en">Changing the topology loads a typical example for it.</span></p>
+<div class="fld"><label for="cVi1">V<sub>in</sub> <span class="pt">mín</span><span class="en">min</span></label><div class="in"><input id="cVi1" type="number" min="1" step="any" value="22"><span class="u">V</span></div></div>
+<div class="fld"><label for="cVi2">V<sub>in</sub> <span class="pt">máx</span><span class="en">max</span></label><div class="in"><input id="cVi2" type="number" min="1" step="any" value="28"><span class="u">V</span></div></div>
+<div class="pg" id="cgCV">
+<div class="fld"><label for="cVo">V<sub>out</sub></label><div class="in"><input id="cVo" type="number" min="0.5" step="any" value="12"><span class="u">V</span></div></div>
+<div class="fld"><label for="cIo">I<sub>out</sub> <span class="pt">máx</span><span class="en">max</span></label><div class="in"><input id="cIo" type="number" min="0.001" step="any" value="2"><span class="u">A</span></div></div>
+<div class="fld"><label for="cDv"><span class="pt">Ondulação de V<sub>out</sub></span><span class="en">V<sub>out</sub> ripple</span></label><div class="in"><input id="cDv" type="number" min="0.05" step="any" value="1"><span class="u">%</span></div></div>
+<div class="fld"><label for="cRefV">V<sub>ref</sub></label><div class="in"><input id="cRefV" type="number" min="0.1" step="any" value="1.25"><span class="u">V</span></div></div>
+</div>
+<div class="pg off" id="cgCC">
+<div class="fld"><label for="cVl">V<sub>LED</sub> <span class="pt">(string)</span><span class="en">(string)</span></label><div class="in"><input id="cVl" type="number" min="0.5" step="any" value="15"><span class="u">V</span></div></div>
+<div class="fld"><label for="cIl">I<sub>LED</sub></label><div class="in"><input id="cIl" type="number" min="0.001" step="any" value="0.7"><span class="u">A</span></div></div>
+<div class="fld"><label for="cDi"><span class="pt">Ondulação no LED</span><span class="en">LED ripple</span></label><div class="in"><input id="cDi" type="number" min="1" step="any" value="10"><span class="u">%</span></div></div>
+<div class="fld"><label for="cRd">r<sub>d</sub> <span class="pt">da string</span><span class="en">of string</span></label><div class="in"><input id="cRd" type="number" min="0.01" step="any" value="3"><span class="u">Ω</span></div></div>
+<div class="fld"><label for="cRefI">V<sub>ref</sub> <span class="pt">em R<sub>s</sub></span><span class="en">across R<sub>s</sub></span></label><div class="in"><input id="cRefI" type="number" min="0.02" step="any" value="0.2"><span class="u">V</span></div></div>
+</div>
+<div class="fld"><label for="cF">f<sub>sw</sub></label><div class="in"><input id="cF" type="number" min="1" step="any" value="300"><span class="u">kHz</span></div></div>
+<div class="fld"><label for="cR">ΔI<sub>L</sub>/I<sub>L</sub></label><div class="in"><input id="cR" type="number" min="5" max="150" step="any" value="30"><span class="u">%</span></div></div>
+<div class="fld"><label for="cVf">V<sub>F</sub> <span class="pt">do diodo</span><span class="en">of diode</span></label><div class="in"><input id="cVf" type="number" min="0" step="any" value="0.5"><span class="u">V</span></div></div>
+<div class="pg off" id="cgFly">
+<div class="fld"><label for="cDm">D<sub>máx</sub></label><div class="in"><input id="cDm" type="number" min="0.1" max="0.8" step="any" value="0.45"><span class="u"></span></div></div>
+<div class="fld"><label for="cLk">L<sub>lk</sub>/L<sub>m</sub></label><div class="in"><input id="cLk" type="number" min="0" max="10" step="any" value="1"><span class="u">%</span></div></div>
+</div>
+<button class="btn rst2" type="button" data-lab="conv"><span class="pt">Restaurar valores</span><span class="en">Reset values</span></button>
+</form>
+<div>
+<div class="res q" id="cRes"></div>
+<p class="bdv" id="oCv"></p>
+<figure class="csch"><svg id="cSch" viewBox="0 0 500 262" role="img"></svg><figcaption class="note" id="cCap"></figcaption></figure>
+<div id="cTab"></div>
+<p class="cehd"><span class="pt">Formas de onda no pior caso de ondulação (2 períodos)</span><span class="en">Waveforms at the worst-case ripple (2 periods)</span></p>
+<div class="fig chart cw" id="cwFig"><svg id="cwSvg"></svg></div>
+<div class="tjgo"><button class="btn" type="button" id="cGo"></button></div>
+<p class="note" style="margin-top:8px"><span class="pt">Componentes ideais, só V<sub>F</sub> do diodo; MCC na carga plena. L sai da ondulação pedida sobre a corrente no indutor em V<sub>in</sub> mín, no pior ponto da faixa de entrada, e é arredondado para cima na série E12. Ondulação de saída dividida meio a meio entre a capacitância e a ESR; no modo CC, a ondulação admissível de tensão é ΔI<sub>LED</sub>·r<sub>d</sub>. C<sub>in</sub> para 1 % de ondulação em V<sub>in</sub> mín. Tensões nominais sugeridas com derating de 80 %; indutor com I<sub>sat</sub> ≥ 1,3·I<sub>pk</sub>. No flyback, N<sub>p</sub>:N<sub>s</sub> sai de D<sub>máx</sub> em V<sub>in</sub> mín e o grampeador RCD é calculado para V<sub>gr</sub> = 1,5·V<sub>OR</sub>. Realimentação: divisor com R<sub>2</sub> = 10 kΩ (CV) ou resistor sensor (CC) comparados com V<sub>ref</sub>; no buck-boost inversor a tensão de saída é negativa e o sinal precisa ser invertido, e no flyback passa por um optoacoplador.</span><span class="en">Ideal components, only the diode V<sub>F</sub>; CCM at full load. L comes from the requested ripple on the inductor current at V<sub>in</sub> min, at the worst point of the input range, rounded up in the E12 series. Output ripple split half and half between capacitance and ESR; in CC mode the allowed voltage ripple is ΔI<sub>LED</sub>·r<sub>d</sub>. C<sub>in</sub> for 1 % ripple at V<sub>in</sub> min. Suggested voltage ratings with 80 % derating; inductor with I<sub>sat</sub> ≥ 1.3·I<sub>pk</sub>. In the flyback, N<sub>p</sub>:N<sub>s</sub> follows from D<sub>max</sub> at V<sub>in</sub> min and the RCD clamp is sized for V<sub>cl</sub> = 1.5·V<sub>OR</sub>. Feedback: divider with R<sub>2</sub> = 10 kΩ (CV) or sense resistor (CC) compared with V<sub>ref</sub>; in the inverting buck-boost the output voltage is negative and the signal must be inverted, and in the flyback it goes through an optocoupler.</span></p>
+<div class="expl rd">
+<h3><span class="pt">Como ler</span><span class="en">How to read it</span></h3>
+<ul>
+<li><span class="pt"><b>Esquema:</b> a topologia com o valor sugerido de cada componente. A seta tracejada é a realimentação que o controle PWM usa para regular.</span><span class="en"><b>Schematic:</b> the topology with the suggested value of each part. The dashed arrow is the feedback the PWM control uses to regulate.</span></li>
+<li><span class="pt"><b>Tabela:</b> valor calculado, sugestão comercial e o esforço que o componente precisa suportar em toda a faixa de entrada.</span><span class="en"><b>Table:</b> calculated value, commercial suggestion and the stress the part must withstand over the whole input range.</span></li>
+<li><span class="pt"><b>Formas de onda:</b> em cima, a tensão na chave; embaixo, a corrente no indutor (no flyback, a magnetizante referida ao primário), com pico, média e vale.</span><span class="en"><b>Waveforms:</b> top, the switch voltage; bottom, the inductor current (in the flyback, the magnetising current referred to the primary), with peak, average and valley.</span></li>
+<li><span class="pt"><b>CV × CC:</b> em tensão constante a saída alimenta uma carga qualquer; em corrente constante alimenta uma string de LEDs e regula pela queda em R<sub>s</sub>.</span><span class="en"><b>CV vs CC:</b> in constant voltage the output feeds any load; in constant current it feeds an LED string and regulates on the drop across R<sub>s</sub>.</span></li>
+</ul>
+</div>
+</div>
+<div class="expl ap">
+<h3><span class="pt">Aplicação</span><span class="en">Application</span></h3>
+<ul>
+<li><span class="pt">É o primeiro passo da cadeia de projeto (Dimensionamento): define L, capacitores e as classes de tensão de chave e diodo antes de escolher o CI e simular.</span><span class="en">It is the first step of the design chain (Sizing): it sets L, capacitors and the switch and diode voltage classes before choosing the IC and simulating.</span></li>
+<li><span class="pt">Os esforços em toda a faixa de entrada alimentam o critério de derating do Design Review; os valores vão para o modelo SPICE e, depois, para as perdas e o térmico.</span><span class="en">The stresses over the whole input range feed the derating criterion of the design review; the values go to the SPICE model and then to losses and thermal.</span></li>
+<li><span class="pt">No modo CC, mostra quando o capacitor de saída é dispensável: se o LED tolera a ondulação do indutor, o buck pode ficar sem ele.</span><span class="en">In CC mode it shows when the output capacitor can be omitted: if the LED tolerates the inductor ripple, the buck can do without it.</span></li>
+<li><span class="pt"><b>Experimente:</b> no boost, aproxime V<sub>in</sub> mín de V<sub>out</sub>/5 e veja D passar de 0,8; no flyback, mude D<sub>máx</sub> e acompanhe N<sub>p</sub>:N<sub>s</sub> e o V<sub>DS</sub> da chave.</span><span class="en"><b>Try it:</b> in the boost, bring V<sub>in</sub> min down towards V<sub>out</sub>/5 and watch D exceed 0.8; in the flyback, change D<sub>max</sub> and follow N<sub>p</sub>:N<sub>s</sub> and the switch V<sub>DS</sub>.</span></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="labp" id="demo" role="tabpanel" aria-labelledby="tb-demo" hidden>
 <div class="lhd"><h3 class="lt"><span class="pt">Filtro LC para emissão conduzida</span><span class="en">LC filter for conducted emissions</span></h3><div class="shw"><button class="btn shr" type="button" data-lab="demo"><span class="pt">Copiar link</span><span class="en">Copy link</span></button><span class="shm" aria-live="polite"></span></div></div>
 <p class="lead"><span class="pt">Resposta de um filtro passa-baixas de 2ª ordem. Os valores iniciais são os de um filtro π real que dimensionei (68 µH e 220 nF).</span><span class="en">Response of a second-order low-pass filter. Default values come from a real π filter I sized (68 µH and 220 nF).</span></p>
 <div class="calc" style="margin-top:18px">
@@ -578,10 +650,10 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 <div class="pg" id="pgFly">
 <div class="sl x"><b>V<sub>CA</sub></b><input type="range" id="pfV" min="90" max="264" step="1" value="220" aria-label="V AC"><output id="opfV"></output></div>
 <div class="sl x"><b>V<sub>LED</sub></b><input type="range" id="pfO" min="12" max="60" step="0.5" value="36" aria-label="V LED"><output id="opfO"></output></div>
-<div class="sl x"><b>I<sub>LED</sub></b><input type="range" id="pfI" min="0.1" max="1.5" step="0.01" value="0.7" aria-label="I LED"><output id="opfI"></output></div>
+<div class="sl x"><b>I<sub>LED</sub></b><input type="range" id="pfI" min="0.1" max="3" step="0.01" value="0.7" aria-label="I LED"><output id="opfI"></output></div>
 <div class="sl x"><b>f<sub>sw</sub></b><input type="range" id="pfF" min="30" max="150" step="1" value="65" aria-label="f sw"><output id="opfF"></output></div>
-<div class="sl x"><b>N<sub>p</sub>:N<sub>s</sub></b><input type="range" id="pfN" min="1" max="6" step="0.025" value="2.625" aria-label="Np:Ns"><output id="opfN"></output></div>
-<div class="sl x"><b>L<sub>m</sub></b><input type="range" id="pfL" min="0.3" max="4" step="0.05" value="1.2" aria-label="Lm"><output id="opfL"></output></div>
+<div class="sl x"><b>N<sub>p</sub>:N<sub>s</sub></b><input type="range" id="pfN" min="1" max="12" step="0.025" value="2.625" aria-label="Np:Ns"><output id="opfN"></output></div>
+<div class="sl x"><b>L<sub>m</sub></b><input type="range" id="pfL" min="0.3" max="10" step="0.05" value="1.2" aria-label="Lm"><output id="opfL"></output></div>
 <div class="sl x"><b>R<sub>DS(on)</sub></b><input type="range" id="pfR" min="0.3" max="6" step="0.1" value="2" aria-label="RDS(on)"><output id="opfR"></output></div>
 <div class="sl x"><b>L<sub>lk</sub>/L<sub>m</sub></b><input type="range" id="pfK" min="0.3" max="5" step="0.1" value="1.5" aria-label="Llk/Lm"><output id="opfK"></output></div>
 <div class="sl x"><b>V<sub>F</sub></b><input type="range" id="pfD" min="0.4" max="1.2" step="0.05" value="0.8" aria-label="VF"><output id="opfD"></output></div>
@@ -590,7 +662,7 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 <div class="pg off" id="pgBuck">
 <div class="sl x"><b>V<sub>in</sub></b><input type="range" id="pbV" min="12" max="60" step="0.5" value="24" aria-label="V in"><output id="opbV"></output></div>
 <div class="sl x"><b>V<sub>LED</sub></b><input type="range" id="pbO" min="3" max="57" step="0.5" value="18" aria-label="V LED"><output id="opbO"></output></div>
-<div class="sl x"><b>I<sub>LED</sub></b><input type="range" id="pbI" min="0.1" max="2" step="0.01" value="0.7" aria-label="I LED"><output id="opbI"></output></div>
+<div class="sl x"><b>I<sub>LED</sub></b><input type="range" id="pbI" min="0.1" max="3" step="0.01" value="0.7" aria-label="I LED"><output id="opbI"></output></div>
 <div class="sl x"><b>f<sub>sw</sub></b><input type="range" id="pbF" min="4.477" max="6" step="0.005" value="5.602" aria-label="f sw"><output id="opbF"></output></div>
 <div class="sl x"><b>L</b><input type="range" id="pbL" min="0.672" max="2.342" step="0.005" value="1.672" aria-label="L"><output id="opbL"></output></div>
 <div class="sl x"><b>R<sub>DS(on)</sub></b><input type="range" id="pbR" min="0.05" max="1" step="0.01" value="0.25" aria-label="RDS(on)"><output id="opbR"></output></div>
@@ -1738,7 +1810,178 @@ function drawTM(){
 new ResizeObserver(drawTM).observe(tmSvg);
 ['tmS','tmT','tmD','tmN','tmP'].forEach(id=>{$(id).addEventListener('input',drawTM);$(id).addEventListener('change',drawTM)});
 
-function drawLab(){drawEMI();buildTHD();drawTHD();buildFK();drawFK();buildBode();drawLoop2();buildLoss();drawLoss();buildTj();drawTj();buildTM();drawTM();buildModels();MODELS.forEach(drawModel);drawTrafo();buildSMG();drawCaseEMI();buildTB();buildCIR();buildShots()}
+/* ---------- converter sizing: buck, boost, inverting buck-boost, flyback ---------- */
+const cwSvg=$('cwSvg');
+const CTN={buck:T('Buck (abaixador)','Buck (step-down)'),boost:T('Boost (elevador)','Boost (step-up)'),bb:T('Buck-boost inversor','Inverting buck-boost'),fly:T('Flyback isolado','Isolated flyback')};
+const CPRE={buck:[22,28,300,12,2,15,0.7,30],boost:[10,14,200,24,1,36,0.35,30],bb:[9,15,200,12,1,12,0.5,30],fly:[120,375,65,12,2,36,0.7,50]};
+const E12=[1,1.2,1.5,1.8,2.2,2.7,3.3,3.9,4.7,5.6,6.8,8.2],E6=[1,1.5,2.2,3.3,4.7,6.8],E24=[1,1.1,1.2,1.3,1.5,1.6,1.8,2,2.2,2.4,2.7,3,3.3,3.6,3.9,4.3,4.7,5.1,5.6,6.2,6.8,7.5,8.2,9.1],E96=Array.from({length:96},(_,i)=>+(10**(i/96)).toPrecision(3));
+const upE=(v,S)=>{const e=Math.floor(Math.log10(v)),m=v/10**e;for(const x of S)if(x>=m*0.9999)return x*10**e;return S[0]*10**(e+1)};
+const nearE=(v,S)=>{const e=Math.floor(Math.log10(v));let b=v,bd=Infinity;[e-1,e,e+1].forEach(k=>S.forEach(x=>{const c=x*10**k,d=Math.abs(Math.log(c/v));if(d<bd){bd=d;b=c}}));return +b.toPrecision(3)};
+const downE=(v,S)=>{const e=Math.floor(Math.log10(v)),m=v/10**e;let r=null;for(const x of S)if(x<=m*1.0001)r=x;return r===null?S[S.length-1]*10**(e-1):r*10**e};
+const VQ=[20,30,40,60,80,100,150,200,250,300,400,500,600,650,700,800,900,1000,1200,1500],VDc=[20,30,40,45,60,100,150,200,300,400,600,800,1000,1200],VC=[6.3,10,16,25,35,50,63,80,100,160,200,250,400,450,500,630],PR=[0.125,0.25,0.5,1,2,3,5];
+const vcls=(v,S)=>S.find(x=>x*0.8>=v)||null;
+const fR=r=>r<1?dec(+r.toPrecision(2))+' Ω':eng(r,'Ω');
+function buildConv(){
+  const s=$('cTop'),v=s.value||'buck';s.innerHTML=Object.keys(CTN).map(k=>'<option value="'+k+'">'+esc(L(CTN[k]))+'</option>').join('');s.value=v;
+  const m=$('cMode'),w=m.value||'cv';m.innerHTML='<option value="cv">'+esc(L(T('Tensão constante (CV)','Constant voltage (CV)')))+'</option><option value="cc">'+esc(L(T('Corrente constante (CC, LEDs)','Constant current (CC, LEDs)')))+'</option>';m.value=w;
+}
+function convQ(){const g=id=>num($(id).value),t=$('cTop').value,m=$('cMode').value;
+  const q={t,m,Va:g('cVi1'),Vb:g('cVi2'),f:g('cF')*1e3,r:g('cR')/100,Vf:g('cVf'),Dm:g('cDm'),lk:g('cLk')/100};
+  if(m==='cv'){q.Vref=g('cRefV');q.Vo=g('cVo');q.Io=g('cIo');q.dVo=g('cDv')/100*q.Vo}
+  else{q.Vref=g('cRefI');q.Vl=g('cVl');q.Io=g('cIl');q.Vo=q.Vl+q.Vref;q.dIl=g('cDi')/100*q.Io;q.rd=g('cRd');q.dVo=q.dIl*q.rd}
+  return q}
+function cPt(q,Vin,L,n){
+  const Vo=q.Vo,Vf=q.Vf,Io=q.Io,f=q.f;let D,IL,dI,Vds,Vr;
+  if(q.t==='buck'){D=(Vo+Vf)/(Vin+Vf);IL=Io;dI=(Vin-Vo)*D/(L*f);Vds=Vin+Vf;Vr=Vin}
+  else if(q.t==='boost'){D=(Vo+Vf-Vin)/(Vo+Vf);IL=Io/(1-D);dI=Vin*D/(L*f);Vds=Vo+Vf;Vr=Vo}
+  else if(q.t==='bb'){D=(Vo+Vf)/(Vin+Vo+Vf);IL=Io/(1-D);dI=Vin*D/(L*f);Vds=Vin+Vo+Vf;Vr=Vin+Vo}
+  else{const Vor=n*(Vo+Vf);D=Vor/(Vin+Vor);IL=(Vo+Vf)*Io/(Vin*D);dI=Vin*D/(L*f);Vds=Vin+Vor;Vr=Vo+Vin/n}
+  const k=q.t==='fly'?n:1,r2=IL*IL+dI*dI/12;
+  return{Vin,D,IL,dI,Ipk:IL+dI/2,Iv:IL-dI/2,Vds,Vr,Lrms:Math.sqrt(r2),swRms:Math.sqrt(D*r2),swAvg:D*IL,dRms:k*Math.sqrt((1-D)*r2),dPk:k*(IL+dI/2),dAvg:q.t==='buck'?Io*(1-D):Io};
+}
+function sizeConv(q){
+  const err=[];
+  if(!(q.Va>0&&q.Vb>=q.Va&&q.f>0&&q.r>0&&q.Io>0&&q.Vo>0&&q.Vf>=0&&q.dVo>0))err.push(T('Confira os campos: valores positivos e V<sub>in</sub> máx ≥ V<sub>in</sub> mín.','Check the fields: positive values and V<sub>in</sub> max ≥ V<sub>in</sub> min.'));
+  else if(q.t==='buck'&&q.Va<=q.Vo*1.05)err.push(T('No buck, V<sub>in</sub> mín precisa ficar acima de V<sub>out</sub> (com folga para a razão cíclica).','In the buck, V<sub>in</sub> min must stay above V<sub>out</sub> (with room for the duty cycle).'));
+  else if(q.t==='boost'&&q.Vo<=q.Vb*1.02)err.push(T('No boost, V<sub>out</sub> precisa ficar acima de V<sub>in</sub> máx.','In the boost, V<sub>out</sub> must stay above V<sub>in</sub> max.'));
+  else if(q.t==='fly'&&!(q.Dm>=0.1&&q.Dm<=0.8))err.push(T('D<sub>máx</sub> do flyback entre 0,1 e 0,8.','Flyback D<sub>max</sub> between 0.1 and 0.8.'));
+  if(q.m==='cv'&&q.Vo<=q.Vref*1.01)err.push(T('V<sub>out</sub> precisa ficar acima de V<sub>ref</sub>.','V<sub>out</sub> must stay above V<sub>ref</sub>.'));
+  if(err.length)return{err};
+  const N=41,vs=[...Array(N)].map((_,i)=>q.Va+(q.Vb-q.Va)*i/(N-1)),n=q.t==='fly'?q.Va*q.Dm/((1-q.Dm)*(q.Vo+q.Vf)):null;
+  const p0=cPt(q,q.Va,1,n),dIt=q.r*p0.IL;
+  const Lreq=q.t==='fly'?p0.dI/dIt:Math.max(...vs.map(v=>cPt(q,v,1,n).dI))/dIt,Ls=upE(Lreq,E12);
+  const pts=vs.map(v=>cPt(q,v,Ls,n)),mx=k=>Math.max(...pts.map(p=>p[k]));
+  const pw=pts.reduce((a,p)=>p.dI>a.dI?p:a,pts[0]),ccm=pts.every(p=>p.Iv>0),Dmax=pts[0].D,Dmin=pts[N-1].D;
+  const o={q,n,Lreq,Ls,pts,pw,ccm,Dmax,Dmin,Ipk:mx('Ipk'),Lrms:mx('Lrms'),warn:[]};
+  // flyback clamp
+  let Vds=mx('Vds');
+  if(q.t==='fly'){const Vor=n*(q.Vo+q.Vf),Vcl=1.5*Vor,Llk=q.lk*Ls,P=0.5*Llk*pts[0].Ipk**2*q.f*Vcl/(Vcl-Vor);o.Vor=Vor;o.Vcl=Vcl;Vds=q.Vb+Vcl;
+    if(P>0){const R=Vcl*Vcl/P,Rs=downE(R,E24),Cc=upE(10/(Rs*q.f),E6);o.cl={P,R,Rs,Cc,Pr:Vcl*Vcl/Rs}}}
+  o.Vds=Vds;o.qV=vcls(Vds,VQ);o.dV=mx('Vr');o.dVc=vcls(o.dV,VDc);o.dAvg=mx('dAvg');o.dPk=mx('dPk');o.swRms=mx('swRms');
+  // output capacitor
+  const pulsed=q.t!=='buck',half=q.dVo/2;
+  if(q.t==='buck'&&q.m==='cc'&&pw.dI<=q.dIl){o.co=null}
+  else if(pulsed){o.co={C:q.Io*Dmax/(q.f*half),esr:half/o.dPk,irms:Math.sqrt(Math.max(0,Math.max(...pts.map(p=>p.dRms*p.dRms-q.Io*q.Io))))}}
+  else{o.co={C:pw.dI/(8*q.f*half),esr:half/pw.dI,irms:pw.dI/Math.sqrt(12)}}
+  if(o.co){o.co.Cs=upE(o.co.C,E6);o.co.V=vcls(q.Vo,VC)}
+  // input capacitor (1 % ripple at Vin min)
+  const dVin=0.01*q.Va;
+  if(q.t==='boost')o.ci={C:pw.dI/(8*q.f*dVin),irms:pw.dI/Math.sqrt(12)};
+  else o.ci={C:Math.max(...pts.map(p=>p.swAvg*(1-p.D)))/(q.f*dVin),irms:Math.max(...pts.map(p=>Math.sqrt(Math.max(0,p.swRms*p.swRms-p.swAvg*p.swAvg))))};
+  o.ci.Cs=upE(o.ci.C,E6);o.ci.V=vcls(q.Vb,VC);
+  // feedback
+  if(q.m==='cv'){const R2=10e3,R1=R2*(q.Vo/q.Vref-1),R1s=nearE(R1,E96);o.fb={R1,R1s,R2,Vreal:q.Vref*(1+R1s/R2)}}
+  else{const R=q.Vref/q.Io,Rs=nearE(R,E24),I=q.Vref/Rs,P=I*I*Rs;o.fb={R,Rs,I,P,Pr:PR.find(x=>x>=2*P)||null}}
+  if(!ccm)o.warn.push(T('Em parte da faixa a corrente no indutor zera (MCD): os picos reais ficam maiores. Aumente L ou reduza ΔI<sub>L</sub>/I<sub>L</sub>.','Over part of the range the inductor current reaches zero (DCM): real peaks are higher. Increase L or reduce ΔI<sub>L</sub>/I<sub>L</sub>.'));
+  if(Dmax>0.85)o.warn.push(T('D chega a '+dec(Dmax.toFixed(2))+': ganho alto demais para esta topologia, com perdas e controle ruins.','D reaches '+dec(Dmax.toFixed(2))+': too much gain for this topology, with poor losses and control.'));
+  if(Dmin<0.06)o.warn.push(T('D mínimo de '+dec(Dmin.toFixed(3))+': tempo ligado muito curto em '+eng(q.f,'Hz')+'.','Minimum D of '+dec(Dmin.toFixed(3))+': very short on-time at '+eng(q.f,'Hz')+'.'));
+  if(!o.qV)o.warn.push(T('V<sub>DS</sub> acima das classes usuais de MOSFET.','V<sub>DS</sub> above the usual MOSFET classes.'));
+  return o;
+}
+function convSch(o){
+  const q=o.q,t=q.t,cc=q.m==='cc',yT=60,yB=200,ym=(yT+yB)/2,wire='stroke="var(--ink)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"',cmp='stroke="var(--cu)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  const W=(...p)=>'<polyline points="'+p.join(' ')+'" '+wire+'/>',dot=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="2.8" fill="var(--ink)"/>';
+  const tn=(x,y,s,a)=>'<text x="'+x+'" y="'+y+'" class="cn"'+(a?' text-anchor="'+a+'"':'')+'>'+s+'</text>',tv=(x,y,s,a)=>'<text x="'+x+'" y="'+y+'" class="cv"'+(a?' text-anchor="'+a+'"':'')+'>'+s+'</text>';
+  const sb=s=>'<tspan baseline-shift="sub" font-size="10">'+s+'</tspan>';
+  const src=x=>W(x+','+yT,x+','+(ym-17))+W(x+','+(ym+17),x+','+yB)+'<circle cx="'+x+'" cy="'+ym+'" r="17" fill="var(--bg)" '+wire+'/>'+tn(x,ym-3,'+','middle')+tn(x,ym+12,'−','middle')+tn(x-22,ym+4,'V'+sb('in'),'end');
+  const cap=(x,y1,y2,pol,inv)=>{const m=(y1+y2)/2;return W(x+','+y1,x+','+(m-4))+W(x+','+(m+4),x+','+y2)+'<path d="M'+(x-12)+','+(m-4)+' H'+(x+12)+'" '+cmp+' stroke-width="2.8"/>'+(pol?'<path d="M'+(x-12)+','+(m+7)+' Q'+x+','+(m+1)+' '+(x+12)+','+(m+7)+'" '+cmp+' stroke-width="2.8"/>'+tn(inv?x+16:x-15,inv?m+18:m-8,'+','middle'):'<path d="M'+(x-12)+','+(m+4)+' H'+(x+12)+'" '+cmp+' stroke-width="2.8"/>')};
+  const indH=(x1,x2,y)=>{const n=4,w=(x2-x1-8)/n;let d='M'+(x1+4)+','+y;for(let i=0;i<n;i++)d+=' a'+(w/2)+','+(w/2)+' 0 0 1 '+w+',0';return W(x1+','+y,(x1+4)+','+y)+W((x2-4)+','+y,x2+','+y)+'<path d="'+d+'" '+cmp+'/>'};
+  const indV=(x,y1,y2,left)=>{const n=4,h=(y2-y1-8)/n;let d='M'+x+','+(y1+4);for(let i=0;i<n;i++)d+=' a'+(h/2)+','+(h/2)+' 0 0 '+(left?0:1)+' 0,'+h;return W(x+','+y1,x+','+(y1+4))+W(x+','+(y2-4),x+','+y2)+'<path d="'+d+'" '+cmp+'/>'};
+  const tri=p=>'<path d="M'+p+' Z" fill="var(--cu)" stroke="var(--cu)" stroke-width="1.4" stroke-linejoin="round"/>';
+  const dH=(x1,x2,y,rev)=>{const m=(x1+x2)/2,a=rev?m+7:m-7,b=rev?m-7:m+7;return W(x1+','+y,(m-7)+','+y)+W((m+7)+','+y,x2+','+y)+tri(a+','+(y-7)+' L'+a+','+(y+7)+' L'+b+','+y)+'<path d="M'+b+','+(y-8)+' V'+(y+8)+'" '+cmp+'/>'};
+  const dV=(x,y1,y2,up)=>{const m=(y1+y2)/2,a=up?m+7:m-7,b=up?m-7:m+7;return W(x+','+y1,x+','+(m-7))+W(x+','+(m+7),x+','+y2)+tri((x-7)+','+a+' L'+(x+7)+','+a+' L'+x+','+b)+'<path d="M'+(x-8)+','+b+' H'+(x+8)+'" '+cmp+'/>'};
+  const resV=(x,y1,y2)=>{const m=(y1+y2)/2,h=30,z=[];for(let k=0;k<=6;k++)z.push((x+(k===0||k===6?0:(k%2?-6:6)))+','+(m-h/2+k*h/6));return W(x+','+y1,x+','+(m-h/2))+W(x+','+(m+h/2),x+','+y2)+'<polyline points="'+z.join(' ')+'" '+cmp+'/>'};
+  const led=(x,y1,y2,up)=>{const n=3,h=(y2-y1)/n;let s=W(x+','+y1,x+','+y2);for(let i=0;i<n;i++){const m=y1+h*(i+0.5),a=up?m+6:m-6,b=up?m-6:m+6;s+='<rect x="'+(x-8)+'" y="'+(m-8)+'" width="16" height="16" fill="var(--bg)"/>'+tri((x-7)+','+a+' L'+(x+7)+','+a+' L'+x+','+b)+'<path d="M'+(x-8)+','+b+' H'+(x+8)+'" '+cmp+'/><path d="M'+(x+10)+','+(m-4)+' l7,-5 M'+(x+13)+','+(m+2)+' l7,-5" stroke="var(--cu2)" stroke-width="1.4" fill="none" marker-end="url(#cAr)"/>'}return s};
+  const mosH=(cx,y)=>{const yc=y+16;return W((cx-14)+','+y,(cx-14)+','+yc)+W((cx+14)+','+y,(cx+14)+','+yc)+'<path d="M'+(cx-20)+','+yc+' h11 M'+(cx-5)+','+yc+' h10 M'+(cx+9)+','+yc+' h11" '+cmp+' stroke-width="2.6"/><path d="M'+(cx-20)+','+(yc+7)+' H'+(cx+20)+'" '+cmp+' stroke-width="2.4"/>'+W(cx+','+(yc+7),cx+','+(yc+24))+W(cx+','+yc,cx+','+(y+7),(cx+14)+','+(y+7))+tri((cx-4)+','+(y+9)+' L'+(cx+4)+','+(y+9)+' L'+cx+','+(yc-2))};
+  const mosV=(x,y1,y2)=>{const c=(y1+y2)/2,xc=x-16;return W(x+','+y1,x+','+(c-10),xc+','+(c-10))+W(xc+','+(c+10),x+','+(c+10),x+','+y2)+'<path d="M'+xc+','+(c-16)+' v10 M'+xc+','+(c-4)+' v8 M'+xc+','+(c+6)+' v10" '+cmp+' stroke-width="2.6"/><path d="M'+(xc-7)+','+(c-16)+' V'+(c+16)+'" '+cmp+' stroke-width="2.4"/>'+W((xc-7)+','+c,(xc-24)+','+c)+W(xc+','+c,(x-2)+','+c,(x-2)+','+(c+10))+tri((xc+9)+','+(c-4)+' L'+(xc+9)+','+(c+4)+' L'+(xc+2)+','+c)};
+  const gnd=(x,y)=>W(x+','+y,x+','+(y+8))+'<path d="M'+(x-9)+','+(y+8)+' h18 M'+(x-6)+','+(y+12)+' h12 M'+(x-3)+','+(y+16)+' h6" '+wire+'/>';
+  const gnd2=(x,y)=>W(x+','+y,x+','+(y+8))+'<path d="M'+(x-9)+','+(y+8)+' h18 L'+x+','+(y+17)+' Z" '+wire+'/>';
+  const box=(x,y1,y2,l)=>W(x+','+y1,x+','+(ym-22))+W(x+','+(ym+22),x+','+y2)+'<rect x="'+(x-21)+'" y="'+(ym-22)+'" width="42" height="44" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>'+tn(x,ym+5,l,'middle');
+  const ci=o.ci,co=o.co,fb=o.fb,pwm=(x,y,a)=>tn(x,y,'PWM',a||'middle'),XC=350;
+  const cin=(x,dy)=>cap(x,yT,yB,1)+dot(x,yT)+dot(x,yB)+tn(x+16,ym+18+(dy||0),'C'+sb('in'))+tv(x+16,ym+33+(dy||0),eng(ci.Cs,'F'));
+  const cout=inv=>(co?cap(XC,yT,yB,1,inv)+tn(XC-16,ym+(inv?-6:18),'C'+sb('out'),'end')+tv(XC-16,ym+(inv?9:33),eng(co.Cs,'F'),'end'):'<path d="M'+XC+','+(yT+40)+' V'+(yB-40)+'" stroke="var(--mute)" stroke-dasharray="3 4"/>'+tv(XC-8,ym+4,L(T('sem C','no C')),'end'))+dot(XC,yT)+dot(XC,yB);
+  const out=inv=>{let s=W(XC+','+yT,(cc?410:392)+','+yT)+W(XC+','+yB,(cc?410:392)+','+yB);
+    if(cc){const xl=410,ys=150;s+=led(xl,yT,ys,inv)+resV(xl,ys,yB)+dot(xl,ys)+tn(xl+24,(yT+ys)/2,'LEDs')+tv(xl+24,(yT+ys)/2+15,dec(+q.Vl.toPrecision(3))+' V')+tn(xl+12,ys+22,'R'+sb('s'))+tv(xl+12,ys+37,fR(fb.Rs));return[s,xl,ys]}
+    const xd=392,xl=472,yd=ym+6;s+=W(xd+','+yT,xl+','+yT)+W(xd+','+yB,xl+','+yB)+resV(xd,yT,yd)+resV(xd,yd,yB)+dot(xd,yT)+dot(xd,yB)+dot(xd,yd)+tn(xd+10,yT+32,'R'+sb('1'))+tv(xd+10,yT+47,eng(fb.R1s,'Ω'))+tn(xd+10,yd+26,'R'+sb('2'))+tv(xd+10,yd+41,eng(fb.R2,'Ω'))+box(xl,yT,yB,L(T('carga','load')));return[s,xd,yd]};
+  const feed=(tx,ty,px,py,lab)=>'<path d="M'+tx+','+ty+' h-12 V236 H'+px+' V'+py+'" fill="none" stroke="var(--cu2)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#cAr)"/>'+tv((tx+px)/2,254,lab,'middle');
+  const lab=cc?L(T('realimentação de corrente: V(R','current feedback: V(R'))+sb('s')+') = '+dec(q.Vref)+' V':L(T('realimentação de tensão: V','voltage feedback: V'))+sb('ref')+' = '+dec(q.Vref)+' V';
+  let s='<defs><marker id="cAr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="var(--cu2)"/></marker></defs>';
+  const qv=o.qV?'≥ '+o.qV+' V':'',dv=o.dVc?'≥ '+o.dVc+' V':'';
+  if(t==='buck'){
+    s+=src(52)+cin(100)+W('52,'+yT,'170,'+yT)+mosH(184,yT)+W('198,'+yT,'258,'+yT)+dot(244,yT)+dV(244,yT,yB,1)+indH(258,328,yT)+W('328,'+yT,XC+','+yT)+cout()+W('52,'+yB,XC+','+yB)+gnd(214,yB);
+    s+=tn(184,yT-14,'Q'+sb('1'),'middle')+tv(204,yT+30,qv)+pwm(184,yT+56)+tn(256,ym+2,'D'+sb('1'))+tv(256,ym+17,dv)+tn(293,yT-18,'L'+sb('1')+' '+eng(o.Ls,'H'),'middle');
+    const r=out(0);s+=r[0]+feed(r[1],r[2],184,yT+62,lab);
+  }else if(t==='boost'){
+    s+=src(52)+cin(96)+W('52,'+yT,'124,'+yT)+indH(124,194,yT)+W('194,'+yT,'222,'+yT)+dot(222,yT)+mosV(222,yT,yB)+dH(222,286,yT)+W('286,'+yT,XC+','+yT)+cout()+W('52,'+yB,XC+','+yB)+gnd(276,yB);
+    s+=tn(159,yT-18,'L'+sb('1')+' '+eng(o.Ls,'H'),'middle')+tn(230,ym-24,'Q'+sb('1'))+tv(230,ym+38,qv)+pwm(178,ym+5,'end')+tn(254,yT-14,'D'+sb('1')+' '+dv,'middle');
+    const r=out(0);s+=r[0]+feed(r[1],r[2],160,ym+14,lab);
+  }else if(t==='bb'){
+    s+=src(52)+cin(100)+W('52,'+yT,'166,'+yT)+mosH(180,yT)+W('194,'+yT,'230,'+yT)+dot(230,yT)+indV(230,yT,yB)+dot(230,yB)+dH(230,294,yT,1)+W('294,'+yT,XC+','+yT)+cout(1)+W('52,'+yB,XC+','+yB)+gnd(166,yB);
+    s+=tn(180,yT-14,'Q'+sb('1'),'middle')+tv(200,yT+30,qv)+pwm(180,yT+56)+tn(244,ym+2,'L'+sb('1'))+tv(244,ym+17,eng(o.Ls,'H'))+tn(262,yT-14,'D'+sb('1')+' '+dv,'middle')+tv(494,yT-14,'−V'+sb('out'),'end');
+    const r=out(1);s+=r[0]+feed(r[1],r[2],180,yT+62,lab);
+  }else{
+    const xp=188,xs=234,yc=128,c=173;
+    s+=src(52)+cin(98,-24)+W('52,'+yT,xp+','+yT)+indV(xp,yT,yc)+W(xp+','+yc,xp+',146')+mosV(xp,146,yB)+W('52,'+yB,xp+','+yB)+gnd(76,yB);
+    s+='<path d="M208,'+(yT-2)+' V'+(yc+2)+' M213,'+(yT-2)+' V'+(yc+2)+'" stroke="var(--ink)" stroke-width="1.8"/>';
+    s+=indV(xs,yT,yc,1)+'<circle cx="'+(xp-9)+'" cy="'+(yT+8)+'" r="2.8" fill="var(--ink)"/><circle cx="'+(xs+9)+'" cy="'+(yc-8)+'" r="2.8" fill="var(--ink)"/>';
+    s+='<rect x="140" y="'+(yT+16)+'" width="30" height="34" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>'+tn(155,yT+37,'RCD','middle')+W('155,'+yT,'155,'+(yT+16))+W('155,'+(yT+50),'155,138',xp+',138')+dot(155,yT)+dot(xp,138);
+    s+=W(xs+','+yT,'258,'+yT)+dH(258,318,yT)+W('318,'+yT,XC+','+yT)+W(xs+','+yc,'272,'+yc,'272,'+yB,XC+','+yB)+cout()+gnd2(300,yB);
+    s+=tn(210.5,22,'L'+sb('m')+' '+eng(o.Ls,'H'),'middle')+tn(210.5,40,'N'+sb('p')+':N'+sb('s')+' = '+dec(o.n.toFixed(2)),'middle')+tn(xp+10,c+6,'Q'+sb('1'))+tv(xp+10,c+21,qv)+pwm(xp-44,c+5,'end')+tn(288,yT-14,'D'+sb('1')+' '+dv,'middle');
+    const r=out(0);s+=r[0];
+    s+='<path d="M'+r[1]+','+r[2]+' h-12 V236 H226" fill="none" stroke="var(--cu2)" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="196" y="226" width="30" height="20" rx="3" fill="var(--bg)" stroke="var(--cu2)" stroke-width="1.4"/>'+tv(211,240,'opto','middle')+'<path d="M196,236 H'+(xp-64)+' V'+(c+12)+'" fill="none" stroke="var(--cu2)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#cAr)"/>'+tv(340,256,lab,'middle');
+  }
+  return '<style>.cn{font:600 13.5px "Source Sans 3",sans-serif;fill:var(--ink)}.cv{font:600 12.5px "Source Sans 3",sans-serif;fill:var(--cu2)}</style>'+s;
+}
+function drawConv(){
+  const q=convQ(),fly=q.t==='fly',cc=q.m==='cc';
+  $('cgCV').classList.toggle('off',cc);$('cgCC').classList.toggle('off',!cc);$('cgFly').classList.toggle('off',!fly);
+  const o=sizeConv(q),v=$('oCv');
+  if(o.err){$('cRes').innerHTML='';$('cTab').innerHTML='';$('cSch').innerHTML='';cwSvg.innerHTML='';$('cCap').textContent='';$('cGo').hidden=true;v.style.color=RED;v.innerHTML=o.err.map(L).join(' ');return}
+  const A=x=>eng(x,'A');
+  $('cRes').innerHTML=[[dec(o.Dmin.toFixed(2))+' – '+dec(o.Dmax.toFixed(2)),T('razão cíclica D (V<sub>in</sub> máx → mín)','duty cycle D (V<sub>in</sub> max → min)')],[eng(o.Ls,'H'),fly?T('indutância magnetizante L<sub>m</sub>','magnetising inductance L<sub>m</sub>'):T('indutância L','inductance L')],[A(o.Ipk),fly?T('pico no primário','primary peak'):T('pico no indutor','inductor peak')],[eng(q.Vo*q.Io,'W'),cc?T('potência nos LEDs + R<sub>s</sub>','power in LEDs + R<sub>s</sub>'):T('potência de saída','output power')]].map(t=>'<div><strong>'+esc(t[0])+'</strong><span>'+L(t[1])+'</span></div>').join('');
+  v.style.color='';v.innerHTML=(o.ccm?esc(L(T('MCC em toda a faixa de entrada com carga plena.','CCM over the whole input range at full load.'))):'')+(o.warn.length?' <span style="color:'+RED+'">'+o.warn.map(L).join(' ')+'</span>':'');
+  $('cSch').innerHTML=convSch(o);$('cSch').setAttribute('aria-label',L(CTN[q.t]));
+  $('cCap').innerHTML=esc(L(CTN[q.t]))+' · '+esc(L(cc?T('corrente constante','constant current'):T('tensão constante','constant voltage')))+'. '+esc(L(T('Esquema didático, sem filtro de EMI, partida nem proteções.','Teaching sketch, without EMI filter, start-up or protections.')));
+  const sb=s=>'<sub>'+s+'</sub>',dt=o.dVc&&o.dVc<=200?'Schottky':L(T('ultrarrápido','ultrafast')),rows=[];
+  rows.push([fly?'L'+sb('m'):'L'+sb('1'),eng(o.Lreq,'H'),eng(o.Ls,'H')+' (E12)','I'+sb('sat')+' ≥ '+A(1.3*o.Ipk)+' · I'+sb('rms')+' '+A(o.Lrms)]);
+  if(fly){const n=o.n;let best=null;for(let ns=2;ns<=16;ns++){const np=Math.round(n*ns),e=Math.abs(np/ns-n)/n;if(!best||e<best.e-0.002)best={np,ns,e}}
+    rows.push(['N'+sb('p')+':N'+sb('s'),dec(n.toFixed(2)),best.np+':'+best.ns+' ('+dec((best.np/best.ns).toFixed(2))+')','V'+sb('OR')+' = '+dec(o.Vor.toFixed(0))+' V; '+L(T('espiras conforme o núcleo','turns depend on the core'))])}
+  rows.push(['Q'+sb('1')+' (MOSFET)','V'+sb('DS')+' '+dec(o.Vds.toFixed(o.Vds<100?1:0))+' V',o.qV?'≥ '+o.qV+' V':'–','I'+sb('pk')+' '+A(o.Ipk)+' · I'+sb('rms')+' '+A(o.swRms)]);
+  rows.push(['D'+sb('1'),'V'+sb('R')+' '+dec(o.dV.toFixed(o.dV<100?1:0))+' V',o.dVc?dt+' ≥ '+o.dVc+' V':'–','I'+sb('F(AV)')+' '+A(o.dAvg)+' · I'+sb('pk')+' '+A(o.dPk)]);
+  rows.push(['C'+sb('out'),o.co?'≥ '+eng(o.co.C,'F'):L(T('dispensável','not needed')),o.co?eng(o.co.Cs,'F')+(o.co.V?' ≥ '+dec(o.co.V)+' V':''):L(T('opcional','optional')),o.co?'ESR ≤ '+fR(o.co.esr)+' · I'+sb('rms')+' '+A(o.co.irms):L(T('o LED tolera a ondulação do indutor','the LED tolerates the inductor ripple'))]);
+  rows.push(['C'+sb('in'),'≥ '+eng(o.ci.C,'F'),eng(o.ci.Cs,'F')+(o.ci.V?' ≥ '+dec(o.ci.V)+' V':''),'I'+sb('rms')+' '+A(o.ci.irms)]);
+  if(fly&&o.cl)rows.push([L(T('Grampo RCD','RCD clamp')),'R '+eng(o.cl.R,'Ω'),'R '+eng(o.cl.Rs,'Ω')+' · C '+eng(o.cl.Cc,'F'),'V'+sb('gr')+' '+dec(o.Vcl.toFixed(0))+' V · P '+eng(o.cl.Pr,'W')]);
+  if(cc)rows.push(['R'+sb('s'),fR(o.fb.R),fR(o.fb.Rs)+' (E24)'+(o.fb.Pr?' · '+dec(o.fb.Pr)+' W':''),'I'+sb('LED')+' '+L(T('real','actual'))+' '+A(o.fb.I)+' · P '+eng(o.fb.P,'W')]);
+  else rows.push(['R'+sb('1')+' / R'+sb('2'),'R'+sb('1')+' '+eng(o.fb.R1,'Ω'),eng(o.fb.R1s,'Ω')+' / '+eng(o.fb.R2,'Ω')+' (E96)','V'+sb('out')+' '+L(T('real','actual'))+' '+dec(o.fb.Vreal.toFixed(2))+' V']);
+  const hd=[T('Componente','Part'),T('Calculado','Calculated'),T('Sugestão','Suggestion'),T('Esforço / requisito','Stress / requirement')];
+  $('cTab').innerHTML='<div class="scroll"><table class="ptab ctab"><thead><tr>'+hd.map(h=>'<th>'+esc(L(h))+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  const go=$('cGo');go.hidden=!(q.t==='buck'||fly);go.textContent=L(T('Levar para a aba Perdas →','Send to the Losses tab →'));
+  // waveforms
+  const W=cwSvg.clientWidth,H=cwSvg.clientHeight;if(!W)return;
+  const p=o.pw,ml=52,mr=16,mt=14,gap=30,mb=26,h1=(H-mt-gap-mb)*0.42,h2=(H-mt-gap-mb)-h1,yA=mt,yB2=mt+h1+gap,X=u=>ml+u/2*(W-ml-mr);
+  const vOff=p.Vds,Ys=x=>yA+h1-(x/vOff)*(h1-8),iMax=p.Ipk*1.12,iMin=Math.min(0,p.Iv),Yi=i=>yB2+h2-((i-iMin)/(iMax-iMin))*h2;
+  let s='',dv='',di='';
+  for(let k=0;k<2;k++){const a=k,b=k+p.D,c=k+1;dv+=(k?'L':'M')+X(a)+','+Ys(0)+' L'+X(b)+','+Ys(0)+' L'+X(b)+','+Ys(vOff)+' L'+X(c)+','+Ys(vOff)+(k===1?'':' L'+X(c)+','+Ys(0));di+=(k?'L':'M')+X(a)+','+Yi(p.Iv)+' L'+X(b)+','+Yi(p.Ipk)+' L'+X(c)+','+Yi(p.Iv)}
+  s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Ys(0)+'" y2="'+Ys(0)+'" stroke="var(--line)"/><line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Yi(0)+'" y2="'+Yi(0)+'" stroke="var(--line)"/>';
+  [0,0.5,1,1.5,2].forEach(u=>{s+='<line x1="'+X(u)+'" x2="'+X(u)+'" y1="'+yA+'" y2="'+(yB2+h2)+'" stroke="var(--line)" stroke-dasharray="'+(u%1?'2 4':'0')+'"/>'});
+  s+='<path d="'+dv+'" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="'+di+'" fill="none" stroke="var(--cu)" stroke-width="2.6" stroke-linejoin="round"/>';
+  s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Yi(p.IL)+'" y2="'+Yi(p.IL)+'" stroke="var(--mute)" stroke-dasharray="5 4"/>';
+  s+='<text x="'+(ml-6)+'" y="'+(Ys(vOff)+4)+'" text-anchor="end" class="ax">'+dec(vOff.toFixed(vOff<100?1:0))+' V</text><text x="'+(ml-6)+'" y="'+(Ys(0)+4)+'" text-anchor="end" class="ax">0</text>';
+  s+='<text x="'+(ml-6)+'" y="'+(Yi(p.Ipk)+4)+'" text-anchor="end" class="ax">'+A(p.Ipk)+'</text><text x="'+(ml-6)+'" y="'+(Yi(p.Iv)+4)+'" text-anchor="end" class="ax">'+A(p.Iv)+'</text>';
+  s+='<text x="'+(ml+6)+'" y="'+(yA+12)+'" class="lbs" fill="var(--ink)">v'+'<tspan baseline-shift="sub" font-size="10">DS</tspan> (Q<tspan baseline-shift="sub" font-size="10">1</tspan>)</text><text x="'+(ml+6)+'" y="'+(yB2+h2-6)+'" class="lbs" fill="var(--cu2)">'+(fly?'i<tspan baseline-shift="sub" font-size="10">Lm</tspan>':'i<tspan baseline-shift="sub" font-size="10">L</tspan>')+' · '+esc(L(T('média','avg')))+' '+A(p.IL)+' · Δ '+A(p.dI)+'</text>';
+  s+='<text x="'+X(p.D/2)+'" y="'+(H-8)+'" text-anchor="middle" class="ax">D·T</text><text x="'+X(1)+'" y="'+(H-8)+'" text-anchor="middle" class="ax">T = '+eng(1/q.f,'s')+'</text><text x="'+(W-mr)+'" y="'+(H-8)+'" text-anchor="end" class="ax">V<tspan baseline-shift="sub" font-size="9">in</tspan> '+dec(p.Vin.toFixed(p.Vin<100?1:0))+' V · D '+dec(p.D.toFixed(2))+'</text>';
+  cwSvg.innerHTML=AX+s;
+}
+new ResizeObserver(drawConv).observe(cwSvg);
+['cTop','cMode','cVi1','cVi2','cVo','cIo','cDv','cRefV','cVl','cIl','cDi','cRd','cRefI','cF','cR','cVf','cDm','cLk'].forEach(id=>{$(id).addEventListener('input',drawConv);$(id).addEventListener('change',drawConv)});
+$('cTop').addEventListener('change',()=>{const p=CPRE[$('cTop').value];if(!p)return;['cVi1','cVi2','cF','cVo','cIo','cVl','cIl','cR'].forEach((id,i)=>{$(id).value=p[i]});drawConv()});
+$('cGo').addEventListener('click',()=>{const q=convQ(),o=sizeConv(q);if(o.err)return;let clip=0;const put=(id,v)=>{const e=$(id),lo=+e.min,hi=+e.max;if(v<lo*0.999||v>hi*1.001)clip++;e.value=String(Math.max(lo,Math.min(hi,v)))};
+  const vin=(q.Va+q.Vb)/2;
+  if(q.t==='buck'){$('pTop').value='buck';put('pbV',vin);put('pbO',q.Vo);put('pbI',q.Io);put('pbF',Math.log10(q.f));put('pbL',Math.log10(o.Ls*1e6));put('pbD',q.Vf)}
+  else{$('pTop').value='fly';put('pfV',vin/Math.SQRT2);put('pfO',q.Vo);put('pfI',q.Io);put('pfF',q.f/1e3);put('pfN',o.n);put('pfL',o.Ls*1e3);put('pfD',q.Vf)}
+  drawLoss();if(clip)$('oPv').innerHTML+=' <span style="color:'+RED+'">'+L(T('Alguns valores do dimensionamento ficaram fora da faixa desta aba e foram limitados.','Some sizing values were outside this tab\'s range and were limited.'))+'</span>';showLab('perdas');try{history.replaceState(null,'','#perdas')}catch(_){}$('labtabs').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+
+function drawLab(){buildConv();drawConv();drawEMI();buildTHD();drawTHD();buildFK();drawFK();buildBode();drawLoop2();buildLoss();drawLoss();buildTj();drawTj();buildTM();drawTM();buildModels();MODELS.forEach(drawModel);drawTrafo();buildSMG();drawCaseEMI();buildTB();buildCIR();buildShots()}
 
 const root=document.documentElement;
 const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
