@@ -28,7 +28,7 @@
 <meta name="twitter:title" content="Edelvan Chagas · Portfólio de engenharia eletrônica">
 <meta name="twitter:description" content="Físico e engenheiro de projetos eletrônicos: simulação de circuitos (CAE), drivers de LED e EMC conduzida, com estudos de caso e demonstrações interativas.">
 <meta name="twitter:image" content="https://edscience-dev.github.io/img/og-card.png">
-<meta name="claude:search" content="Bilingual (Portuguese/English) engineering portfolio for an electronics project engineer in circuit simulation (CAE), LED drivers and conducted EMI. Shows a co-simulation loop, anonymised case studies, in-house software, and a tabbed interactive lab (LC filter Bode plot, EMI harmonic spectrum against CISPR 15, THD and power factor, IEEE 1789 flicker, control-loop Bode, flyback and buck loss budget, LED junction temperature chain, TM-21 lumen-maintenance projection) plus DC-DC converter sizing for buck, boost, inverting buck-boost and flyback in constant-voltage or constant-current mode, with shareable links, SPICE models of real components and a flyback transformer winding view. PCB-styled, light and dark themes.">
+<meta name="claude:search" content="Bilingual (Portuguese/English) engineering portfolio for an electronics project engineer in circuit simulation (CAE), LED drivers and conducted EMI. Shows a co-simulation loop, anonymised case studies, in-house software, and a tabbed interactive lab (LC filter Bode plot, EMI harmonic spectrum against CISPR 15, THD and power factor, IEEE 1789 flicker, control-loop Bode, flyback and buck loss budget, LED junction temperature chain, TM-21 lumen-maintenance projection, SDCM against IEC 60081 and ANSI C78.377 with a driver colour budget) plus DC-DC converter sizing for buck, boost, inverting buck-boost and flyback in constant-voltage or constant-current mode, with shareable links, SPICE models of real components and a flyback transformer winding view. PCB-styled, light and dark themes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -352,7 +352,7 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 @media(max-width:600px){.res.q{grid-template-columns:repeat(2,minmax(0,1fr))}.lb2{grid-template-columns:minmax(0,1fr) 7.4em;row-gap:4px}.lb2 .tr{grid-column:1 / -1;grid-row:2}.chart.tjc{min-height:360px}.chart.tmc{min-height:320px}}
 .frm.two{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:end}
 .frm.two .rst2{grid-column:1 / -1}
-.frm.two .in{gap:6px}.frm.two .in input{flex:1 1 0;width:0;padding:10px 10px}.frm.two .u{flex:none;width:1.9em}
+.frm.two .in{gap:6px}.frm.two .in input{flex:1 1 0;width:0;padding:10px 10px}.frm.two .u{flex:none;width:auto;min-width:1.9em}
 .csch{margin:0 0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:10px 10px 8px}
 .csch svg{display:block;width:100%;height:auto;max-height:360px}
 .csch figcaption{margin:6px 4px 0}
@@ -360,6 +360,17 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 .ptab.ctab td{white-space:nowrap;vertical-align:middle}
 .ptab.ctab td:first-child{font-family:inherit;font-weight:600}
 .ptab.ctab td:nth-child(3){color:var(--cu2);font-weight:600}
+.chart.sdc{min-height:500px}
+.frm .sdh{grid-column:1 / -1;margin:8px 0 6px;padding-top:12px;border-top:1px solid var(--line);font-weight:600;color:var(--ink);font-size:15px}
+.sbt{position:relative;display:flex;height:22px;border:1px solid var(--line);border-radius:4px;background:var(--bg);margin:6px 0 8px}
+.sbt i{display:block;height:100%;opacity:.85}
+.sbt i.s0,.sbl i.s0{background:var(--c1)}.sbt i.s1,.sbl i.s1{background:var(--c3)}.sbt i.s2,.sbl i.s2{background:var(--cu)}
+.sbt b{position:absolute;top:-6px;bottom:-6px;width:2px;margin-left:-1px;background:var(--ink)}
+.sbl{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-bottom:6px}
+.sbl i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.sbl i.lm{width:3px;height:14px;background:var(--ink);border-radius:0}
+.sbl .sbn{font-size:13px}
+@media(max-width:600px){.chart.sdc{min-height:360px}}
 </style>
 </head>
 <body>
@@ -427,8 +438,8 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 
 <section class="band alt" id="lab"><div class="wrap">
 <h2><span class="pt">Laboratório interativo</span><span class="en">Interactive lab</span></h2>
-<p class="lead"><span class="pt">Nove calculadoras com os modelos que uso nos projetos: dimensionamento de conversores, filtros e EMI, qualidade de energia, controle, perdas, térmica e vida útil do LED. Cada aba guarda a própria configuração, e o botão Copiar link gera um endereço que abre a aba exatamente como está.</span><span class="en">Nine calculators built on the models I use in projects: converter sizing, filters and EMI, power quality, control, losses, thermal and LED lifetime. Each tab keeps its own settings, and Copy link produces an address that opens the tab exactly as it is.</span></p>
-<div class="tabs" id="labtabs" role="tablist" aria-label="Laboratórios / Labs"><button class="tab" type="button" role="tab" id="tb-conv" aria-controls="conv" aria-selected="true" tabindex="0"><span class="pt">Dimensionamento</span><span class="en">Converter sizing</span></button><button class="tab" type="button" role="tab" id="tb-demo" aria-controls="demo" aria-selected="false" tabindex="-1"><span class="pt">Filtro LC</span><span class="en">LC filter</span></button><button class="tab" type="button" role="tab" id="tb-emi" aria-controls="emi" aria-selected="false" tabindex="-1"><span class="pt">EMI conduzida</span><span class="en">Conducted EMI</span></button><button class="tab" type="button" role="tab" id="tb-thd" aria-controls="thd" aria-selected="false" tabindex="-1"><span class="pt">THD e FP</span><span class="en">THD and PF</span></button><button class="tab" type="button" role="tab" id="tb-flicker" aria-controls="flicker" aria-selected="false" tabindex="-1"><span class="pt">Flicker</span><span class="en">Flicker</span></button><button class="tab" type="button" role="tab" id="tb-malha" aria-controls="malha" aria-selected="false" tabindex="-1"><span class="pt">Malha de controle</span><span class="en">Control loop</span></button><button class="tab" type="button" role="tab" id="tb-perdas" aria-controls="perdas" aria-selected="false" tabindex="-1"><span class="pt">Perdas</span><span class="en">Losses</span></button><button class="tab" type="button" role="tab" id="tb-tj" aria-controls="tj" aria-selected="false" tabindex="-1"><span class="pt">Temperatura de junção</span><span class="en">Junction temperature</span></button><button class="tab" type="button" role="tab" id="tb-tm21" aria-controls="tm21" aria-selected="false" tabindex="-1"><span class="pt">Vida útil TM-21</span><span class="en">TM-21 lifetime</span></button></div>
+<p class="lead"><span class="pt">Dez calculadoras com os modelos que uso nos projetos: dimensionamento de conversores, filtros e EMI, qualidade de energia, controle, perdas, térmica, vida útil e cor do LED. Cada aba guarda a própria configuração, e o botão Copiar link gera um endereço que abre a aba exatamente como está.</span><span class="en">Ten calculators built on the models I use in projects: converter sizing, filters and EMI, power quality, control, losses, thermal, LED lifetime and colour. Each tab keeps its own settings, and Copy link produces an address that opens the tab exactly as it is.</span></p>
+<div class="tabs" id="labtabs" role="tablist" aria-label="Laboratórios / Labs"><button class="tab" type="button" role="tab" id="tb-conv" aria-controls="conv" aria-selected="true" tabindex="0"><span class="pt">Dimensionamento</span><span class="en">Converter sizing</span></button><button class="tab" type="button" role="tab" id="tb-demo" aria-controls="demo" aria-selected="false" tabindex="-1"><span class="pt">Filtro LC</span><span class="en">LC filter</span></button><button class="tab" type="button" role="tab" id="tb-emi" aria-controls="emi" aria-selected="false" tabindex="-1"><span class="pt">EMI conduzida</span><span class="en">Conducted EMI</span></button><button class="tab" type="button" role="tab" id="tb-thd" aria-controls="thd" aria-selected="false" tabindex="-1"><span class="pt">THD e FP</span><span class="en">THD and PF</span></button><button class="tab" type="button" role="tab" id="tb-flicker" aria-controls="flicker" aria-selected="false" tabindex="-1"><span class="pt">Flicker</span><span class="en">Flicker</span></button><button class="tab" type="button" role="tab" id="tb-malha" aria-controls="malha" aria-selected="false" tabindex="-1"><span class="pt">Malha de controle</span><span class="en">Control loop</span></button><button class="tab" type="button" role="tab" id="tb-perdas" aria-controls="perdas" aria-selected="false" tabindex="-1"><span class="pt">Perdas</span><span class="en">Losses</span></button><button class="tab" type="button" role="tab" id="tb-tj" aria-controls="tj" aria-selected="false" tabindex="-1"><span class="pt">Temperatura de junção</span><span class="en">Junction temperature</span></button><button class="tab" type="button" role="tab" id="tb-tm21" aria-controls="tm21" aria-selected="false" tabindex="-1"><span class="pt">Vida útil TM-21</span><span class="en">TM-21 lifetime</span></button><button class="tab" type="button" role="tab" id="tb-sdcm" aria-controls="sdcm" aria-selected="false" tabindex="-1"><span class="pt">Cor (SDCM)</span><span class="en">Colour (SDCM)</span></button></div>
 <div class="labp" id="conv" role="tabpanel" aria-labelledby="tb-conv">
 <div class="lhd"><h3 class="lt"><span class="pt">Dimensionamento de conversores CC-CC</span><span class="en">DC-DC converter sizing</span></h3><div class="shw"><button class="btn shr" type="button" data-lab="conv"><span class="pt">Copiar link</span><span class="en">Copy link</span></button><span class="shm" aria-live="polite"></span></div></div>
 <p class="lead"><span class="pt">As quatro topologias básicas, sem CI: escolha a topologia e o modo de controle, informe a entrada e a saída e veja o valor de cada componente, os esforços de tensão e corrente e as formas de onda. Cálculo ideal em modo de condução contínua (MCC), para o primeiro dimensionamento.</span><span class="en">The four basic topologies, without an IC: pick the topology and control mode, enter the input and output and get each component value, the voltage and current stresses and the waveforms. Ideal calculation in continuous conduction mode (CCM), for first-pass sizing.</span></p>
@@ -781,6 +792,57 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 <li><span class="pt">A T<sub>s</sub> vem da medição ou do modelo térmico: poucos graus a menos no ponto de solda podem valer dezenas de milhares de horas.</span><span class="en">T<sub>s</sub> comes from measurement or from the thermal model: a few degrees less at the solder point can be worth tens of thousands of hours.</span></li>
 <li><span class="pt">A calculadora TM-21 que desenvolvi em coautoria faz esse cálculo a partir dos PDFs LM-80; aqui os dados são sintéticos.</span><span class="en">The TM-21 calculator I co-developed does this from LM-80 PDF reports; here the data are synthetic.</span></li>
 <li><span class="pt"><b>Experimente:</b> com o conjunto A, encurte o ensaio para 6 000 h e veja o limite declarável cair para 36 000 h; depois escolha o conjunto C e suba T<sub>s</sub> para 95 °C.</span><span class="en"><b>Try it:</b> with set A, shorten the test to 6,000 h and watch the claimable limit drop to 36,000 h; then pick set C and raise T<sub>s</sub> to 95 °C.</span></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="labp" id="sdcm" role="tabpanel" aria-labelledby="tb-sdcm" hidden>
+<div class="lhd"><h3 class="lt"><span class="pt">Cor do LED: SDCM, IEC × ANSI</span><span class="en">LED colour: SDCM, IEC vs ANSI</span></h3><div class="shw"><button class="btn shr" type="button" data-lab="sdcm"><span class="pt">Copiar link</span><span class="en">Copy link</span></button><span class="shm" aria-live="polite"></span></div></div>
+<p class="lead"><span class="pt">Distância de uma cromaticidade medida até o alvo em passos de elipse de MacAdam (SDCM), pela IEC 60081 e pela ANSI C78.377, e o orçamento de cor que limita a tolerância de corrente do driver.</span><span class="en">Distance from a measured chromaticity to the target in MacAdam ellipse steps (SDCM), per IEC 60081 and ANSI C78.377, and the colour budget that limits the driver current tolerance.</span></p>
+<div class="calc ex" style="margin-top:18px">
+<form class="frm two" id="fsd" onsubmit="return false">
+<div class="fld wide"><label for="sStd"><span class="pt">Referência do gráfico</span><span class="en">Chart reference</span></label><div class="in"><select id="sStd"></select></div></div>
+<div class="fld wide"><label for="sCct"><span class="pt">CCT nominal</span><span class="en">Nominal CCT</span></label><div class="in"><select id="sCct"></select></div></div>
+<div class="fld"><label for="sX"><span class="pt">x medido</span><span class="en">measured x</span></label><div class="in"><input id="sX" type="number" min="0.2" max="0.6" step="0.0001" value="0.4365"><span class="u"></span></div></div>
+<div class="fld"><label for="sY"><span class="pt">y medido</span><span class="en">measured y</span></label><div class="in"><input id="sY" type="number" min="0.2" max="0.6" step="0.0001" value="0.4045"><span class="u"></span></div></div>
+<p class="cehd sdh"><span class="pt">Orçamento de cor do driver</span><span class="en">Driver colour budget</span></p>
+<div class="fld"><label for="sLim"><span class="pt">Limite</span><span class="en">Limit</span></label><div class="in"><input id="sLim" type="number" min="1" max="10" step="any" value="5"><span class="u">SDCM</span></div></div>
+<div class="fld"><label for="sBin"><span class="pt">Bin do LED</span><span class="en">LED bin</span></label><div class="in"><input id="sBin" type="number" min="0" max="10" step="any" value="3"><span class="u">SDCM</span></div></div>
+<div class="fld"><label for="sTh"><span class="pt">Deriva térmica</span><span class="en">Thermal drift</span></label><div class="in"><input id="sTh" type="number" min="0" max="10" step="any" value="1"><span class="u">SDCM</span></div></div>
+<div class="fld"><label for="sTol"><span class="pt">Tolerância de I<sub>LED</sub></span><span class="en">I<sub>LED</sub> tolerance</span></label><div class="in"><input id="sTol" type="number" min="0.1" max="50" step="any" value="5"><span class="u">± %</span></div></div>
+<div class="fld"><label for="sDx">Δx <span class="pt">por +10 % de I</span><span class="en">per +10 % I</span></label><div class="in"><input id="sDx" type="number" step="0.0001" value="-0.0006"><span class="u"></span></div></div>
+<div class="fld"><label for="sDy">Δy <span class="pt">por +10 % de I</span><span class="en">per +10 % I</span></label><div class="in"><input id="sDy" type="number" step="0.0001" value="-0.0012"><span class="u"></span></div></div>
+<div class="fld wide"><label for="sMet"><span class="pt">Soma das parcelas</span><span class="en">Combining the shares</span></label><div class="in"><select id="sMet"></select></div></div>
+<p class="note fnote"><span class="pt">Δx e Δy: deslocamento de cromaticidade com a corrente, da curva do datasheet do LED (os valores iniciais são só exemplo). Deriva térmica: mudança de cor entre a temperatura do bin e a de operação.</span><span class="en">Δx and Δy: chromaticity shift with current, from the LED datasheet curve (the initial values are only an example). Thermal drift: colour change between the binning and operating temperatures.</span></p>
+<button class="btn rst2" type="button" data-lab="sdcm"><span class="pt">Restaurar valores</span><span class="en">Reset values</span></button>
+</form>
+<div>
+<div class="res q" id="sRes"></div>
+<p class="bdv" id="oSv"></p>
+<div class="lgd" id="sLeg"></div>
+<div class="fig chart sdc" id="sdFig"><svg id="sdSvg"></svg></div>
+<p class="cehd"><span class="pt">Orçamento de cor do driver</span><span class="en">Driver colour budget</span></p>
+<div class="res q" id="sBRes"></div>
+<div class="sbar" id="sBar"></div>
+<p class="bdv" id="oSb"></p>
+<p class="note" style="margin-top:8px"><span class="pt">SDCM = √(g<sub>11</sub>·Δx² + 2·g<sub>12</sub>·Δx·Δy + g<sub>22</sub>·Δy²), em CIE 1931. IEC 60081 (anexo D): centros F2700 (0,463; 0,420) a F6500 (0,313; 0,337) com os coeficientes g da norma. ANSI C78.377: elipses de MacAdam nos centros ANSI com os semieixos e o ângulo usados pelos fabricantes de LED (por passo: 2700 K, a = 0,00270, b = 0,00140, θ = 53,7°), e quadrângulo pela CCT alvo ± tolerância e Duv ± 0,006. CCT e Duv pelo lugar de Planck em CIE 1960 (aproximação de Krystek). Orçamento: a parcela da corrente é o SDCM do deslocamento (tolerância/10 %)·(Δx, Δy) na elipse do alvo; "pior caso" soma as parcelas e "RSS" faz a raiz da soma dos quadrados. A UE 2019/2020 exige variação de cor dentro de 6 passos de MacAdam.</span><span class="en">SDCM = √(g<sub>11</sub>·Δx² + 2·g<sub>12</sub>·Δx·Δy + g<sub>22</sub>·Δy²), in CIE 1931. IEC 60081 (Annex D): centres F2700 (0.463, 0.420) to F6500 (0.313, 0.337) with the standard's g coefficients. ANSI C78.377: MacAdam ellipses at the ANSI centres with the semi-axes and angle used by LED makers (per step: 2700 K, a = 0.00270, b = 0.00140, θ = 53.7°), and quadrangle from target CCT ± tolerance and Duv ± 0.006. CCT and Duv from the Planckian locus in CIE 1960 (Krystek approximation). Budget: the current share is the SDCM of the shift (tolerance/10 %)·(Δx, Δy) on the target ellipse; "worst case" adds the shares and "RSS" takes the root of the sum of squares. EU 2019/2020 requires colour variation within 6 MacAdam steps.</span></p>
+<div class="expl rd">
+<h3><span class="pt">Como ler</span><span class="en">How to read it</span></h3>
+<ul>
+<li><span class="pt"><b>Elipses:</b> 3, 5 e 7 passos da referência escolhida; a outra norma aparece só com 3 passos, mais clara. Um passo é o limiar em que a diferença de cor começa a ser percebida.</span><span class="en"><b>Ellipses:</b> 3, 5 and 7 steps of the chosen reference; the other standard shows only 3 steps, lighter. One step is the threshold at which a colour difference starts to be noticed.</span></li>
+<li><span class="pt"><b>Linha preta:</b> lugar de Planck, com as CCTs marcadas. Acima dela o branco puxa para o verde (Duv positivo); abaixo, para o magenta.</span><span class="en"><b>Black line:</b> Planckian locus, with CCTs marked. Above it white leans green (positive Duv); below, magenta.</span></li>
+<li><span class="pt"><b>Ponto e traço:</b> a cromaticidade medida e quanto ela anda com a tolerância de corrente do driver.</span><span class="en"><b>Point and bar:</b> the measured chromaticity and how far it moves with the driver current tolerance.</span></li>
+<li><span class="pt"><b>Barra do orçamento:</b> bin, deriva térmica e corrente somadas contra o limite de projeto.</span><span class="en"><b>Budget bar:</b> bin, thermal drift and current added up against the design limit.</span></li>
+</ul>
+</div>
+</div>
+<div class="expl ap">
+<h3><span class="pt">Aplicação</span><span class="en">Application</span></h3>
+<ul>
+<li><span class="pt">O mesmo ponto dá SDCM diferentes pela IEC e pela ANSI, porque os centros e as elipses não coincidem: é a base para escolher a referência de cromaticidade de uma linha de produtos.</span><span class="en">The same point gives different SDCM under IEC and ANSI, because the centres and ellipses do not coincide: this is the basis for choosing the chromaticity reference of a product line.</span></li>
+<li><span class="pt">No orçamento, o bin do LED e a deriva térmica consomem a maior parte do limite; o que sobra define a tolerância de corrente que o driver pode ter sem a luminária mudar de cor.</span><span class="en">In the budget, the LED bin and thermal drift take most of the limit; what is left sets the current tolerance the driver may have without the luminaire changing colour.</span></li>
+<li><span class="pt">Meu app "SDCM no dimensionamento do driver" faz esse orçamento com os dados de cada projeto; aqui os coeficientes de corrente são de exemplo.</span><span class="en">My app "SDCM in LED driver sizing" runs this budget with each project's data; here the current coefficients are an example.</span></li>
+<li><span class="pt"><b>Experimente:</b> troque a referência entre IEC e ANSI com o mesmo ponto; depois suba o bin para 4 e veja a tolerância permitida cair.</span><span class="en"><b>Try it:</b> switch the reference between IEC and ANSI with the same point; then raise the bin to 4 and watch the allowed tolerance drop.</span></li>
 </ul>
 </div>
 </div>
@@ -1982,7 +2044,86 @@ $('cGo').addEventListener('click',()=>{const q=convQ(),o=sizeConv(q);if(o.err)re
   else{$('pTop').value='fly';put('pfV',vin/Math.SQRT2);put('pfO',q.Vo);put('pfI',q.Io);put('pfF',q.f/1e3);put('pfN',o.n);put('pfL',o.Ls*1e3);put('pfD',q.Vf)}
   drawLoss();if(clip)$('oPv').innerHTML+=' <span style="color:'+RED+'">'+L(T('Alguns valores do dimensionamento ficaram fora da faixa desta aba e foram limitados.','Some sizing values were outside this tab\'s range and were limited.'))+'</span>';showLab('perdas');try{history.replaceState(null,'','#perdas')}catch(_){}$('labtabs').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 
-function drawLab(){buildConv();drawConv();drawEMI();buildTHD();drawTHD();buildFK();drawFK();buildBode();drawLoop2();buildLoss();drawLoss();buildTj();drawTj();buildTM();drawTM();buildModels();MODELS.forEach(drawModel);drawTrafo();buildSMG();drawCaseEMI();buildTB();buildCIR();buildShots()}
+/* ---------- LED colour: SDCM against IEC 60081 and ANSI C78.377, driver colour budget ---------- */
+const sdSvg=$('sdSvg');
+const SDI={2700:[0.463,0.420,44e4,-18.6e4,27e4,'F2700'],3000:[0.440,0.403,39e4,-19.5e4,27.5e4,'F3000'],3500:[0.409,0.394,38e4,-20e4,25e4,'F3500'],4000:[0.380,0.380,39.5e4,-21.5e4,26e4,'F4000'],5000:[0.346,0.359,56e4,-25e4,28e4,'F5000'],6500:[0.313,0.337,86e4,-40e4,45e4,'F6500']};
+const SDA={2700:[0.4578,0.4101,53.70,0.00270,0.00140,2725,145,0],3000:[0.4338,0.4030,53.22,0.00278,0.00136,3045,175,0],3500:[0.4073,0.3917,54.00,0.00309,0.00138,3465,245,0],4000:[0.3818,0.3797,53.72,0.00313,0.00134,3985,275,0.001],5000:[0.3447,0.3553,59.62,0.00274,0.00118,5028,283,0.002],6500:[0.3123,0.3282,58.57,0.00223,0.00095,6530,510,0.003]};
+const gAB=(th,a,b)=>{const t=th*Math.PI/180,c=Math.cos(t),s=Math.sin(t),A=1/(a*a),B=1/(b*b);return[c*c*A+s*s*B,s*c*(A-B),s*s*A+c*c*B]};
+function sdRef(std,k){if(std==='iec'){const d=SDI[k];return{cx:d[0],cy:d[1],g:[d[2],d[3],d[4]],name:d[5]}}const d=SDA[k];return{cx:d[0],cy:d[1],g:gAB(d[2],d[3],d[4]),name:'ANSI '+k+' K',T:d[5],tol:d[6],duv:d[7]}}
+const sdOf=(r,x,y)=>{const dx=x-r.cx,dy=y-r.cy,g=r.g;return Math.sqrt(Math.max(0,g[0]*dx*dx+2*g[1]*dx*dy+g[2]*dy*dy))};
+const plUV=T=>[(0.860117757+1.54118254e-4*T+1.28641212e-7*T*T)/(1+8.42420235e-4*T+7.08145163e-7*T*T),(0.317398726+4.22806245e-5*T+4.20481691e-8*T*T)/(1-2.89741816e-5*T+1.61456053e-7*T*T)];
+const plN=T=>{const a=plUV(T),b=plUV(T+1);let tu=b[0]-a[0],tv=b[1]-a[1];const n=Math.hypot(tu,tv);tu/=n;tv/=n;let nu=-tv,nv=tu;if(nv<0){nu=-nu;nv=-nv}return[a,nu,nv]};
+const uv2xy=(u,v)=>{const d=2*u-8*v+4;return[3*u/d,2*v/d]},xy2uv=(x,y)=>{const d=-2*x+12*y+3;return[4*x/d,6*y/d]};
+const plXY=(T,duv)=>{const p=plN(T);return uv2xy(p[0][0]+duv*p[1],p[0][1]+duv*p[2])};
+function cctDuv(x,y){const q=xy2uv(x,y),d=T=>{const p=plUV(T);return Math.hypot(q[0]-p[0],q[1]-p[1])};
+  let a=1e6/20000,b=1e6/1200;for(let i=0;i<80;i++){const m1=a+(b-a)/3,m2=b-(b-a)/3;if(d(1e6/m1)<d(1e6/m2))b=m2;else a=m1}
+  const T=1e6/((a+b)/2),p=plN(T);return{T,duv:(q[0]-p[0][0])*p[1]+(q[1]-p[0][1])*p[2]}}
+function buildSd(){
+  const s=$('sStd'),v=s.value||'iec';s.innerHTML='<option value="iec">IEC 60081</option><option value="ansi">ANSI C78.377</option>';s.value=v;
+  const c=$('sCct'),w=c.value||'3000';c.innerHTML=Object.keys(SDI).map(k=>'<option value="'+k+'">'+k+' K ('+SDI[k][5]+')</option>').join('');c.value=w;
+  const m=$('sMet'),u=m.value||'sum';m.innerHTML='<option value="sum">'+esc(L(T('Pior caso (soma linear)','Worst case (linear sum)')))+'</option><option value="rss">'+esc(L(T('Raiz da soma dos quadrados (RSS)','Root sum of squares (RSS)')))+'</option>';m.value=u;
+}
+function drawSd(){
+  const std=$('sStd').value||'iec',k=$('sCct').value||'3000',x=num($('sX').value),y=num($('sY').value);
+  const ri=sdRef('iec',k),ra=sdRef('ansi',k),r=std==='iec'?ri:ra,ro=std==='iec'?ra:ri,ok=x>0.2&&x<0.6&&y>0.2&&y<0.6,v=$('oSv');
+  const loc=lang==='pt'?'pt-BR':'en-US',f1=n=>dec(n.toFixed(1)),f4=n=>dec(n.toFixed(4));
+  // budget inputs
+  const lim=num($('sLim').value),bin=num($('sBin').value),th=num($('sTh').value),tol=num($('sTol').value),dx10=num($('sDx').value),dy10=num($('sDy').value),rss=$('sMet').value==='rss';
+  const sx=tol/10*dx10,sy=tol/10*dy10,sI=sdOf({cx:0,cy:0,g:r.g},sx,sy);
+  if(!ok){$('sRes').innerHTML='';sdSvg.innerHTML='';v.style.color=RED;v.textContent=L(T('Informe x e y entre 0,2 e 0,6.','Enter x and y between 0.2 and 0.6.'))}
+  else{
+    const si=sdOf(ri,x,y),sa=sdOf(ra,x,y),cd=cctDuv(x,y),inQ=Math.abs(cd.T-ra.T)<=ra.tol&&Math.abs(cd.duv-ra.duv)<=0.006;
+    $('sRes').innerHTML=[[f1(si),'SDCM IEC ('+ri.name+')'],[f1(sa),'SDCM ANSI ('+k+' K)'],[Math.round(cd.T).toLocaleString(loc)+' K','CCT'],[(cd.duv>=0?'+':'−')+dec(Math.abs(cd.duv).toFixed(4)),'D<sub>uv</sub>']].map(t=>'<div><strong>'+esc(t[0])+'</strong><span>'+t[1]+'</span></div>').join('');
+    const st=n=>n<=1?1:n<=2?2:n<=3?3:n<=4?4:n<=5?5:n<=6?6:n<=7?7:null;
+    const di=st(si),da=st(sa);
+    v.style.color='';v.innerHTML=esc(L(T('IEC: ','IEC: ')))+esc(L(di?T('dentro de '+di+' passo'+(di>1?'s':''),'within '+di+' step'+(di>1?'s':'')):T('fora de 7 passos','outside 7 steps')))+' · ANSI: '+esc(L(da?T('dentro de '+da+' passo'+(da>1?'s':''),'within '+da+' step'+(da>1?'s':'')):T('fora de 7 passos','outside 7 steps')))+', '+esc(L(inQ?T('dentro do quadrângulo','inside the quadrangle'):T('fora do quadrângulo','outside the quadrangle')))+'.';
+  }
+  // budget
+  const tot=rss?Math.sqrt(bin*bin+th*th+sI*sI):bin+th+sI,room=rss?Math.sqrt(Math.max(0,lim*lim-bin*bin-th*th)):Math.max(0,lim-bin-th),tmax=sI>0?tol*room/sI:Infinity;
+  const tm=!isFinite(tmax)?'∞':tmax>50?'> 50 %':'± '+dec(tmax.toFixed(tmax<10?1:0))+' %';
+  $('sBRes').innerHTML=[[f1(sI),T('SDCM da corrente (± '+dec(tol)+' %)','SDCM from current (± '+dec(tol)+' %)')],[f1(tot),T('total ('+(rss?'RSS':'soma')+') / limite '+dec(lim),'total ('+(rss?'RSS':'sum')+') / limit '+dec(lim))],[tm,T('tolerância máxima de I<sub>LED</sub>','maximum I<sub>LED</sub> tolerance')],[f1(Math.max(0,lim-tot)),T('folga no limite','headroom to the limit')]].map((t,i)=>'<div><strong'+(i===1&&tot>lim?' style="color:'+RED+'"':'')+'>'+esc(t[0])+'</strong><span>'+L(t[1])+'</span></div>').join('');
+  const parts=rss?[[bin*bin,T('bin','bin')],[th*th,T('térmica','thermal')],[sI*sI,T('corrente','current')]]:[[bin,T('bin','bin')],[th,T('térmica','thermal')],[sI,T('corrente','current')]],lv=rss?lim*lim:lim,sumv=parts.reduce((a,p)=>a+p[0],0),full=Math.max(lv,sumv)*1.08;
+  $('sBar').innerHTML='<div class="sbt">'+parts.map((p,i)=>'<i class="s'+i+'" style="width:'+(100*p[0]/full).toFixed(2)+'%" title="'+esc(L(p[1]))+'"></i>').join('')+'<b style="left:'+(100*lv/full).toFixed(2)+'%"></b></div><div class="sbl">'+parts.map((p,i)=>'<span><i class="s'+i+'"></i>'+esc(L(p[1]))+' '+f1(rss?Math.sqrt(p[0]):p[0])+'</span>').join('')+'<span><i class="lm"></i>'+esc(L(T('limite','limit')))+' '+dec(lim)+'</span>'+(rss?'<span class="sbn">'+esc(L(T('(barras em SDCM², para somar quadrados)','(bars in SDCM², to add squares)')))+'</span>':'')+'</div>';
+  const vb=$('oSb');vb.style.color=tot>lim?RED:'';
+  vb.textContent=L(room<=0?T('Bin e deriva térmica já esgotam o limite: não sobra tolerância para o driver.','Bin and thermal drift already use up the limit: no tolerance is left for the driver.'):tot>lim?T('Acima do limite: reduza a tolerância do driver para '+tm+' ou escolha um bin mais apertado.','Above the limit: reduce the driver tolerance to '+tm+' or choose a tighter bin.'):(tmax>50?T('Dentro do limite: a corrente quase não pesa e o driver pode ter mais de ± 50 % de tolerância.','Within the limit: current barely matters and the driver may have more than ± 50 % tolerance.'):T('Dentro do limite: o driver pode ter até '+tm+' de tolerância de corrente.','Within the limit: the driver may have up to '+tm+' current tolerance.')));
+  // legend
+  $('sLeg').innerHTML='<span><i class="ln" style="border-top-color:'+(std==='iec'?'var(--c1)':'var(--cu)')+'"></i>'+esc(r.name)+': 3 · <i class="ln dash" style="border-top-color:'+(std==='iec'?'var(--c1)':'var(--cu)')+'"></i> 5 · <i class="ln dot" style="border-top-color:'+(std==='iec'?'var(--c1)':'var(--cu)')+'"></i> 7 '+esc(L(T('passos','steps')))+'</span><span><i class="ln" style="border-top-color:'+(std==='iec'?'var(--cu)':'var(--c1)')+';opacity:.5"></i>'+esc(ro.name)+' · 3 '+esc(L(T('passos','steps')))+'</span><span><i class="ln" style="border-top-color:var(--mute);border-top-style:dashed"></i>'+esc(L(T('quadrângulo ANSI','ANSI quadrangle')))+'</span><span><i class="pt0"></i>'+esc(L(T('medido','measured')))+'</span>';
+  if(!ok)return;
+  const W=sdSvg.clientWidth,H=sdSvg.clientHeight;if(!W)return;
+  const ml=50,mr=14,mt=14,mb=34,cx=(ri.cx+ra.cx)/2,cy=(ri.cy+ra.cy)/2,pw=W-ml-mr,ph=H-mt-mb;
+  const ext=(rf,n)=>{const g=rf.g,dt=g[0]*g[2]-g[1]*g[1];return[Math.abs(rf.cx-cx)+n*Math.sqrt(g[2]/dt),Math.abs(rf.cy-cy)+n*Math.sqrt(g[0]/dt)]};
+  const qd=[[ra.T-ra.tol,ra.duv-0.006],[ra.T+ra.tol,ra.duv-0.006],[ra.T+ra.tol,ra.duv+0.006],[ra.T-ra.tol,ra.duv+0.006]].map(q=>plXY(q[0],q[1]));
+  const need=[ext(r,7),ext(ro,3),[Math.abs(x-cx)+0.002,Math.abs(y-cy)+0.002]].concat(qd.map(p=>[Math.abs(p[0]-cx),Math.abs(p[1]-cy)]));
+  const nx=Math.max(...need.map(e=>e[0]))*1.06,ny=Math.max(...need.map(e=>e[1]))*1.06,sc=Math.min(pw/(2*nx),ph/(2*ny),pw/(2*0.006));
+  const hx=pw/(2*sc),hy=ph/(2*sc),X=a=>ml+(a-(cx-hx))/(2*hx)*pw,Y=b=>mt+((cy+hy)-b)/(2*hy)*ph;
+  let s='<defs><clipPath id="sdClip"><rect x="'+ml+'" y="'+mt+'" width="'+pw+'" height="'+ph+'"/></clipPath><marker id="sdAr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="var(--cu2)"/></marker></defs>';
+  const stp=Math.min(hx,hy)>0.03?0.02:Math.min(hx,hy)>0.012?0.01:0.005;
+  for(let a=Math.ceil((cx-hx)/stp)*stp;a<=cx+hx;a+=stp)s+='<line x1="'+X(a)+'" x2="'+X(a)+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="var(--line)"/><text x="'+X(a)+'" y="'+(H-mb+18)+'" text-anchor="middle" class="ax">'+dec(a.toFixed(3))+'</text>';
+  for(let b=Math.ceil((cy-hy)/stp)*stp;b<=cy+hy;b+=stp)s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(b)+'" y2="'+Y(b)+'" stroke="var(--line)"/><text x="'+(ml-6)+'" y="'+(Y(b)+4)+'" text-anchor="end" class="ax">'+dec(b.toFixed(3))+'</text>';
+  s+='<text x="'+(W-mr-4)+'" y="'+(H-mb-6)+'" text-anchor="end" class="ax">x</text><text x="'+(ml+6)+'" y="'+(mt+14)+'" class="ax">y</text><g clip-path="url(#sdClip)">';
+  // Planckian locus and isotherms
+  let pl='';for(let i=0;i<=240;i++){const Tk=1600*Math.pow(12000/1600,i/240),p=plXY(Tk,0);pl+=(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)}
+  s+='<path d="'+pl+'" fill="none" stroke="var(--ink)" stroke-width="1.6"/>';
+  [2500,2700,3000,3500,4000,4500,5000,5700,6500,8000].forEach(Tk=>{const a=plXY(Tk,-0.004),b=plXY(Tk,0.004),lp=plXY(Tk,-0.0058);s+='<line x1="'+X(a[0])+'" y1="'+Y(a[1])+'" x2="'+X(b[0])+'" y2="'+Y(b[1])+'" stroke="var(--ink)" stroke-width="1" opacity=".5"/><text x="'+X(lp[0])+'" y="'+(Y(lp[1])+4)+'" text-anchor="middle" class="ax">'+Tk+' K</text>'});
+  // ANSI quadrangle
+  s+='<path d="M'+qd.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' L')+' Z" fill="none" stroke="var(--mute)" stroke-width="1.3" stroke-dasharray="6 4"/>';
+  const ell=(rf,n,col,dash,op,wd)=>{let d='';for(let i=0;i<=96;i++){const f=2*Math.PI*i/96,c=Math.cos(f),sn=Math.sin(f),q=rf.g[0]*c*c+2*rf.g[1]*c*sn+rf.g[2]*sn*sn,rr=n/Math.sqrt(q);d+=(i?'L':'M')+X(rf.cx+rr*c).toFixed(1)+','+Y(rf.cy+rr*sn).toFixed(1)}return '<path d="'+d+'Z" fill="none" stroke="'+col+'" stroke-width="'+wd+'" stroke-dasharray="'+dash+'" opacity="'+op+'"/>'};
+  const cO=std==='iec'?'var(--cu)':'var(--c1)',cR=std==='iec'?'var(--c1)':'var(--cu)';
+  s+=ell(ro,3,cO,'0',0.5,1.4);
+  s+=ell(r,7,cR,'2 3',1,1.6)+ell(r,5,cR,'6 4',1,1.8)+ell(r,3,cR,'0',1,2.4);
+  const mk=(rf,col,lab,lf)=>'<path d="M'+(X(rf.cx)-5)+','+Y(rf.cy)+' h10 M'+X(rf.cx)+','+(Y(rf.cy)-5)+' v10" stroke="'+col+'" stroke-width="2"/><text x="'+(X(rf.cx)+(lf?-8:8))+'" y="'+(Y(rf.cy)+14)+'" text-anchor="'+(lf?'end':'start')+'" class="lbs" fill="'+col+'">'+esc(lab)+'</text>';
+  s+=mk(ro,cO,ro.name,ro.cx<r.cx)+mk(r,cR,r.name,r.cx<=ro.cx);
+  // measured point with the driver tolerance excursion
+  const a1=[x-sx,y-sy],a2=[x+sx,y+sy];
+  if(sI>0)s+='<line x1="'+X(a1[0])+'" y1="'+Y(a1[1])+'" x2="'+X(a2[0])+'" y2="'+Y(a2[1])+'" stroke="var(--cu2)" stroke-width="2.4" marker-start="url(#sdAr)" marker-end="url(#sdAr)"/>';
+  const px=X(x),py=Y(y),rt=px>W-170;
+  s+='<circle cx="'+px+'" cy="'+py+'" r="5.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.6"/><text x="'+(rt?px-10:px+10)+'" y="'+(py-10)+'" class="lb" text-anchor="'+(rt?'end':'start')+'">('+f4(x)+(lang==='pt'?'; ':', ')+f4(y)+')</text></g>';
+  sdSvg.innerHTML=AX+s;
+}
+new ResizeObserver(drawSd).observe(sdSvg);
+['sStd','sCct','sX','sY','sLim','sBin','sTh','sTol','sDx','sDy','sMet'].forEach(id=>{$(id).addEventListener('input',drawSd);$(id).addEventListener('change',drawSd)});
+
+function drawLab(){buildConv();drawConv();buildSd();drawSd();drawEMI();buildTHD();drawTHD();buildFK();drawFK();buildBode();drawLoop2();buildLoss();drawLoss();buildTj();drawTj();buildTM();drawTM();buildModels();MODELS.forEach(drawModel);drawTrafo();buildSMG();drawCaseEMI();buildTB();buildCIR();buildShots()}
 
 const root=document.documentElement;
 const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
