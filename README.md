@@ -24,3 +24,11 @@ Depois do primeiro push, no GitHub: **Settings → Pages → Build and deploymen
 ## Editar
 
 Altere o `index.html` localmente, abra no navegador para conferir e rode o `publicar_github.bat`. O site se atualiza sozinho em seguida.
+
+## Contador de visitas (opcional)
+
+O `index.html` já traz o gancho do [GoatCounter](https://www.goatcounter.com), que conta visitas sem cookies e sem dados pessoais. Para ativar, crie a conta gratuita no site, escolha o código (por exemplo `edscience`) e preencha a variável `GC` no último `<script>` do `index.html`. O contador só roda no endereço do GitHub Pages; cada aba do laboratório aberta também é registrada como evento.
+
+## Links do laboratório
+
+Cada aba do laboratório interativo tem o botão **Copiar link**, que gera um endereço como `https://edscience-dev.github.io/#perdas?pTop=buck&pbO=6` e abre a aba já configurada.
