@@ -1,5 +1,7 @@
 # EdScience-dev.github.io
 
+![Portfólio — página inicial](screenshots/home.png)
+
 Site de portfólio pessoal de Edelvan Chagas — físico e engenheiro, eletrônica de potência e tecnologia LED.
 
 Publicado com GitHub Pages em **https://edscience-dev.github.io**
