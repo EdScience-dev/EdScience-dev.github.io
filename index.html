@@ -193,12 +193,15 @@ td:first-child{font-weight:600;white-space:nowrap}
 footer{background:var(--mask);color:var(--silk)}
 footer h2{color:var(--silk);margin-bottom:16px}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-@media(min-width:600px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ci.cv{grid-column:span 2}}
+@media(min-width:600px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:960px){.cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ci.cv{background:var(--cu);border-color:var(--cu);color:#1a0f04}
 .ci.cv small{color:#3b2408}
 .ci.cv:hover{background:#e09a4c}
-.ci{display:block;padding:14px 16px;border:1px solid #ffffff33;border-radius:6px;text-decoration:none;color:var(--silk);min-height:44px}
+.ci{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #ffffff33;border-radius:6px;text-decoration:none;color:var(--silk);min-height:44px}
+.ci>span{min-width:0}
+.cic{width:26px;height:26px;flex:none;fill:none;stroke:var(--cu);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ci.cv .cic{stroke:#1a0f04}
 .ci:hover{border-color:var(--cu);background:#ffffff0d}
 .ci small{display:block;font-size:13px;color:#c4d4ca}
 .ci b{font-weight:600;font-size:16px;overflow-wrap:anywhere}
@@ -1042,12 +1045,13 @@ pre.sp{width:100%;margin:0;background:var(--bg);border:1px solid var(--line);bor
 <footer class="band" id="contato"><div class="wrap">
 <h2><span class="pt">Contato</span><span class="en">Contact</span></h2>
 <div class="cgrid">
-<a class="ci" href="mailto:edelvan.chagas@outlook.com"><small>E-mail</small><b>edelvan.chagas@outlook.com</b></a>
-<a class="ci" href="https://wa.me/5551981396542" target="_blank" rel="noopener"><small>WhatsApp</small><b>+55 51 98139-6542</b></a>
-<a class="ci" href="https://www.linkedin.com/in/edelvan-chagas/" target="_blank" rel="noopener"><small>LinkedIn</small><b>linkedin.com/in/edelvan-chagas</b></a>
-<a class="ci" href="https://github.com/EdScience-dev" target="_blank" rel="noopener"><small>GitHub</small><b>github.com/EdScience-dev</b></a>
-<a class="ci cv pt" href="cv/Edelvan-Chagas-CV-PT.pdf" target="_blank" rel="noopener"><small>Currículo · PDF, 2 páginas</small><b>Baixar o currículo em português</b></a>
-<a class="ci cv en" href="cv/Edelvan-Chagas-CV-EN.pdf" target="_blank" rel="noopener"><small>Résumé · PDF, 2 pages</small><b>Download the résumé in English</b></a>
+<a class="ci" href="mailto:edelvan.chagas@outlook.com"><svg class="cic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><span><small>E-mail</small><b>edelvan.chagas@outlook.com</b></span></a>
+<a class="ci" href="https://wa.me/5551981396542" target="_blank" rel="noopener"><svg class="cic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 11h.01M12 11h.01M16 11h.01" stroke-width="2.6"/></svg><span><small>WhatsApp · <span class="pt">profissional</span><span class="en">work</span></small><b>+55 51 98139-6542</b></span></a>
+<a class="ci" href="https://wa.me/5551991298999" target="_blank" rel="noopener"><svg class="cic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 11h.01M12 11h.01M16 11h.01" stroke-width="2.6"/></svg><span><small>WhatsApp · <span class="pt">pessoal</span><span class="en">personal</span></small><b>+55 51 99129-8999</b></span></a>
+<a class="ci" href="https://www.linkedin.com/in/edelvan-chagas/" target="_blank" rel="noopener"><svg class="cic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/></svg><span><small>LinkedIn</small><b>linkedin.com/in/edelvan-chagas</b></span></a>
+<a class="ci" href="https://github.com/EdScience-dev" target="_blank" rel="noopener"><svg class="cic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg><span><small>GitHub</small><b>github.com/EdScience-dev</b></span></a>
+<a class="ci cv pt" href="cv/Edelvan-Chagas-CV-PT.pdf" target="_blank" rel="noopener"><svg class="cic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M12 10v7M9 14l3 3 3-3"/></svg><span><small>Currículo · PDF, 2 páginas</small><b>Baixar o currículo em português</b></span></a>
+<a class="ci cv en" href="cv/Edelvan-Chagas-CV-EN.pdf" target="_blank" rel="noopener"><svg class="cic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M12 10v7M9 14l3 3 3-3"/></svg><span><small>Résumé · PDF, 2 pages</small><b>Download the résumé in English</b></span></a>
 </div>
 <div class="fbot"><span>Edelvan Chagas · <span class="pt">Rio Grande do Sul, Brasil · Engenharia eletrônica e CAE</span><span class="en">Rio Grande do Sul, Brazil · Electronics engineering and CAE</span></span><span class="pt">Atualizado em dezembro de 2026</span><span class="en">Updated December 2026</span></div>
 </div></footer>
@@ -1162,7 +1166,7 @@ const edu=[
 ['2025',T('Bacharelado em Física — UFRGS','BSc in Physics — UFRGS')],
 ['2022',T('Licenciatura em Física — ULBRA','Physics teaching degree — ULBRA')],
 ['2013',T('Técnico em Mecatrônica — ULBRA','Mechatronics technician — ULBRA')],
-['2009',T('Técnico em Eletrônica — Escola Mesquita','Electronics technician — Escola Mesquita')],
+['2009',T('Técnico em Eletrônica — Escola Mesquita (CRT ativo)','Electronics technician — Escola Mesquita (active CRT registration)')],
 ['2007',T('Técnico em Eletrotécnica — SENAI (CRT ativo)','Electrotechnics technician — SENAI (active CRT registration)')]
 ];
 const exp=[
